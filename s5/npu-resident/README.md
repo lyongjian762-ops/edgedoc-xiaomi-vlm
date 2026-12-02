@@ -4,19 +4,14 @@
 
 ## 在 PC 上构建
 
-从项目目录在 WSL Ubuntu 中执行，使用 Debian 11 ARM64 交叉工具链和下列固定版本的瑞芯微源码。
+从项目目录在 WSL Ubuntu 中执行，使用前一轮演练已准备的 Debian 11 ARM64 工具链。
 
 ```bash
-mkdir -p third_party
-git clone https://github.com/airockchip/rknn-llm.git third_party/rknn-llm
-git -C third_party/rknn-llm checkout --detach f7390530443bf84f0394255a449d7cbe81e69d1c
-
 cache="$HOME/.cache/edgedoc-xiaomi-vlm"
 toolchain="$cache/debian11-cross/sysroot"
 build="$cache/s5-resident-debian11"
 cmake -S s5/npu-resident -B "$build" -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
-  -DROCKCHIP_SOURCE="$PWD/third_party/rknn-llm" \
   -DCMAKE_SYSROOT="$toolchain" \
   -DCMAKE_CXX_COMPILER="$toolchain/usr/bin/aarch64-linux-gnu-g++-10" \
   -DCMAKE_CXX_FLAGS=-B/usr/aarch64-linux-gnu/bin/

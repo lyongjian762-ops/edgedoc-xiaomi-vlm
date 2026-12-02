@@ -1,0 +1,3100 @@
+{
+  "scope": "development data only; formal v1 quality unavailable until structure and evaluation scope alignment",
+  "diagnostic_policy": "fixed historical S5/S6 normalization and same annotation references, report groups separately",
+  "shared_model_config_hashes_match": {
+    "${BOARD_ROOT}/s5-cpu-q4-prefetch-2026-12-01.XsO9wIU4/lib/sampler/libMNN.so": true,
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/llm.mnn": true,
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/llm.mnn.weight": true,
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json": true,
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json": true,
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/tokenizer.mtok": true,
+    "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn": true,
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl": true
+  },
+  "input_verification": {
+    "omni-en-single-holdout": {
+      "policy": "bounded_aspect",
+      "changed_tiles": 1,
+      "total_tiles": 2,
+      "tiles": [
+        {
+          "file": "omni-en-single-holdout--tile-1.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "4896f1f885cbb2e8c986f58dcf32650432e223f7480ad494ef732a5ff64cd4fd",
+          "variant_sha": "1081f57f8b1d65fbac2ba98275c50d0b06d08ac0cf1f8505699b9befa69dc184",
+          "png_equal": false,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1483,
+          "canvas_height": 1141,
+          "canvas_width": 1483,
+          "changed": true,
+          "decode_ms": 36.866087,
+          "eligible": true,
+          "original_roi_aspect": 1.4103819784524976,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.2997370727432078,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 10.238668,
+          "write_ms": 38.185879
+        },
+        {
+          "file": "omni-en-single-holdout--tile-2.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "abcbc7705bc28710304b28bf078e0ce6566ba67db780017ba3442cccb4f38d77",
+          "variant_sha": "abcbc7705bc28710304b28bf078e0ce6566ba67db780017ba3442cccb4f38d77",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1483,
+          "canvas_height": 1483,
+          "canvas_width": 1483,
+          "changed": false,
+          "decode_ms": 34.234087,
+          "eligible": false,
+          "original_roi_aspect": 1.277728482697427,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.0,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 0.017208,
+          "write_ms": 1.087334
+        }
+      ]
+    },
+    "omni-zh-single-holdout": {
+      "policy": "bounded_aspect",
+      "changed_tiles": 3,
+      "total_tiles": 3,
+      "tiles": [
+        {
+          "file": "omni-zh-single-holdout--tile-1.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "0e17efd5ee1bb797f38a7db190ed33cc73b93f0eca2be721286660c3484315cc",
+          "variant_sha": "35edeef65a7084dbabee9fa1fba33fca41ad979240ece5b0ff3a25db31f22c99",
+          "png_equal": false,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1557,
+          "canvas_height": 1198,
+          "canvas_width": 1557,
+          "changed": true,
+          "decode_ms": 34.174295,
+          "eligible": true,
+          "original_roi_aspect": 2.2333825701624814,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.2996661101836393,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 5.631792,
+          "write_ms": 34.388378
+        },
+        {
+          "file": "omni-zh-single-holdout--tile-2.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "613feea60e99cc177208d5475aa6e995590218a54e277a76ad44841995ab11f1",
+          "variant_sha": "8e88f9bfb6854d30be6c24dc04098e4c55537a9c5a0875105c19b4b940959a82",
+          "png_equal": false,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1394,
+          "canvas_height": 1073,
+          "canvas_width": 1394,
+          "changed": true,
+          "decode_ms": 26.282378,
+          "eligible": true,
+          "original_roi_aspect": 2.0269461077844313,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.299161230195713,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 4.895042,
+          "write_ms": 24.360877
+        },
+        {
+          "file": "omni-zh-single-holdout--tile-3.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "b5956dcc674b4aa8df4f5cac79710528951328c3a9e932d0db8a2b2c46724c60",
+          "variant_sha": "e45b30a131af086b905e52aa0d8ee2f997acd501620ae4074f09774c62ab3501",
+          "png_equal": false,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1389,
+          "canvas_height": 1069,
+          "canvas_width": 1389,
+          "changed": true,
+          "decode_ms": 23.807294,
+          "eligible": true,
+          "original_roi_aspect": 1.751948051948052,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.2993451824134705,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 5.573458,
+          "write_ms": 20.485211
+        }
+      ]
+    },
+    "omni-mixed-single-dev": {
+      "policy": "bounded_aspect",
+      "changed_tiles": 0,
+      "total_tiles": 2,
+      "tiles": [
+        {
+          "file": "omni-mixed-single-dev--tile-1.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "9fa6ecdb7211eacbfd0629847a29a67c07e16bbc3a94810560903a81c1cbd45e",
+          "variant_sha": "9fa6ecdb7211eacbfd0629847a29a67c07e16bbc3a94810560903a81c1cbd45e",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1305,
+          "canvas_height": 1305,
+          "canvas_width": 1305,
+          "changed": false,
+          "decode_ms": 23.932127,
+          "eligible": false,
+          "original_roi_aspect": 1.3225469728601253,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.0,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 0.014875,
+          "write_ms": 0.74025
+        },
+        {
+          "file": "omni-mixed-single-dev--tile-2.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "da5b45db5890c27396a97a0a95f2975990db0267d0270331c2beb40c708b5d1c",
+          "variant_sha": "da5b45db5890c27396a97a0a95f2975990db0267d0270331c2beb40c708b5d1c",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 1305,
+          "canvas_height": 1305,
+          "canvas_width": 1305,
+          "changed": false,
+          "decode_ms": 24.378961,
+          "eligible": false,
+          "original_roi_aspect": 1.2241545893719807,
+          "policy": "bounded_aspect",
+          "relative_y_scale": 1.0,
+          "source_roi_pixels_identical": true,
+          "transform_ms": 0.012542,
+          "write_ms": 0.805292
+        }
+      ]
+    },
+    "cord-024-holdout": {
+      "policy": "conditional_contrast",
+      "changed_tiles": 2,
+      "total_tiles": 2,
+      "tiles": [
+        {
+          "file": "cord-024-holdout--tile-1.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "57b565b14e7346da7d95a84e6d0bebd6b41298fca2d3d50f2605d24ef80e0482",
+          "variant_sha": "bf3e23e9dbea0cac929211dda2dc6fa0564763581e0df0392f49ed7c8f3d2695",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 569,
+          "canvas_height": 569,
+          "canvas_width": 569,
+          "changed": true,
+          "decode_ms": 7.176168,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 46,
+          "original_roi_aspect": 1.1716101694915255,
+          "p05": 128,
+          "p50": 161,
+          "p95": 174,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 5.416834,
+          "write_ms": 17.135127
+        },
+        {
+          "file": "cord-024-holdout--tile-2.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "287ef1855d557f7b38f463c5c3b5b500d5c538539034d517def46197a3ad4d8e",
+          "variant_sha": "b9c9c4f50477877f27ffdbecd0c24ae5d7041816fdc7781298a873f906227d39",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 569,
+          "canvas_height": 569,
+          "canvas_width": 569,
+          "changed": true,
+          "decode_ms": 7.142042,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 60,
+          "original_roi_aspect": 1.3293269230769231,
+          "p05": 106,
+          "p50": 145,
+          "p95": 166,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 3.047042,
+          "write_ms": 15.577335
+        }
+      ]
+    },
+    "cord-070-holdout": {
+      "policy": "conditional_contrast",
+      "changed_tiles": 4,
+      "total_tiles": 4,
+      "tiles": [
+        {
+          "file": "cord-070-holdout--tile-1.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "ba46bffa8302518186e390df9642cc0091dfd5757200faa558105f2756d9d079",
+          "variant_sha": "f8ca8ebda514cc4fd9d4548c2d02a1f686ad54076440367d15937b15e6ac9cc0",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 635,
+          "canvas_height": 635,
+          "canvas_width": 635,
+          "changed": true,
+          "decode_ms": 7.123376,
+          "eligible": true,
+          "gain": 1.5277777777777777,
+          "luma_range": 72,
+          "original_roi_aspect": 1.7478753541076488,
+          "p05": 133,
+          "p50": 195,
+          "p95": 205,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 3.01,
+          "write_ms": 13.398001
+        },
+        {
+          "file": "cord-070-holdout--tile-2.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "8a197783153a89bd98d08c0b03501c331149a75753036bb6326bce71aa93dd2f",
+          "variant_sha": "b49191c43c81e924e860012097e3ee633c36f168f3f2e08a5d055814ea0ad018",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 635,
+          "canvas_height": 635,
+          "canvas_width": 635,
+          "changed": true,
+          "decode_ms": 7.639917,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 59,
+          "original_roi_aspect": 1.6904109589041096,
+          "p05": 131,
+          "p50": 181,
+          "p95": 190,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 2.926875,
+          "write_ms": 14.884918
+        },
+        {
+          "file": "cord-070-holdout--tile-3.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "edfbb59dc4045af2d1fe78ebbb81e56225db1a7ddff0dde25acd5f094c7e73f6",
+          "variant_sha": "c02c0e18ef6df3a1253bd3a6d86df3a11295e96643c1ceb2e6d75625c49c41d1",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 635,
+          "canvas_height": 635,
+          "canvas_width": 635,
+          "changed": true,
+          "decode_ms": 7.759793,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 60,
+          "original_roi_aspect": 1.7186629526462396,
+          "p05": 125,
+          "p50": 175,
+          "p95": 185,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 2.900917,
+          "write_ms": 15.473502
+        },
+        {
+          "file": "cord-070-holdout--tile-4.png",
+          "old_v3_png_equal": true,
+          "baseline_sha": "6cf797503167cc413268b02625a54b1f901e216f140463718c47779dc579d59a",
+          "variant_sha": "2a29096da215eecd14b47db96dcbbeae9fa00aa8636e4012cc3cb9f61ac13da5",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 635,
+          "canvas_height": 635,
+          "canvas_width": 635,
+          "changed": true,
+          "decode_ms": 7.603167,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 64,
+          "original_roi_aspect": 1.7380281690140844,
+          "p05": 121,
+          "p50": 174,
+          "p95": 185,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 2.914626,
+          "write_ms": 14.571377
+        }
+      ]
+    },
+    "cord-068-dev": {
+      "policy": "conditional_contrast",
+      "changed_tiles": 1,
+      "total_tiles": 5,
+      "tiles": [
+        {
+          "file": "cord-068-dev--tile-1.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "98d581fda3289251390d45b2c01e0d539b8468370bef6d2419600435736fca15",
+          "variant_sha": "98d581fda3289251390d45b2c01e0d539b8468370bef6d2419600435736fca15",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 236,
+          "canvas_height": 236,
+          "canvas_width": 236,
+          "changed": false,
+          "decode_ms": 1.164333,
+          "eligible": false,
+          "luma_range": 115,
+          "original_roi_aspect": 1.6642335766423357,
+          "p05": 41,
+          "p50": 142,
+          "p95": 156,
+          "policy": "conditional_contrast",
+          "transform_ms": 0.277958,
+          "write_ms": 0.125708
+        },
+        {
+          "file": "cord-068-dev--tile-2.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "290c70bbdea5918a84f58feec7fc3f5a552e6521bc3cb2be1bc69c2cf98769b4",
+          "variant_sha": "2a8edadff158140fbdd843fff220d9603cef19cdc07977cde172228510f729e8",
+          "png_equal": false,
+          "source_roi_pixels_equal": false,
+          "baseline_canvas_size": 204,
+          "canvas_height": 204,
+          "canvas_width": 204,
+          "changed": true,
+          "decode_ms": 1.020834,
+          "eligible": true,
+          "gain": 1.6,
+          "luma_range": 28,
+          "original_roi_aspect": 0.9387755102040817,
+          "p05": 151,
+          "p50": 171,
+          "p95": 179,
+          "policy": "conditional_contrast",
+          "source_roi_pixels_identical": false,
+          "target_p95": 225,
+          "transform_ms": 0.457917,
+          "write_ms": 2.193041
+        },
+        {
+          "file": "cord-068-dev--tile-3.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "6f4f3aa959b8d4bb4ce2e5b2b4c8d115bab3be79e6aac5ad28129099c7fff919",
+          "variant_sha": "6f4f3aa959b8d4bb4ce2e5b2b4c8d115bab3be79e6aac5ad28129099c7fff919",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 236,
+          "canvas_height": 236,
+          "canvas_width": 236,
+          "changed": false,
+          "decode_ms": 1.4805,
+          "eligible": false,
+          "luma_range": 110,
+          "original_roi_aspect": 1.0316742081447965,
+          "p05": 68,
+          "p50": 165,
+          "p95": 178,
+          "policy": "conditional_contrast",
+          "transform_ms": 0.389083,
+          "write_ms": 0.13475
+        },
+        {
+          "file": "cord-068-dev--tile-4.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "d092a450729c5fc4f6df63e0056c7f214ce0e726d1fd2394a4ece2b8453b7186",
+          "variant_sha": "d092a450729c5fc4f6df63e0056c7f214ce0e726d1fd2394a4ece2b8453b7186",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 331,
+          "canvas_height": 331,
+          "canvas_width": 331,
+          "changed": false,
+          "decode_ms": 2.458751,
+          "eligible": false,
+          "luma_range": 135,
+          "original_roi_aspect": 0.9596273291925466,
+          "p05": 49,
+          "p50": 162,
+          "p95": 184,
+          "policy": "conditional_contrast",
+          "transform_ms": 0.80325,
+          "write_ms": 0.155167
+        },
+        {
+          "file": "cord-068-dev--tile-5.png",
+          "old_v3_png_equal": null,
+          "baseline_sha": "952a662bb656c0713e713ede2545b86e61547cd4aec0010af1b8b96bd4be5a79",
+          "variant_sha": "952a662bb656c0713e713ede2545b86e61547cd4aec0010af1b8b96bd4be5a79",
+          "png_equal": true,
+          "source_roi_pixels_equal": true,
+          "baseline_canvas_size": 332,
+          "canvas_height": 332,
+          "canvas_width": 332,
+          "changed": false,
+          "decode_ms": 2.613334,
+          "eligible": false,
+          "luma_range": 105,
+          "original_roi_aspect": 0.9566563467492261,
+          "p05": 80,
+          "p50": 176,
+          "p95": 185,
+          "policy": "conditional_contrast",
+          "transform_ms": 0.792167,
+          "write_ms": 0.177917
+        }
+      ]
+    }
+  },
+  "unchanged_roi_equivalence_first_pair": [
+    {
+      "sample_id": "omni-en-single-holdout",
+      "file": "omni-en-single-holdout--tile-2.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "omni-mixed-single-dev",
+      "file": "omni-mixed-single-dev--tile-1.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "omni-mixed-single-dev",
+      "file": "omni-mixed-single-dev--tile-2.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "cord-068-dev",
+      "file": "cord-068-dev--tile-1.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "cord-068-dev",
+      "file": "cord-068-dev--tile-3.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "cord-068-dev",
+      "file": "cord-068-dev--tile-4.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    },
+    {
+      "sample_id": "cord-068-dev",
+      "file": "cord-068-dev--tile-5.png",
+      "rgb_fingerprint": true,
+      "visual_fingerprint": true,
+      "token_ids_sha256": true
+    }
+  ],
+  "rounds": {
+    "a-baseline": {
+      "mode": "baseline",
+      "pages": {
+        "omni-en-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "4bb433e9bd8ffa163b7c0a7b997f5b2409fadcb0a1ebc522d7ad301206212d27",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1426,
+            "approx_cer": 0.0979498861047836
+          },
+          "metrics": {
+            "language_ms": 14788.44632,
+            "prefill_ms": 3963.514,
+            "decode_ms": 10782.845000000001,
+            "sample_ms": 38.510999999999996,
+            "vision_ms": 2067.262457,
+            "preprocess_ms": 39.351338,
+            "generated_tokens": 417,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "2427751e4cbd15ef",
+              "visual_fingerprint": "1e6660bdb462bfca",
+              "generated_tokens": 208,
+              "status": "ok",
+              "token_ids_sha256": "9495d02d36f5a7927e1fdb359d601db353eec25f48ca73133afa7be99aae4703"
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "9b1cf3e6f176de36",
+              "visual_fingerprint": "8a005e1f9068aec0",
+              "generated_tokens": 209,
+              "status": "ok",
+              "token_ids_sha256": "da9d6425130b24bfe22f46362173e5cb228c26fb369d7a36cf83b78af290b37b"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "omni-zh-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "930ee369cf226298df06fcc085337dc3f508ac6097e3acb83d45096dadcd3595",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 12,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.03314917127071823
+          },
+          "metrics": {
+            "language_ms": 16749.108474,
+            "prefill_ms": 5731.477,
+            "decode_ms": 10976.022,
+            "sample_ms": 38.058,
+            "vision_ms": 2512.894377,
+            "preprocess_ms": 48.769004,
+            "generated_tokens": 401,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "input_wh": [
+                1557,
+                1557
+              ],
+              "rgb_fingerprint": "ba67939869c6cf46",
+              "visual_fingerprint": "59738a0ea4035970",
+              "generated_tokens": 54,
+              "status": "ok",
+              "token_ids_sha256": "79a4c72bcf2f181ca92f597ff9160d0d6cabe7ffe90aaf0842dcde557c1169ae"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "input_wh": [
+                1394,
+                1394
+              ],
+              "rgb_fingerprint": "13f784bd24d93d64",
+              "visual_fingerprint": "730a16067903f18d",
+              "generated_tokens": 242,
+              "status": "ok",
+              "token_ids_sha256": "e9d8103ba9544510495d0c1ecb8a0379f81931cbbc6b4dcb0f29e14466e15707"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "input_wh": [
+                1389,
+                1389
+              ],
+              "rgb_fingerprint": "f047a8e6bcf84d21",
+              "visual_fingerprint": "bce63265e6ffa565",
+              "generated_tokens": 105,
+              "status": "ok",
+              "token_ids_sha256": "586dd8c62608cea3bc0e811061b23c02d18aacb07cad2253e53e318588d5aa3f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference": 3
+          }
+        },
+        "omni-mixed-single-dev": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "a273f8dad2e7c23c6b843fe998dd3eaaba10f0b3e1f274eeb64a43a75a9c7891",
+          "reference_sha256": "947a0e9cae4b3c4ba179dadf1177085db307b7500be5a06b7b635c9e1f5309d8",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 18,
+            "reference_chars": 737,
+            "prediction_chars": 731,
+            "approx_cer": 0.024423337856173677
+          },
+          "metrics": {
+            "language_ms": 13210.232743,
+            "prefill_ms": 4022.9539999999997,
+            "decode_ms": 9153.326,
+            "sample_ms": 31.143,
+            "vision_ms": 1708.79963,
+            "preprocess_ms": 24.581378,
+            "generated_tokens": 327,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "81f5b9be2e008311",
+              "visual_fingerprint": "7946a3287fe79387",
+              "generated_tokens": 136,
+              "status": "ok",
+              "token_ids_sha256": "ccb069858922a1de04a9604df307445dea1e10796c5c8c36a5894012e4a89f24"
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "0e36a77859c45549",
+              "visual_fingerprint": "879d083e8b8b72e0",
+              "generated_tokens": 191,
+              "status": "ok",
+              "token_ids_sha256": "00868b4fbb88370d8bef0e80c4659fcd6fdb9b1c4a4868993c25e2966f64b11f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "cord-024-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "metrics": {
+            "language_ms": 8820.718386,
+            "prefill_ms": 3912.265,
+            "decode_ms": 4889.726,
+            "sample_ms": 17.044,
+            "vision_ms": 1999.570326,
+            "preprocess_ms": 17.741502,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "8c24cf485e9c03eb",
+              "visual_fingerprint": "3002b7c14d99a0dd",
+              "generated_tokens": 9,
+              "status": "ok",
+              "token_ids_sha256": "cab6eaf31ab8ecfde772435016dc136c9e75df104f3181fb4cf185bbd3ddd4a8"
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "39aec5c26c9e8a1e",
+              "visual_fingerprint": "ec4a01955aef3e52",
+              "generated_tokens": 171,
+              "status": "ok",
+              "token_ids_sha256": "7b143a9d8672181a8a55a2f863e2504d5b50c0db0e6388e174940e9f1dc93032"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "cord-070-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "f31f8c77703992e09ec5cb242be4dfb0cfa1722133f490fc5dffa450d6118894",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 4,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0121580547112462
+          },
+          "metrics": {
+            "language_ms": 16993.484625,
+            "prefill_ms": 7767.366,
+            "decode_ms": 9191.308,
+            "sample_ms": 31.616,
+            "vision_ms": 3440.8730960000003,
+            "preprocess_ms": 25.008086000000002,
+            "generated_tokens": 327,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "d138a352d5f519cd",
+              "visual_fingerprint": "309ef607d334b797",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "6ab0466ddd66639f",
+              "visual_fingerprint": "88fb642995b7a3d8",
+              "generated_tokens": 65,
+              "status": "ok",
+              "token_ids_sha256": "88b2a6c2ebbed2afab699e67409c7e1251e5b68e3b2031db9ba1111b9e258223"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "dade3c97517ee9e5",
+              "visual_fingerprint": "204508e06241ddd3",
+              "generated_tokens": 122,
+              "status": "ok",
+              "token_ids_sha256": "fa0b173cd23aa0d58eb14c60004a4be1dee09e036a0137fbb5de799d0ff7f398"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "11694b5367caf382",
+              "visual_fingerprint": "ae15de77662d8d6e",
+              "generated_tokens": 134,
+              "status": "ok",
+              "token_ids_sha256": "9220c2d0cd10677167d0e80b8069377f4daea7be3de960150cd6a005dc23983f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "cord-068-dev": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "9598f3f4c77d8bf8f60c0ac3c1fa091472ae3d720479c8ff1f97d0f17bebf1c8",
+          "reference_sha256": "d35636a96258bd9eabe17da72438f57666238fab996a03ee6433cf8489aaf552",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 491,
+            "reference_chars": 45,
+            "prediction_chars": 518,
+            "approx_cer": 10.911111111111111
+          },
+          "metrics": {
+            "language_ms": 28373.682101,
+            "prefill_ms": 9660.367,
+            "decode_ms": 18642.441,
+            "sample_ms": 64.7,
+            "vision_ms": 4205.317508,
+            "preprocess_ms": 21.014586,
+            "generated_tokens": 679,
+            "tile_count": 5,
+            "limited_tiles": 1,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "091c8ff275e63957",
+              "visual_fingerprint": "75a541102bb5adbb",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "input_wh": [
+                204,
+                204
+              ],
+              "rgb_fingerprint": "de0c52addeaa5198",
+              "visual_fingerprint": "76a7788cfe11c22f",
+              "generated_tokens": 512,
+              "status": "limit",
+              "token_ids_sha256": "2268edefa5364906b84a0154c4a423228dbb2f030e81e46f311fb3a69bbfd8ed"
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "4967fcacd4a6bd9e",
+              "visual_fingerprint": "d55e446a7d2281a1",
+              "generated_tokens": 10,
+              "status": "ok",
+              "token_ids_sha256": "7350965be852064837122015d518a8484edc87e4e1e2e210de1f37cd7769d7aa"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "input_wh": [
+                331,
+                331
+              ],
+              "rgb_fingerprint": "7ec06235d56fd43f",
+              "visual_fingerprint": "e9b8191ddbd7d503",
+              "generated_tokens": 120,
+              "status": "ok",
+              "token_ids_sha256": "d0d6db8e4ddb9a3f3e2c6ca3d15b9e051b95efe79470cebf631b73cfc2b65558"
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "input_wh": [
+                332,
+                332
+              ],
+              "rgb_fingerprint": "b2072ffa066323a1",
+              "visual_fingerprint": "f965df3f64f4bd8f",
+              "generated_tokens": 31,
+              "status": "ok",
+              "token_ids_sha256": "2f57b4c00e1054a86c39cf3477ebca34afabd520a65b9346edde8c33aff6cc33"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "limit",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": true,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        }
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 44747.787537,
+          "prefill_ms": 13717.945,
+          "decode_ms": 30912.193,
+          "sample_ms": 107.71199999999999,
+          "vision_ms": 6288.956463999999,
+          "preprocess_ms": 112.70172,
+          "generated_tokens": 1145,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 159,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.0658112582781457,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "conditional_contrast": {
+          "language_ms": 54187.885112,
+          "prefill_ms": 21339.998,
+          "decode_ms": 32723.475,
+          "sample_ms": 113.36,
+          "vision_ms": 9645.76093,
+          "preprocess_ms": 63.764174000000004,
+          "generated_tokens": 1186,
+          "tile_count": 11,
+          "limited_tiles": 1,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 496,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.9340866290018832,
+          "limited_pages": 1,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      },
+      "process_wall_ms": 102610.49801899935,
+      "peak_process_rss_kib": 947080,
+      "min_soc_temp_c": 36.076,
+      "max_soc_temp_c": 60.076,
+      "metrics": {
+        "language_ms": 98935.672649,
+        "prefill_ms": 35057.943,
+        "decode_ms": 63635.668000000005,
+        "sample_ms": 221.07199999999997,
+        "vision_ms": 15934.717394000001,
+        "preprocess_ms": 176.46589400000002,
+        "generated_tokens": 2331,
+        "tile_count": 18,
+        "limited_tiles": 1,
+        "empty_eog_tiles": 0
+      }
+    },
+    "a-variant": {
+      "mode": "variant",
+      "pages": {
+        "omni-en-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "e47f570db5521dca0673a25be46ff2dede79d1ed3528db284872c38515a15d9f",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "changed_tiles": 1,
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1425,
+            "approx_cer": 0.0979498861047836
+          },
+          "metrics": {
+            "language_ms": 14849.847741,
+            "prefill_ms": 4198.6669999999995,
+            "decode_ms": 10609.026,
+            "sample_ms": 38.442,
+            "vision_ms": 2252.791059,
+            "preprocess_ms": 42.192629,
+            "generated_tokens": 410,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "input_wh": [
+                1483,
+                1141
+              ],
+              "rgb_fingerprint": "c14733b02596bffa",
+              "visual_fingerprint": "d22c476625461d0b",
+              "generated_tokens": 201,
+              "status": "ok",
+              "token_ids_sha256": "46a32b16bad323cad684251950970b29b98a3c189e7c1c465a4812fa78a5ba60"
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "9b1cf3e6f176de36",
+              "visual_fingerprint": "8a005e1f9068aec0",
+              "generated_tokens": 209,
+              "status": "ok",
+              "token_ids_sha256": "da9d6425130b24bfe22f46362173e5cb228c26fb369d7a36cf83b78af290b37b"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "omni-zh-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "e8b5a37150767f03efa6b125503a999ccddc001cb27a6a4f42e66164514dc581",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "changed_tiles": 3,
+          "diagnostic_flat_cer": {
+            "edits": 7,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.019337016574585635
+          },
+          "metrics": {
+            "language_ms": 16726.131264,
+            "prefill_ms": 5754.6449999999995,
+            "decode_ms": 10929.764,
+            "sample_ms": 38.197,
+            "vision_ms": 2492.525834,
+            "preprocess_ms": 37.025919,
+            "generated_tokens": 403,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "input_wh": [
+                1557,
+                1198
+              ],
+              "rgb_fingerprint": "70a32732fd776568",
+              "visual_fingerprint": "ccb94de4c501d8d0",
+              "generated_tokens": 56,
+              "status": "ok",
+              "token_ids_sha256": "2fc3747365c5b8c4c244fb1a3540ae392a534d6471704fe9370149d7c59be512"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "input_wh": [
+                1394,
+                1073
+              ],
+              "rgb_fingerprint": "76c771892d21a875",
+              "visual_fingerprint": "e112286e4afd3984",
+              "generated_tokens": 242,
+              "status": "ok",
+              "token_ids_sha256": "80bc07e66e700f0194219eea78745b28d2e3c5f68cffa434493b5f794796ed50"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "input_wh": [
+                1389,
+                1069
+              ],
+              "rgb_fingerprint": "bbdf14f20f3b9d9e",
+              "visual_fingerprint": "c5b850a4a1e7e985",
+              "generated_tokens": 105,
+              "status": "ok",
+              "token_ids_sha256": "8c9b734c35970588a2d531b84f34a0cdb2f78b22305b6d15a411a752311d84e3"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference": 3
+          }
+        },
+        "omni-mixed-single-dev": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "a273f8dad2e7c23c6b843fe998dd3eaaba10f0b3e1f274eeb64a43a75a9c7891",
+          "reference_sha256": "947a0e9cae4b3c4ba179dadf1177085db307b7500be5a06b7b635c9e1f5309d8",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 18,
+            "reference_chars": 737,
+            "prediction_chars": 731,
+            "approx_cer": 0.024423337856173677
+          },
+          "metrics": {
+            "language_ms": 12402.117372,
+            "prefill_ms": 3810.526,
+            "decode_ms": 8558.055,
+            "sample_ms": 30.76,
+            "vision_ms": 1752.8144670000001,
+            "preprocess_ms": 25.046585999999998,
+            "generated_tokens": 327,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "81f5b9be2e008311",
+              "visual_fingerprint": "7946a3287fe79387",
+              "generated_tokens": 136,
+              "status": "ok",
+              "token_ids_sha256": "ccb069858922a1de04a9604df307445dea1e10796c5c8c36a5894012e4a89f24"
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "0e36a77859c45549",
+              "visual_fingerprint": "879d083e8b8b72e0",
+              "generated_tokens": 191,
+              "status": "ok",
+              "token_ids_sha256": "00868b4fbb88370d8bef0e80c4659fcd6fdb9b1c4a4868993c25e2966f64b11f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "cord-024-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "changed_tiles": 2,
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "metrics": {
+            "language_ms": 8965.96986,
+            "prefill_ms": 4069.1279999999997,
+            "decode_ms": 4877.961,
+            "sample_ms": 17.196,
+            "vision_ms": 2134.322672,
+            "preprocess_ms": 9.006958999999998,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "1eb02169768ef977",
+              "visual_fingerprint": "02621149523391ac",
+              "generated_tokens": 9,
+              "status": "ok",
+              "token_ids_sha256": "cab6eaf31ab8ecfde772435016dc136c9e75df104f3181fb4cf185bbd3ddd4a8"
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "1d124b78180c7ae3",
+              "visual_fingerprint": "7c055ebe0b4de31e",
+              "generated_tokens": 171,
+              "status": "ok",
+              "token_ids_sha256": "7b143a9d8672181a8a55a2f863e2504d5b50c0db0e6388e174940e9f1dc93032"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "cord-070-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "8e13906ad06cbd258bbd0e16ca3b0c4348bba6e22e40f4a36d4787b166ff8114",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "changed_tiles": 4,
+          "diagnostic_flat_cer": {
+            "edits": 2,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0060790273556231
+          },
+          "metrics": {
+            "language_ms": 18660.442332,
+            "prefill_ms": 7845.3330000000005,
+            "decode_ms": 10773.831,
+            "sample_ms": 37.592999999999996,
+            "vision_ms": 3598.26782,
+            "preprocess_ms": 31.642629,
+            "generated_tokens": 392,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "4f451b50d597c062",
+              "visual_fingerprint": "c8e361f67714772d",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "e436958c710f24f3",
+              "visual_fingerprint": "0fde06bbdcad7f19",
+              "generated_tokens": 130,
+              "status": "ok",
+              "token_ids_sha256": "7c8af3c38a5e37f049d1df7d8857ac5724b484849b58fa0e2b8cc791b45c26b5"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "0a71cdf50fd58a7d",
+              "visual_fingerprint": "fedee65b14b7da65",
+              "generated_tokens": 122,
+              "status": "ok",
+              "token_ids_sha256": "fa0b173cd23aa0d58eb14c60004a4be1dee09e036a0137fbb5de799d0ff7f398"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "5f0ce147ae0e4880",
+              "visual_fingerprint": "73eb0d5f7e578220",
+              "generated_tokens": 134,
+              "status": "ok",
+              "token_ids_sha256": "9220c2d0cd10677167d0e80b8069377f4daea7be3de960150cd6a005dc23983f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "cord-068-dev": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "d26c36124b55824dc81347c1a52d9624ada6ae39b48b28dda5527c483df198dc",
+          "reference_sha256": "d35636a96258bd9eabe17da72438f57666238fab996a03ee6433cf8489aaf552",
+          "changed_tiles": 1,
+          "diagnostic_flat_cer": {
+            "edits": 195,
+            "reference_chars": 45,
+            "prediction_chars": 223,
+            "approx_cer": 4.333333333333333
+          },
+          "metrics": {
+            "language_ms": 17693.467196,
+            "prefill_ms": 9603.826000000001,
+            "decode_ms": 8057.241,
+            "sample_ms": 29.147999999999996,
+            "vision_ms": 4492.326868,
+            "preprocess_ms": 30.231253000000002,
+            "generated_tokens": 300,
+            "tile_count": 5,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "091c8ff275e63957",
+              "visual_fingerprint": "75a541102bb5adbb",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "input_wh": [
+                204,
+                204
+              ],
+              "rgb_fingerprint": "e3bcb0ca8bfea331",
+              "visual_fingerprint": "3e5f56980630b035",
+              "generated_tokens": 133,
+              "status": "ok",
+              "token_ids_sha256": "c7ac261744ef1bd7e9cc9ac86185cf4b675edeaff76bc7fcd4218b4d746dc7f9"
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "4967fcacd4a6bd9e",
+              "visual_fingerprint": "d55e446a7d2281a1",
+              "generated_tokens": 10,
+              "status": "ok",
+              "token_ids_sha256": "7350965be852064837122015d518a8484edc87e4e1e2e210de1f37cd7769d7aa"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "input_wh": [
+                331,
+                331
+              ],
+              "rgb_fingerprint": "7ec06235d56fd43f",
+              "visual_fingerprint": "e9b8191ddbd7d503",
+              "generated_tokens": 120,
+              "status": "ok",
+              "token_ids_sha256": "d0d6db8e4ddb9a3f3e2c6ca3d15b9e051b95efe79470cebf631b73cfc2b65558"
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "input_wh": [
+                332,
+                332
+              ],
+              "rgb_fingerprint": "b2072ffa066323a1",
+              "visual_fingerprint": "f965df3f64f4bd8f",
+              "generated_tokens": 31,
+              "status": "ok",
+              "token_ids_sha256": "2f57b4c00e1054a86c39cf3477ebca34afabd520a65b9346edde8c33aff6cc33"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        }
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 43978.096377,
+          "prefill_ms": 13763.837999999998,
+          "decode_ms": 30096.845,
+          "sample_ms": 107.39900000000002,
+          "vision_ms": 6498.13136,
+          "preprocess_ms": 104.26513399999999,
+          "generated_tokens": 1140,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 154,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.06374172185430464,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "conditional_contrast": {
+          "language_ms": 45319.879388,
+          "prefill_ms": 21518.287,
+          "decode_ms": 23709.033000000003,
+          "sample_ms": 83.937,
+          "vision_ms": 10224.91736,
+          "preprocess_ms": 70.880841,
+          "generated_tokens": 872,
+          "tile_count": 11,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 198,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.3728813559322034,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      },
+      "process_wall_ms": 92564.63263399928,
+      "peak_process_rss_kib": 935632,
+      "min_soc_temp_c": 44.384,
+      "max_soc_temp_c": 61.0,
+      "metrics": {
+        "language_ms": 89297.97576500001,
+        "prefill_ms": 35282.125,
+        "decode_ms": 53805.878,
+        "sample_ms": 191.33600000000004,
+        "vision_ms": 16723.048720000003,
+        "preprocess_ms": 175.145975,
+        "generated_tokens": 2012,
+        "tile_count": 18,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0
+      }
+    },
+    "b-variant": {
+      "mode": "variant",
+      "pages": {
+        "omni-en-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "e47f570db5521dca0673a25be46ff2dede79d1ed3528db284872c38515a15d9f",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "changed_tiles": 1,
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1425,
+            "approx_cer": 0.0979498861047836
+          },
+          "metrics": {
+            "language_ms": 14998.842423999999,
+            "prefill_ms": 3904.3689999999997,
+            "decode_ms": 11051.587,
+            "sample_ms": 39.188,
+            "vision_ms": 2350.693945,
+            "preprocess_ms": 38.086128,
+            "generated_tokens": 410,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "input_wh": [
+                1483,
+                1141
+              ],
+              "rgb_fingerprint": "c14733b02596bffa",
+              "visual_fingerprint": "d22c476625461d0b",
+              "generated_tokens": 201,
+              "status": "ok",
+              "token_ids_sha256": "46a32b16bad323cad684251950970b29b98a3c189e7c1c465a4812fa78a5ba60"
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "9b1cf3e6f176de36",
+              "visual_fingerprint": "8a005e1f9068aec0",
+              "generated_tokens": 209,
+              "status": "ok",
+              "token_ids_sha256": "da9d6425130b24bfe22f46362173e5cb228c26fb369d7a36cf83b78af290b37b"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "omni-zh-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "e8b5a37150767f03efa6b125503a999ccddc001cb27a6a4f42e66164514dc581",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "changed_tiles": 3,
+          "diagnostic_flat_cer": {
+            "edits": 7,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.019337016574585635
+          },
+          "metrics": {
+            "language_ms": 16745.31914,
+            "prefill_ms": 5814.809,
+            "decode_ms": 10889.028,
+            "sample_ms": 37.916,
+            "vision_ms": 2738.829609,
+            "preprocess_ms": 37.120419999999996,
+            "generated_tokens": 403,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "input_wh": [
+                1557,
+                1198
+              ],
+              "rgb_fingerprint": "70a32732fd776568",
+              "visual_fingerprint": "ccb94de4c501d8d0",
+              "generated_tokens": 56,
+              "status": "ok",
+              "token_ids_sha256": "2fc3747365c5b8c4c244fb1a3540ae392a534d6471704fe9370149d7c59be512"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "input_wh": [
+                1394,
+                1073
+              ],
+              "rgb_fingerprint": "76c771892d21a875",
+              "visual_fingerprint": "e112286e4afd3984",
+              "generated_tokens": 242,
+              "status": "ok",
+              "token_ids_sha256": "80bc07e66e700f0194219eea78745b28d2e3c5f68cffa434493b5f794796ed50"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "input_wh": [
+                1389,
+                1069
+              ],
+              "rgb_fingerprint": "bbdf14f20f3b9d9e",
+              "visual_fingerprint": "c5b850a4a1e7e985",
+              "generated_tokens": 105,
+              "status": "ok",
+              "token_ids_sha256": "8c9b734c35970588a2d531b84f34a0cdb2f78b22305b6d15a411a752311d84e3"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference": 3
+          }
+        },
+        "omni-mixed-single-dev": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "a273f8dad2e7c23c6b843fe998dd3eaaba10f0b3e1f274eeb64a43a75a9c7891",
+          "reference_sha256": "947a0e9cae4b3c4ba179dadf1177085db307b7500be5a06b7b635c9e1f5309d8",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 18,
+            "reference_chars": 737,
+            "prediction_chars": 731,
+            "approx_cer": 0.024423337856173677
+          },
+          "metrics": {
+            "language_ms": 12443.324334,
+            "prefill_ms": 3878.592,
+            "decode_ms": 8531.372,
+            "sample_ms": 30.579,
+            "vision_ms": 1716.397839,
+            "preprocess_ms": 24.247127,
+            "generated_tokens": 327,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "81f5b9be2e008311",
+              "visual_fingerprint": "7946a3287fe79387",
+              "generated_tokens": 136,
+              "status": "ok",
+              "token_ids_sha256": "ccb069858922a1de04a9604df307445dea1e10796c5c8c36a5894012e4a89f24"
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "0e36a77859c45549",
+              "visual_fingerprint": "879d083e8b8b72e0",
+              "generated_tokens": 191,
+              "status": "ok",
+              "token_ids_sha256": "00868b4fbb88370d8bef0e80c4659fcd6fdb9b1c4a4868993c25e2966f64b11f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "cord-024-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "changed_tiles": 2,
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "metrics": {
+            "language_ms": 9136.232335,
+            "prefill_ms": 3893.102,
+            "decode_ms": 5224.0,
+            "sample_ms": 17.392,
+            "vision_ms": 1656.2926240000002,
+            "preprocess_ms": 11.289543,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "1eb02169768ef977",
+              "visual_fingerprint": "02621149523391ac",
+              "generated_tokens": 9,
+              "status": "ok",
+              "token_ids_sha256": "cab6eaf31ab8ecfde772435016dc136c9e75df104f3181fb4cf185bbd3ddd4a8"
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "1d124b78180c7ae3",
+              "visual_fingerprint": "7c055ebe0b4de31e",
+              "generated_tokens": 171,
+              "status": "ok",
+              "token_ids_sha256": "7b143a9d8672181a8a55a2f863e2504d5b50c0db0e6388e174940e9f1dc93032"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "cord-070-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "8e13906ad06cbd258bbd0e16ca3b0c4348bba6e22e40f4a36d4787b166ff8114",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "changed_tiles": 4,
+          "diagnostic_flat_cer": {
+            "edits": 2,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0060790273556231
+          },
+          "metrics": {
+            "language_ms": 18014.701893999998,
+            "prefill_ms": 7682.951000000001,
+            "decode_ms": 10291.517,
+            "sample_ms": 36.67,
+            "vision_ms": 3432.250846,
+            "preprocess_ms": 29.555752000000002,
+            "generated_tokens": 392,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "4f451b50d597c062",
+              "visual_fingerprint": "c8e361f67714772d",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "e436958c710f24f3",
+              "visual_fingerprint": "0fde06bbdcad7f19",
+              "generated_tokens": 130,
+              "status": "ok",
+              "token_ids_sha256": "7c8af3c38a5e37f049d1df7d8857ac5724b484849b58fa0e2b8cc791b45c26b5"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "0a71cdf50fd58a7d",
+              "visual_fingerprint": "fedee65b14b7da65",
+              "generated_tokens": 122,
+              "status": "ok",
+              "token_ids_sha256": "fa0b173cd23aa0d58eb14c60004a4be1dee09e036a0137fbb5de799d0ff7f398"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "5f0ce147ae0e4880",
+              "visual_fingerprint": "73eb0d5f7e578220",
+              "generated_tokens": 134,
+              "status": "ok",
+              "token_ids_sha256": "9220c2d0cd10677167d0e80b8069377f4daea7be3de960150cd6a005dc23983f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "cord-068-dev": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "d26c36124b55824dc81347c1a52d9624ada6ae39b48b28dda5527c483df198dc",
+          "reference_sha256": "d35636a96258bd9eabe17da72438f57666238fab996a03ee6433cf8489aaf552",
+          "changed_tiles": 1,
+          "diagnostic_flat_cer": {
+            "edits": 195,
+            "reference_chars": 45,
+            "prediction_chars": 223,
+            "approx_cer": 4.333333333333333
+          },
+          "metrics": {
+            "language_ms": 17854.098836,
+            "prefill_ms": 9495.064,
+            "decode_ms": 8327.07,
+            "sample_ms": 28.866,
+            "vision_ms": 4213.151675,
+            "preprocess_ms": 19.388835,
+            "generated_tokens": 300,
+            "tile_count": 5,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "091c8ff275e63957",
+              "visual_fingerprint": "75a541102bb5adbb",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "input_wh": [
+                204,
+                204
+              ],
+              "rgb_fingerprint": "e3bcb0ca8bfea331",
+              "visual_fingerprint": "3e5f56980630b035",
+              "generated_tokens": 133,
+              "status": "ok",
+              "token_ids_sha256": "c7ac261744ef1bd7e9cc9ac86185cf4b675edeaff76bc7fcd4218b4d746dc7f9"
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "4967fcacd4a6bd9e",
+              "visual_fingerprint": "d55e446a7d2281a1",
+              "generated_tokens": 10,
+              "status": "ok",
+              "token_ids_sha256": "7350965be852064837122015d518a8484edc87e4e1e2e210de1f37cd7769d7aa"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "input_wh": [
+                331,
+                331
+              ],
+              "rgb_fingerprint": "7ec06235d56fd43f",
+              "visual_fingerprint": "e9b8191ddbd7d503",
+              "generated_tokens": 120,
+              "status": "ok",
+              "token_ids_sha256": "d0d6db8e4ddb9a3f3e2c6ca3d15b9e051b95efe79470cebf631b73cfc2b65558"
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "input_wh": [
+                332,
+                332
+              ],
+              "rgb_fingerprint": "b2072ffa066323a1",
+              "visual_fingerprint": "f965df3f64f4bd8f",
+              "generated_tokens": 31,
+              "status": "ok",
+              "token_ids_sha256": "2f57b4c00e1054a86c39cf3477ebca34afabd520a65b9346edde8c33aff6cc33"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        }
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 44187.485898,
+          "prefill_ms": 13597.77,
+          "decode_ms": 30471.986999999997,
+          "sample_ms": 107.68299999999999,
+          "vision_ms": 6805.921393,
+          "preprocess_ms": 99.453675,
+          "generated_tokens": 1140,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 154,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.06374172185430464,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "conditional_contrast": {
+          "language_ms": 45005.033064999996,
+          "prefill_ms": 21071.117,
+          "decode_ms": 23842.587,
+          "sample_ms": 82.928,
+          "vision_ms": 9301.695145000002,
+          "preprocess_ms": 60.23413,
+          "generated_tokens": 872,
+          "tile_count": 11,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 198,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.3728813559322034,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      },
+      "process_wall_ms": 92696.11231399904,
+      "peak_process_rss_kib": 935860,
+      "min_soc_temp_c": 44.384,
+      "max_soc_temp_c": 61.0,
+      "metrics": {
+        "language_ms": 89192.51896300001,
+        "prefill_ms": 34668.887,
+        "decode_ms": 54314.574,
+        "sample_ms": 190.611,
+        "vision_ms": 16107.616538000002,
+        "preprocess_ms": 159.68780499999997,
+        "generated_tokens": 2012,
+        "tile_count": 18,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0
+      }
+    },
+    "b-baseline": {
+      "mode": "baseline",
+      "pages": {
+        "omni-en-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "4bb433e9bd8ffa163b7c0a7b997f5b2409fadcb0a1ebc522d7ad301206212d27",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1426,
+            "approx_cer": 0.0979498861047836
+          },
+          "metrics": {
+            "language_ms": 14699.824727,
+            "prefill_ms": 3906.8320000000003,
+            "decode_ms": 10750.411,
+            "sample_ms": 38.945,
+            "vision_ms": 1853.609019,
+            "preprocess_ms": 37.330045,
+            "generated_tokens": 417,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "2427751e4cbd15ef",
+              "visual_fingerprint": "1e6660bdb462bfca",
+              "generated_tokens": 208,
+              "status": "ok",
+              "token_ids_sha256": "9495d02d36f5a7927e1fdb359d601db353eec25f48ca73133afa7be99aae4703"
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "input_wh": [
+                1483,
+                1483
+              ],
+              "rgb_fingerprint": "9b1cf3e6f176de36",
+              "visual_fingerprint": "8a005e1f9068aec0",
+              "generated_tokens": 209,
+              "status": "ok",
+              "token_ids_sha256": "da9d6425130b24bfe22f46362173e5cb228c26fb369d7a36cf83b78af290b37b"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "omni-zh-single-holdout": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "930ee369cf226298df06fcc085337dc3f508ac6097e3acb83d45096dadcd3595",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 12,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.03314917127071823
+          },
+          "metrics": {
+            "language_ms": 16841.805108,
+            "prefill_ms": 5884.099,
+            "decode_ms": 10916.157,
+            "sample_ms": 38.077,
+            "vision_ms": 2576.169425,
+            "preprocess_ms": 48.471797,
+            "generated_tokens": 401,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "input_wh": [
+                1557,
+                1557
+              ],
+              "rgb_fingerprint": "ba67939869c6cf46",
+              "visual_fingerprint": "59738a0ea4035970",
+              "generated_tokens": 54,
+              "status": "ok",
+              "token_ids_sha256": "79a4c72bcf2f181ca92f597ff9160d0d6cabe7ffe90aaf0842dcde557c1169ae"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "input_wh": [
+                1394,
+                1394
+              ],
+              "rgb_fingerprint": "13f784bd24d93d64",
+              "visual_fingerprint": "730a16067903f18d",
+              "generated_tokens": 242,
+              "status": "ok",
+              "token_ids_sha256": "e9d8103ba9544510495d0c1ecb8a0379f81931cbbc6b4dcb0f29e14466e15707"
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "input_wh": [
+                1389,
+                1389
+              ],
+              "rgb_fingerprint": "f047a8e6bcf84d21",
+              "visual_fingerprint": "bce63265e6ffa565",
+              "generated_tokens": 105,
+              "status": "ok",
+              "token_ids_sha256": "586dd8c62608cea3bc0e811061b23c02d18aacb07cad2253e53e318588d5aa3f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference": 3
+          }
+        },
+        "omni-mixed-single-dev": {
+          "policy": "bounded_aspect",
+          "dataset": "OmniDocBench",
+          "prediction_sha256": "a273f8dad2e7c23c6b843fe998dd3eaaba10f0b3e1f274eeb64a43a75a9c7891",
+          "reference_sha256": "947a0e9cae4b3c4ba179dadf1177085db307b7500be5a06b7b635c9e1f5309d8",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 18,
+            "reference_chars": 737,
+            "prediction_chars": 731,
+            "approx_cer": 0.024423337856173677
+          },
+          "metrics": {
+            "language_ms": 12434.407791,
+            "prefill_ms": 3765.737,
+            "decode_ms": 8635.048999999999,
+            "sample_ms": 30.86,
+            "vision_ms": 1676.15396,
+            "preprocess_ms": 24.112669,
+            "generated_tokens": 327,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "omni-mixed-single-dev--tile-1.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "81f5b9be2e008311",
+              "visual_fingerprint": "7946a3287fe79387",
+              "generated_tokens": 136,
+              "status": "ok",
+              "token_ids_sha256": "ccb069858922a1de04a9604df307445dea1e10796c5c8c36a5894012e4a89f24"
+            },
+            {
+              "file": "omni-mixed-single-dev--tile-2.png",
+              "input_wh": [
+                1305,
+                1305
+              ],
+              "rgb_fingerprint": "0e36a77859c45549",
+              "visual_fingerprint": "879d083e8b8b72e0",
+              "generated_tokens": 191,
+              "status": "ok",
+              "token_ids_sha256": "00868b4fbb88370d8bef0e80c4659fcd6fdb9b1c4a4868993c25e2966f64b11f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false
+        },
+        "cord-024-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "metrics": {
+            "language_ms": 8715.416793,
+            "prefill_ms": 3940.522,
+            "decode_ms": 4756.127,
+            "sample_ms": 17.125,
+            "vision_ms": 1706.096754,
+            "preprocess_ms": 12.502585,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "8c24cf485e9c03eb",
+              "visual_fingerprint": "3002b7c14d99a0dd",
+              "generated_tokens": 9,
+              "status": "ok",
+              "token_ids_sha256": "cab6eaf31ab8ecfde772435016dc136c9e75df104f3181fb4cf185bbd3ddd4a8"
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "input_wh": [
+                569,
+                569
+              ],
+              "rgb_fingerprint": "39aec5c26c9e8a1e",
+              "visual_fingerprint": "ec4a01955aef3e52",
+              "generated_tokens": 171,
+              "status": "ok",
+              "token_ids_sha256": "7b143a9d8672181a8a55a2f863e2504d5b50c0db0e6388e174940e9f1dc93032"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "cord-070-holdout": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "f31f8c77703992e09ec5cb242be4dfb0cfa1722133f490fc5dffa450d6118894",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 4,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0121580547112462
+          },
+          "metrics": {
+            "language_ms": 16455.889529,
+            "prefill_ms": 7855.604,
+            "decode_ms": 8566.137999999999,
+            "sample_ms": 31.127000000000002,
+            "vision_ms": 3448.563764,
+            "preprocess_ms": 36.036879,
+            "generated_tokens": 327,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "d138a352d5f519cd",
+              "visual_fingerprint": "309ef607d334b797",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "6ab0466ddd66639f",
+              "visual_fingerprint": "88fb642995b7a3d8",
+              "generated_tokens": 65,
+              "status": "ok",
+              "token_ids_sha256": "88b2a6c2ebbed2afab699e67409c7e1251e5b68e3b2031db9ba1111b9e258223"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "dade3c97517ee9e5",
+              "visual_fingerprint": "204508e06241ddd3",
+              "generated_tokens": 122,
+              "status": "ok",
+              "token_ids_sha256": "fa0b173cd23aa0d58eb14c60004a4be1dee09e036a0137fbb5de799d0ff7f398"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "input_wh": [
+                635,
+                635
+              ],
+              "rgb_fingerprint": "11694b5367caf382",
+              "visual_fingerprint": "ae15de77662d8d6e",
+              "generated_tokens": 134,
+              "status": "ok",
+              "token_ids_sha256": "9220c2d0cd10677167d0e80b8069377f4daea7be3de960150cd6a005dc23983f"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": false,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "cord-068-dev": {
+          "policy": "conditional_contrast",
+          "dataset": "CORD v2",
+          "prediction_sha256": "9598f3f4c77d8bf8f60c0ac3c1fa091472ae3d720479c8ff1f97d0f17bebf1c8",
+          "reference_sha256": "d35636a96258bd9eabe17da72438f57666238fab996a03ee6433cf8489aaf552",
+          "changed_tiles": 0,
+          "diagnostic_flat_cer": {
+            "edits": 491,
+            "reference_chars": 45,
+            "prediction_chars": 518,
+            "approx_cer": 10.911111111111111
+          },
+          "metrics": {
+            "language_ms": 27620.547649,
+            "prefill_ms": 9662.214,
+            "decode_ms": 17888.603,
+            "sample_ms": 63.88700000000001,
+            "vision_ms": 4430.792781,
+            "preprocess_ms": 19.919086,
+            "generated_tokens": 679,
+            "tile_count": 5,
+            "limited_tiles": 1,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "roi_evidence": [
+            {
+              "file": "cord-068-dev--tile-1.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "091c8ff275e63957",
+              "visual_fingerprint": "75a541102bb5adbb",
+              "generated_tokens": 6,
+              "status": "ok",
+              "token_ids_sha256": "a4f3c395b23909c50275c5d02b6a82a067d349ca2a99c181f2cf19c48ce427a8"
+            },
+            {
+              "file": "cord-068-dev--tile-2.png",
+              "input_wh": [
+                204,
+                204
+              ],
+              "rgb_fingerprint": "de0c52addeaa5198",
+              "visual_fingerprint": "76a7788cfe11c22f",
+              "generated_tokens": 512,
+              "status": "limit",
+              "token_ids_sha256": "2268edefa5364906b84a0154c4a423228dbb2f030e81e46f311fb3a69bbfd8ed"
+            },
+            {
+              "file": "cord-068-dev--tile-3.png",
+              "input_wh": [
+                236,
+                236
+              ],
+              "rgb_fingerprint": "4967fcacd4a6bd9e",
+              "visual_fingerprint": "d55e446a7d2281a1",
+              "generated_tokens": 10,
+              "status": "ok",
+              "token_ids_sha256": "7350965be852064837122015d518a8484edc87e4e1e2e210de1f37cd7769d7aa"
+            },
+            {
+              "file": "cord-068-dev--tile-4.png",
+              "input_wh": [
+                331,
+                331
+              ],
+              "rgb_fingerprint": "7ec06235d56fd43f",
+              "visual_fingerprint": "e9b8191ddbd7d503",
+              "generated_tokens": 120,
+              "status": "ok",
+              "token_ids_sha256": "d0d6db8e4ddb9a3f3e2c6ca3d15b9e051b95efe79470cebf631b73cfc2b65558"
+            },
+            {
+              "file": "cord-068-dev--tile-5.png",
+              "input_wh": [
+                332,
+                332
+              ],
+              "rgb_fingerprint": "b2072ffa066323a1",
+              "visual_fingerprint": "f965df3f64f4bd8f",
+              "generated_tokens": 31,
+              "status": "ok",
+              "token_ids_sha256": "2f57b4c00e1054a86c39cf3477ebca34afabd520a65b9346edde8c33aff6cc33"
+            }
+          ],
+          "roi_status": [
+            "ok",
+            "limit",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "limited": true,
+          "empty_page": false,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        }
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 43976.037626,
+          "prefill_ms": 13556.668000000001,
+          "decode_ms": 30301.617,
+          "sample_ms": 107.88199999999999,
+          "vision_ms": 6105.932403999999,
+          "preprocess_ms": 109.91451099999999,
+          "generated_tokens": 1145,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 159,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.0658112582781457,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "conditional_contrast": {
+          "language_ms": 52791.853971000004,
+          "prefill_ms": 21458.34,
+          "decode_ms": 31210.868,
+          "sample_ms": 112.13900000000001,
+          "vision_ms": 9585.453299,
+          "preprocess_ms": 68.45855,
+          "generated_tokens": 1186,
+          "tile_count": 11,
+          "limited_tiles": 1,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 496,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.9340866290018832,
+          "limited_pages": 1,
+          "empty_pages": 0,
+          "formal_cer_text_micro": null,
+          "formal_receipt_field_f1_micro": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      },
+      "process_wall_ms": 99747.0534799977,
+      "peak_process_rss_kib": 947088,
+      "min_soc_temp_c": 46.23,
+      "max_soc_temp_c": 61.923,
+      "metrics": {
+        "language_ms": 96767.89159700004,
+        "prefill_ms": 35015.00800000001,
+        "decode_ms": 61512.485,
+        "sample_ms": 220.021,
+        "vision_ms": 15691.385703,
+        "preprocess_ms": 178.373061,
+        "generated_tokens": 2331,
+        "tile_count": 18,
+        "limited_tiles": 1,
+        "empty_eog_tiles": 0
+      }
+    }
+  },
+  "combined": {
+    "baseline": {
+      "round_count": 2,
+      "process_wall_mean_ms": 101178.77574949853,
+      "repeat_page_equal": {
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "omni-mixed-single-dev": true,
+        "cord-024-holdout": true,
+        "cord-070-holdout": true,
+        "cord-068-dev": true
+      },
+      "repeat_tile_token_equal": {
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "omni-mixed-single-dev": true,
+        "cord-024-holdout": true,
+        "cord-070-holdout": true,
+        "cord-068-dev": true
+      },
+      "mean_metrics": {
+        "language_ms": 97851.78212300001,
+        "prefill_ms": 35036.4755,
+        "decode_ms": 62574.0765,
+        "sample_ms": 220.54649999999998,
+        "vision_ms": 15813.0515485,
+        "preprocess_ms": 177.41947750000003,
+        "generated_tokens": 2331,
+        "tile_count": 18,
+        "limited_tiles": 1,
+        "empty_eog_tiles": 0
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 44361.9125815,
+          "prefill_ms": 13637.3065,
+          "decode_ms": 30606.905,
+          "sample_ms": 107.797,
+          "vision_ms": 6197.444433999999,
+          "preprocess_ms": 111.30811549999999,
+          "generated_tokens": 1145,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 159,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.0658112582781457,
+          "limited_pages": 0,
+          "empty_pages": 0
+        },
+        "conditional_contrast": {
+          "language_ms": 53489.869541500004,
+          "prefill_ms": 21399.169,
+          "decode_ms": 31967.171499999997,
+          "sample_ms": 112.74950000000001,
+          "vision_ms": 9615.6071145,
+          "preprocess_ms": 66.111362,
+          "generated_tokens": 1186,
+          "tile_count": 11,
+          "limited_tiles": 1,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 496,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.9340866290018832,
+          "limited_pages": 1,
+          "empty_pages": 0,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      }
+    },
+    "variant": {
+      "round_count": 2,
+      "process_wall_mean_ms": 92630.37247399916,
+      "repeat_page_equal": {
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "omni-mixed-single-dev": true,
+        "cord-024-holdout": true,
+        "cord-070-holdout": true,
+        "cord-068-dev": true
+      },
+      "repeat_tile_token_equal": {
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "omni-mixed-single-dev": true,
+        "cord-024-holdout": true,
+        "cord-070-holdout": true,
+        "cord-068-dev": true
+      },
+      "mean_metrics": {
+        "language_ms": 89245.24736400001,
+        "prefill_ms": 34975.506,
+        "decode_ms": 54060.225999999995,
+        "sample_ms": 190.9735,
+        "vision_ms": 16415.332629000004,
+        "preprocess_ms": 167.41688999999997,
+        "generated_tokens": 2012,
+        "tile_count": 18,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0
+      },
+      "groups": {
+        "bounded_aspect": {
+          "language_ms": 44082.7911375,
+          "prefill_ms": 13680.804,
+          "decode_ms": 30284.415999999997,
+          "sample_ms": 107.541,
+          "vision_ms": 6652.0263765,
+          "preprocess_ms": 101.8594045,
+          "generated_tokens": 1140,
+          "tile_count": 7,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 154,
+          "diagnostic_reference_chars": 2416,
+          "diagnostic_micro_cer": 0.06374172185430464,
+          "limited_pages": 0,
+          "empty_pages": 0
+        },
+        "conditional_contrast": {
+          "language_ms": 45162.4562265,
+          "prefill_ms": 21294.701999999997,
+          "decode_ms": 23775.81,
+          "sample_ms": 83.4325,
+          "vision_ms": 9763.3062525,
+          "preprocess_ms": 65.5574855,
+          "generated_tokens": 872,
+          "tile_count": 11,
+          "limited_tiles": 0,
+          "empty_eog_tiles": 0,
+          "diagnostic_edits": 198,
+          "diagnostic_reference_chars": 531,
+          "diagnostic_micro_cer": 0.3728813559322034,
+          "limited_pages": 0,
+          "empty_pages": 0,
+          "diagnostic_receipt_hits": 13,
+          "diagnostic_receipt_total": 13
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+--- R17/main.cpp
++++ S6/main.cpp
+@@ -230,14 +230,15 @@
+         mContext->os = nullptr;
+         const auto elapsed = elapsed_ms(start);
+         const auto* context = getContext();
+-        if (sink.text.empty() || (context->status != LlmStatus::NORMAL_FINISHED && context->status != LlmStatus::MAX_TOKENS_FINISHED))
++        if (context->status != LlmStatus::NORMAL_FINISHED && context->status != LlmStatus::MAX_TOKENS_FINISHED)
+             throw std::runtime_error("MNN generation did not return a valid result");
+         const bool ended = context->status == LlmStatus::NORMAL_FINISHED;
+         const int count = context->gen_seq_len - (ended ? 1 : 0);
+-        if (context->prompt_len != static_cast<int>(request_.positions.size()) || count <= 0 ||
++        if (context->prompt_len != static_cast<int>(request_.positions.size()) || count < 0 || (count == 0 && !sink.text.empty()) ||
+             tokens_.size() != static_cast<size_t>(count + (ended ? 1 : 0)))
+             throw std::runtime_error("unexpected token trace or prompt size");
+-        return {std::move(sink.text), tokens_, json{{"status", ended ? "ok" : "limit"},
++        const bool empty_text = sink.text.empty();
++        return {std::move(sink.text), tokens_, json{{"status", ended ? (empty_text ? "empty_eog" : "ok") : "limit"},
+             {"prompt_tokens", context->prompt_len}, {"generated_tokens", count}, {"language_ms", elapsed},
+             {"first_text_ms", sink.first_ms}, {"prefill_ms", context->prefill_us / 1000.0},
+             {"decode_ms", context->decode_us / 1000.0}, {"sample_ms", context->sample_us / 1000.0},

@@ -1,0 +1,38 @@
+{
+  "source": "verified S5 serialized four real Q4/64 projection fixtures; runtime metadata packing not yet audited",
+  "layers": {
+    "qkv": {
+      "metadata_values": 196608,
+      "finite_values": 196608,
+      "fp16_fp32_fp16_bitwise_equal": true,
+      "q4_payload_bytes": 3145728,
+      "serialized_fp16_metadata_bytes": 393216,
+      "hypothetical_fp32_metadata_bytes": 786432
+    },
+    "gate": {
+      "metadata_values": 114688,
+      "finite_values": 114688,
+      "fp16_fp32_fp16_bitwise_equal": true,
+      "q4_payload_bytes": 1835008,
+      "serialized_fp16_metadata_bytes": 229376,
+      "hypothetical_fp32_metadata_bytes": 458752
+    },
+    "up": {
+      "metadata_values": 114688,
+      "finite_values": 114688,
+      "fp16_fp32_fp16_bitwise_equal": true,
+      "q4_payload_bytes": 1835008,
+      "serialized_fp16_metadata_bytes": 229376,
+      "hypothetical_fp32_metadata_bytes": 458752
+    },
+    "down": {
+      "metadata_values": 114688,
+      "finite_values": 114688,
+      "fp16_fp32_fp16_bitwise_equal": true,
+      "q4_payload_bytes": 1835008,
+      "serialized_fp16_metadata_bytes": 229376,
+      "hypothetical_fp32_metadata_bytes": 458752
+    }
+  },
+  "hypothesis": "FP32 scale/zero metadata loads visible in archived ARM TILE_1 source; exact runtime transformations and representability must be proven, no inference benchmark"
+}

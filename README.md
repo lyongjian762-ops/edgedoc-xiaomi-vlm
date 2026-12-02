@@ -1,45 +1,40 @@
 # EdgeDoc Cam · Xiaomi-OCR-0
 
-在鲁班猫 4（RK3588S）上部署单页文档 OCR，使用 C++ 串接推理库，实测 CPU、NPU 和 Mali-G610 GPU。覆盖 PC 功能基线、板端推理、模型常驻、GPU 预处理、Decode 剖析、自定义 Q4 OpenCL 算子和整模型接入。
+在鲁班猫 4（RK3588S，4 GB）上部署 Xiaomi-OCR-0，用 C++ 串接 CPU、Mali-G610 GPU 和 NPU。仓库记录从 PC 功能基线到板端异构流水线的实现、逐阶段计时和 OCR 质量实验。
 
-[示例输入](s0/samples/zh-notice.png) · [OCR 输出](s1/results/pc-cpu-acceptance/single/page-1.md) · [C++ 入门讲解](docs/reading-the-cpp-pipeline.md) · [板端实验](s5/README.md)
+[示例输入](s0/samples/zh-notice.png) · [OCR 输出](s1/results/pc-cpu-acceptance/single/page-1.md) · [C++ 入门讲解](docs/reading-the-cpp-pipeline.md) · [实验索引](docs/experiments.md)
+
+## 当前板端路径
+
+```text
+原图 → CPU 解码与 V3 区域规划 → Mali 抗混叠缩放至 448×448
+    → RKNN NPU 视觉编码 → MNN CPU Q4/64 语言生成 → OCR 文本合并
+```
+
+S5 的 C++ runner 常驻模型，用两个特征槽交叠前端与语言生成。S6 在它前面验证自适应分块，当前复现实验通过 PNG 交接各区域。PC 上可独立使用 `edgedoc_cli` 和 llama.cpp/libmtmd 跑同一模型家族的功能基线。[异构流水线](s5/hetero-pipeline/README.md) · [自适应前端](s6/README.md)
 
 ## 真机结果
 
-下表为鲁班猫 4 V1（4 GB，eMMC Debian 11）代表性结果，计时范围各自注明。
+下表来自鲁班猫 4 V1 的 eMMC Debian 11 实测。各行使用对应实验的输入和计时范围。
 
 | 实验 | 结果 | 测量范围 |
 | --- | --- | --- |
-| CPU 与 RKNN → RKLLM | **51.64 → 13.13 秒，3.93×** | 同一张 448×448 合成页的完整进程耗时。两路使用各自的权重精度，OCR 正文一致。[数据](s5/results/board-comparison-2026-11-23-ow5SEL/summary.json) |
-| NPU 模型常驻 | **94.01 → 81.30 秒，减少 13.5%** | 五页累计进程耗时。模型加载从五次降到一次，输出逐字节一致。[数据](s5/results/board-resident-2026-11-24-1YZuKC/summary.json) |
-| OpenCV 与 Mali OpenCL 预处理 | **5.106 → 4.434 ms，1.15×** | 缩放和颜色转换，GPU 含数据交接。两路共用 CPU 解码。[数据](s5/results/board-gpu-preprocess-2026-11-24-6FnYRe/summary.json) |
-| RKNN 视觉接 MNN 语言 | CPU **37.27**，Mali **22.34 Token/s** | 生成阶段。两种 MNN 后端输入相同，输出均与参考正文一致。[数据](s5/results/board-npu-mnn-2026-11-24-eAgvzp/summary.json) |
-| 四比特语言投影 | 单行 CPU **0.086 ms**，Mali **0.976 ms** | 同一层、同一权重，计到主机可读结果。Mali 一次处理 128 行时，均摊约 **0.066 ms/行**。[数据](s5/results/board-mnn-linear-2026-11-24-CQVuiW/summary.json) |
-| 散热验证 | CPU 峰值温度 **85.9 → 58.2 °C** | 散热复测；连续三页耗时约 50.7–50.8 秒。[数据](s5/results/board-cooling-2026-11-26-Vn8Rr81e/summary.json) |
-| 自定义 Q4 Mali lm_head | MNN OpenCL **10.402 → 8.648 ms（−16.9%）** | 独立矩阵向量算子，CPU 本轮 6.539 ms；数值参考校验通过。[数据](s5/results/board-q4-gemv-2026-11-26-fXwmLVXJ/summary.json) |
-| 自定义算子接入完整 OCR | 混排页墙钟 **20.237 → 18.828 秒** | 两轮中位数，Decode 13.828 → 13.757 秒，未证明稳定的 Decode 提速；两版原始 MNN 输出存在差异。[数据](s5/results/board-head-integration-2026-11-26-ss30kNw3/summary.json) |
+| CPU 与 RKNN → RKLLM | **51.64 → 13.13 s** | 同一张 448×448 合成页的进程墙钟。使用各自的权重精度，正文一致。[记录](s5/results/board-comparison-2026-11-23-ow5SEL/summary.json) |
+| 常驻异构流水线 | **25.39 → 21.30 s** | 三页串行常驻与两槽流水线的进程墙钟，两轮中位数，输出一致。[记录](s5/hetero-pipeline/README.md) |
+| 五页 CPU / Mali 语言生成 | **38.16 / 26.70 Token/s** | 内容 Token 数除以累计 Decode 时间。两路视觉指纹一致，语言输出有差异。[记录](s5/holdout-cpu-gpu/README.md) |
+| V3 自适应分块 | **34.80% → 10.19%** | 三文档微平均诊断 CER。五页视觉请求从 5 次增至 17 次。[记录](s6/README.md) |
+| 最后一轮预处理 | **101.18 → 92.63 s** | 六页 ABBA 进程墙钟，18 个 ROI。输出从 2331 降至 2012 Token，每内容 Token 的 Decode 速度接近。[记录](s6/final-preprocess.md) |
 
-结果对应固定样本与上述配置。各实验说明记录了计时边界、逐轮数据和输出校验。多页结果来自小型开发集，保留组和文档正文 CER 留待后续评测。
+V3 是当前复现基线。最后一轮的纵向采样与条件式亮度增强是独立实验选项，分别在文档组与票据组验证。质量数据来自小型诊断集，正式评测仍需结构化输出与标注范围对齐。[质量指标](docs/ocr-quality-metrics-v1.md) · [计时口径](docs/s5-performance-audit.md)
 
-## 程序怎么走
+## 仓库导航
 
-```text
-图片 + OCR 提示词
-  ├─ C++ / llama.cpp + libmtmd → CPU 视觉与语言推理
-  └─ RKNN 视觉编码 → 图像特征 → RKLLM 或 MNN 语言生成
-                                └─ MNN 对照 CPU 与 Mali OpenCL
-  → Markdown 正文 + JSON 运行记录
-```
-
-| 内容 | 入口 |
+| 目录 | 内容 |
 | --- | --- |
-| PC 单页基线与 C++ 请求状态 | [S0/S1 验收](docs/pc-baseline.md) · [C++ 入口](src/edgedoc_cli.cpp) |
-| RKNN、RKLLM 转换与上板流程 | [S5 实验记录](s5/README.md) |
-| 同一进程连续识别多页 | [NPU 常驻](s5/npu-resident/README.md) |
-| GPU 缩放和视觉矩阵乘法 | [预处理](s5/gpu-preprocess/README.md) · [QKV 对照](s5/gpu-matmul/README.md) |
-| NPU 视觉特征接 MNN 与生成性能 | [MNN 混合链路](s5/mnn-hybrid/README.md) · [四比特单层](s5/mnn-linear/README.md) |
-| Decode 计算与内存带宽 | [逐算子剖析](s5/decode-profile/README.md) · [单行 lm_head](s5/lm-head/README.md) · [批量与带宽](s5/batch-bandwidth/README.md) |
-| 自定义 Mali 算子及整模型替换 | [Q4 GEMV](s5/lm-head-opencl/README.md) · [完整接入与验证](s5/lm-head-opencl/integration.md) |
+| [`src/`](src/) · [`s0/`](s0/) · [`s1/`](s1/) | C++ CLI、合成样本和 PC 验收 |
+| [`s5/`](s5/) | RKNN/RKLLM 上板、MNN 量化、异构流水线与 Decode 优化 |
+| [`s6/`](s6/) | 文档区域规划、预处理消融和质量评分核心 |
+| [`docs/`](docs/) · [`data/`](data/) | 实验索引、计时边界、质量规范和公开数据来源 |
 
 ## 在 PC 上跑第一张图
 
@@ -68,4 +63,4 @@ cmake --build build --target edgedoc_cli -j 4
 
 ## 文件与来源
 
-随仓库提供实验源码、三张自制文档、选取的原始计时、汇总与复现说明。模型及运行库按上游说明获取；公开结果不含模型权重、板端二进制、浮点操作数或第三方评测正文。第三方评测样本可按索引在数据集原处定位。[测试集索引](data/ocr-eval-mini/README.md) · [小米模型](https://github.com/xiaomi-research/Xiaomi-OCR-0) · [GGUF 转换](https://huggingface.co/prithivMLmods/Xiaomi-OCR-0-GGUF) · [RKNN](https://github.com/airockchip/rknn-toolkit2) · [RKLLM](https://github.com/airockchip/rknn-llm) · [MNN](https://github.com/alibaba/MNN)
+仓库提供实验源码、三张自制文档、选取的计时记录和统计汇总。完整板端档案保存在本地。复现实验时可按固定版本获取运行库、权重和第三方样本，再将生成的数据放入脚本所需的实验目录。[实验与复现索引](docs/experiments.md) · [测试集索引](data/ocr-eval-mini/README.md) · [小米模型](https://github.com/xiaomi-research/Xiaomi-OCR-0) · [GGUF 转换](https://huggingface.co/prithivMLmods/Xiaomi-OCR-0-GGUF) · [RKNN](https://github.com/airockchip/rknn-toolkit2) · [RKLLM](https://github.com/airockchip/rknn-llm) · [MNN](https://github.com/alibaba/MNN)

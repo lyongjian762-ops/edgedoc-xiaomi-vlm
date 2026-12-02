@@ -1,0 +1,94 @@
+{
+  "cpu-a": {
+    "pages": {
+      "omni-en-single-holdout": {
+        "edits": 229,
+        "reference_chars": 1317,
+        "prediction_chars": 1417,
+        "approx_cer": 0.1738800303720577
+      },
+      "omni-zh-single-holdout": {
+        "edits": 61,
+        "reference_chars": 362,
+        "prediction_chars": 345,
+        "approx_cer": 0.1685082872928177
+      },
+      "omni-zh-double-holdout": {
+        "edits": 540,
+        "reference_chars": 706,
+        "prediction_chars": 729,
+        "approx_cer": 0.7648725212464589
+      }
+    },
+    "aggregate": 0.3480083857442348
+  },
+  "cpu-b": {
+    "pages": {
+      "omni-en-single-holdout": {
+        "edits": 229,
+        "reference_chars": 1317,
+        "prediction_chars": 1417,
+        "approx_cer": 0.1738800303720577
+      },
+      "omni-zh-single-holdout": {
+        "edits": 61,
+        "reference_chars": 362,
+        "prediction_chars": 345,
+        "approx_cer": 0.1685082872928177
+      },
+      "omni-zh-double-holdout": {
+        "edits": 540,
+        "reference_chars": 706,
+        "prediction_chars": 729,
+        "approx_cer": 0.7648725212464589
+      }
+    },
+    "aggregate": 0.3480083857442348
+  },
+  "gpu-a": {
+    "pages": {
+      "omni-en-single-holdout": {
+        "edits": 230,
+        "reference_chars": 1317,
+        "prediction_chars": 1413,
+        "approx_cer": 0.17463933181473046
+      },
+      "omni-zh-single-holdout": {
+        "edits": 59,
+        "reference_chars": 362,
+        "prediction_chars": 347,
+        "approx_cer": 0.16298342541436464
+      },
+      "omni-zh-double-holdout": {
+        "edits": 556,
+        "reference_chars": 706,
+        "prediction_chars": 744,
+        "approx_cer": 0.7875354107648725
+      }
+    },
+    "aggregate": 0.35429769392033544
+  },
+  "gpu-b": {
+    "pages": {
+      "omni-en-single-holdout": {
+        "edits": 301,
+        "reference_chars": 1317,
+        "prediction_chars": 1349,
+        "approx_cer": 0.22854973424449507
+      },
+      "omni-zh-single-holdout": {
+        "edits": 59,
+        "reference_chars": 362,
+        "prediction_chars": 347,
+        "approx_cer": 0.16298342541436464
+      },
+      "omni-zh-double-holdout": {
+        "edits": 554,
+        "reference_chars": 706,
+        "prediction_chars": 753,
+        "approx_cer": 0.7847025495750708
+      }
+    },
+    "aggregate": 0.38322851153039833
+  }
+}

@@ -1,0 +1,23 @@
+--- a/source/backend/cpu/arm/arm64/low_memory/MNNGemmInt8AddBiasScale_ARMV82_w4_Unit.S
++++ b/source/backend/cpu/arm/arm64/low_memory/MNNGemmInt8AddBiasScale_ARMV82_w4_Unit.S
+@@ -99,6 +99,20 @@
+ .endm
+ 
+ asm_function MNNGemmInt8AddBiasScale_ARMV82_w4_Unit
++    // Diagnostic only: count calls without changing math or ABI.
++    cmp x7, #1
++    b.ne .Ledgedoc_many_fp32
++    adrp x16, edgedoc_fp32_single
++    add x16, x16, :lo12:edgedoc_fp32_single
++    b .Ledgedoc_add_fp32
++.Ledgedoc_many_fp32:
++    adrp x16, edgedoc_fp32_many
++    add x16, x16, :lo12:edgedoc_fp32_many
++.Ledgedoc_add_fp32:
++    ldxr x17, [x16]
++    add x17, x17, #1
++    stxr w15, x17, [x16]
++    cbnz w15, .Ledgedoc_add_fp32
+ /* 
+ struct QuanPostTreatParameters {
+     const float* scale;

@@ -1,0 +1,25 @@
+--- a/source/shape/SizeComputer.cpp
++++ b/source/shape/SizeComputer.cpp
+@@ -122,6 +122,22 @@
+     auto computeFactory = SizeComputerSuite::get();
+     // When op is nullptr, it means a copy op
+     if (nullptr != op) {
++        // EdgeDoc-only shape rule: no changes to ordinary Extra or BinaryOp.
++        if (op->type() == OpType_Extra && op->main_as_Extra() &&
++            op->main_as_Extra()->type() &&
++            op->main_as_Extra()->type()->str() == "EdgedocGateUpSilu") {
++            if (inputs.size() != 1 || outputs.size() != 1) return false;
++            auto in = inputs[0], out = outputs[0];
++            if (in->dimensions() != 4 || in->length(0) <= 0 ||
++                in->length(1) != 7168 || in->length(2) != 1 || in->length(3) != 1 ||
++                TensorUtils::getDescribe(in)->dimensionFormat != MNN_DATA_FORMAT_NC4HW4 ||
++                in->getType().code != halide_type_float) return false;
++            TensorUtils::copyShape(in, out, true);
++            out->buffer().type = in->buffer().type;
++            out->setLength(1, 3584);
++            return true;
++        }
++
+         if (op->main_type() == OpParameter_Blob) {
+             computeShapeForBlob(op->main_as_Blob(), outputs[0]);
+             return true;

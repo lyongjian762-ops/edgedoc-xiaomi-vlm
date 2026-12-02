@@ -1,0 +1,301 @@
+{
+  "process": {
+    "command": [
+      "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/edgedoc_pipeline",
+      "pipeline",
+      "gpu-aa-cubic",
+      "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+      "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+      "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+      "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+      "result",
+      "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/math-low.png",
+      "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/math-high.png",
+      "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/paragraph-low.png",
+      "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/paragraph-high.png"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "process_wall_ms": 16787.083186998643,
+    "peak_process_rss_kib": 921656,
+    "minimum_board_mem_available_kib": 2499684,
+    "opened_mali_device": true
+  },
+  "samples": [
+    {
+      "id": "math-low",
+      "file": "math-low.png",
+      "sha256": "d7adf776dda73162fafbb655b7d0a06e6bdef32c046c595d5c3f075ba1d80932",
+      "source": "omni-zh-single",
+      "annotation_id": 2,
+      "source_sha256": "f5a03228dac83bea5afc50cf86488ab7bb82c65de0df47fdda828e09ea6d0b3f",
+      "crop_box": [
+        155,
+        697,
+        693,
+        742
+      ],
+      "original_image_shape": [
+        1654,
+        2339
+      ],
+      "crop_shape": [
+        538,
+        45
+      ],
+      "simulated_whole_page_crop_shape": [
+        146,
+        9
+      ],
+      "canvas_shape": [
+        558,
+        558
+      ],
+      "quality": {
+        "edits": 0,
+        "reference_chars": 23,
+        "prediction_chars": 23,
+        "approx_cer": 0.0
+      },
+      "metrics": {
+        "decode_ms": 1163.628,
+        "fingerprint_ms": 16.718628,
+        "finish_ms": 5790.067665,
+        "first_text_ms": 1894.783982,
+        "generated_tokens": 35,
+        "gpu_configure_ms": 0.599958,
+        "gpu_kernel_ms": 1.634391,
+        "history_before_reset": 0,
+        "image_decode_ms": 12.864543,
+        "language_end_ms": 5789.91629,
+        "language_ms": 3062.210558,
+        "language_start_ms": 2727.685899,
+        "logical_length_after_reset": 0,
+        "original_height": 558,
+        "original_width": 558,
+        "page": 1,
+        "page_latency_ms": 3985.0489419999994,
+        "path": "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/math-low.png",
+        "prefill_ms": 1894.239,
+        "prepare_start_ms": 1805.018723,
+        "preprocess_ms": 4.601042,
+        "prompt_tokens": 268,
+        "ready_ms": 2727.400066,
+        "rgb_fingerprint": "d7a1050abaeeeb2e",
+        "sample_ms": 3.663,
+        "status": "ok",
+        "vision_end_ms": 2713.02994,
+        "vision_ms": 888.144923,
+        "vision_start_ms": 1824.867225,
+        "visual_fingerprint": "dff9baec8418e5da"
+      },
+      "negative_quadratic_formula_present": true
+    },
+    {
+      "id": "math-high",
+      "file": "math-high.png",
+      "sha256": "6b2e3c1ffca98c3b6ed2d2021d789fe13c556f7baa904c707fa9d2e8cecb9544",
+      "source": "omni-zh-single",
+      "annotation_id": 2,
+      "source_sha256": "f5a03228dac83bea5afc50cf86488ab7bb82c65de0df47fdda828e09ea6d0b3f",
+      "crop_box": [
+        155,
+        697,
+        693,
+        742
+      ],
+      "original_image_shape": [
+        1654,
+        2339
+      ],
+      "crop_shape": [
+        538,
+        45
+      ],
+      "simulated_whole_page_crop_shape": [
+        146,
+        9
+      ],
+      "canvas_shape": [
+        558,
+        558
+      ],
+      "quality": {
+        "edits": 0,
+        "reference_chars": 23,
+        "prediction_chars": 23,
+        "approx_cer": 0.0
+      },
+      "metrics": {
+        "decode_ms": 1137.219,
+        "fingerprint_ms": 5.492084,
+        "finish_ms": 8837.68743,
+        "first_text_ms": 1906.426275,
+        "generated_tokens": 35,
+        "gpu_configure_ms": 0.0,
+        "gpu_kernel_ms": 1.630181,
+        "history_before_reset": 303,
+        "image_decode_ms": 22.995877,
+        "language_end_ms": 8837.536347,
+        "language_ms": 3047.383514,
+        "language_start_ms": 5790.135915,
+        "logical_length_after_reset": 0,
+        "original_height": 558,
+        "original_width": 558,
+        "page": 2,
+        "page_latency_ms": 6110.170405999999,
+        "path": "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/math-high.png",
+        "prefill_ms": 1906.133,
+        "prepare_start_ms": 2727.517024,
+        "preprocess_ms": 17.603418,
+        "prompt_tokens": 268,
+        "ready_ms": 3579.68911,
+        "rgb_fingerprint": "dd503f7216911b2e",
+        "sample_ms": 3.602,
+        "status": "ok",
+        "vision_end_ms": 3576.544651,
+        "vision_ms": 806.018289,
+        "vision_start_ms": 2770.516154,
+        "visual_fingerprint": "22b64b4c52f242b8"
+      },
+      "negative_quadratic_formula_present": true
+    },
+    {
+      "id": "paragraph-low",
+      "file": "paragraph-low.png",
+      "sha256": "978f73b37c8c416898f96fb2dfc252035e36c44005beeae611a2c22129f06db0",
+      "source": "omni-zh-double",
+      "annotation_id": 6,
+      "source_sha256": "1c3643fdde43d30df3e7fb07e02c403dcb5c90157527579707821e778acf15a6",
+      "crop_box": [
+        214,
+        212,
+        808,
+        412
+      ],
+      "original_image_shape": [
+        1654,
+        2339
+      ],
+      "crop_shape": [
+        594,
+        200
+      ],
+      "simulated_whole_page_crop_shape": [
+        161,
+        38
+      ],
+      "canvas_shape": [
+        614,
+        614
+      ],
+      "quality": {
+        "edits": 0,
+        "reference_chars": 99,
+        "prediction_chars": 99,
+        "approx_cer": 0.0
+      },
+      "metrics": {
+        "decode_ms": 1633.027,
+        "fingerprint_ms": 5.516876,
+        "finish_ms": 12360.177034,
+        "first_text_ms": 1883.287189,
+        "generated_tokens": 59,
+        "gpu_configure_ms": 0.506042,
+        "gpu_kernel_ms": 1.923964,
+        "history_before_reset": 303,
+        "image_decode_ms": 10.204542,
+        "language_end_ms": 12360.018076,
+        "language_ms": 3522.247812,
+        "language_start_ms": 8837.753347,
+        "logical_length_after_reset": 0,
+        "original_height": 614,
+        "original_width": 614,
+        "page": 3,
+        "page_latency_ms": 6569.881577,
+        "path": "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/paragraph-low.png",
+        "prefill_ms": 1883.054,
+        "prepare_start_ms": 5790.295457,
+        "preprocess_ms": 4.855667,
+        "prompt_tokens": 268,
+        "ready_ms": 6652.98896,
+        "rgb_fingerprint": "0defc89d508e3187",
+        "sample_ms": 5.577,
+        "status": "ok",
+        "vision_end_ms": 6649.865793,
+        "vision_ms": 842.070043,
+        "vision_start_ms": 5807.786417,
+        "visual_fingerprint": "aab6edd5d499a5df"
+      }
+    },
+    {
+      "id": "paragraph-high",
+      "file": "paragraph-high.png",
+      "sha256": "d1c575ce1e8be3db6881c2ea3783d980d7b3f3582d82c322958e668df760491a",
+      "source": "omni-zh-double",
+      "annotation_id": 6,
+      "source_sha256": "1c3643fdde43d30df3e7fb07e02c403dcb5c90157527579707821e778acf15a6",
+      "crop_box": [
+        214,
+        212,
+        808,
+        412
+      ],
+      "original_image_shape": [
+        1654,
+        2339
+      ],
+      "crop_shape": [
+        594,
+        200
+      ],
+      "simulated_whole_page_crop_shape": [
+        161,
+        38
+      ],
+      "canvas_shape": [
+        614,
+        614
+      ],
+      "quality": {
+        "edits": 1,
+        "reference_chars": 99,
+        "prediction_chars": 98,
+        "approx_cer": 0.010101010101010102
+      },
+      "metrics": {
+        "decode_ms": 2106.334,
+        "fingerprint_ms": 5.501125,
+        "finish_ms": 16353.66256,
+        "first_text_ms": 1880.714981,
+        "generated_tokens": 53,
+        "gpu_configure_ms": 0.0,
+        "gpu_kernel_ms": 1.925218,
+        "history_before_reset": 327,
+        "image_decode_ms": 10.537918,
+        "language_end_ms": 16353.509727,
+        "language_ms": 3993.267651,
+        "language_start_ms": 12360.226034,
+        "logical_length_after_reset": 0,
+        "original_height": 614,
+        "original_width": 614,
+        "page": 4,
+        "page_latency_ms": 7515.796922000001,
+        "path": "${BOARD_ROOT}/s5-ocr-quality-diagnostic-2026-12-01.rOHrCPxq/inputs/paragraph-high.png",
+        "prefill_ms": 1880.427,
+        "prepare_start_ms": 8837.865638,
+        "preprocess_ms": 8.107751,
+        "prompt_tokens": 268,
+        "ready_ms": 9726.008811,
+        "rgb_fingerprint": "9797c9d8b329c363",
+        "sample_ms": 5.859,
+        "status": "ok",
+        "vision_end_ms": 9722.856477,
+        "vision_ms": 863.950587,
+        "vision_start_ms": 8858.896557,
+        "visual_fingerprint": "dbf206a337b49771"
+      }
+    }
+  ],
+  "method": "oracle crop; bicubic downsample/upsample low detail; same square canvas and same board preprocessing"
+}

@@ -1,0 +1,18 @@
+--- a/source/backend/opencl/execution/cl/binary_buf.cl
++++ b/source/backend/opencl/execution/cl/binary_buf.cl
+@@ -137,3 +137,15 @@
+         vstore4(CONVERT_OUTPUT4(out), offset, output);
+     }
+ }
++
++// EdgeDoc: read Gate and Up directly, without two Slice/Raster outputs.
++__kernel void edgedoc_gateup_silu(__private int global_dim0, __private int global_dim1,
++                                 __global const INPUT_TYPE* input,
++                                 __global OUTPUT_TYPE* output) {
++    int i = get_global_id(0), y = get_global_id(1);
++    if (i >= global_dim0 || y >= global_dim1) return;
++    float4 gate = convert_float4(vload4(i, input));
++    float4 up = convert_float4(vload4(i + global_dim0, input));
++    float4 out = up * (gate * native_recip((float4)1 + native_exp(-gate)));
++    vstore4(CONVERT_OUTPUT4(out), i, output);
++}

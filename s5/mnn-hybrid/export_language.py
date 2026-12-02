@@ -13,6 +13,10 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--extra-site", type=Path)
+    parser.add_argument("--quant-bit", type=int, choices=(4, 8), default=4,
+                        help="full-model weight bits; lower bits need separate backend verification")
+    parser.add_argument("--quant-block", type=int, choices=(32, 64, 128, 256), default=64,
+                        help="weights per quantization group (default preserves Q4/64 baseline)")
     args = parser.parse_args()
     source = args.mnn_source.resolve()
     model = args.model.resolve()
@@ -27,7 +31,7 @@ def main():
     build_args(export_parser)
     export_args = export_parser.parse_args([
         "--path", str(model), "--export", "mnn", "--dst_path", str(output),
-        "--quant_bit", "4", "--quant_block", "64",
+        "--quant_bit", str(args.quant_bit), "--quant_block", str(args.quant_block),
     ])
     output.mkdir()
     os.chdir(output)

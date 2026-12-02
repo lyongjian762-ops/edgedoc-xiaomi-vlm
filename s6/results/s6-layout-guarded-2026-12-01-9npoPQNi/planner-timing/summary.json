@@ -1,0 +1,46 @@
+{
+  "rounds": {
+    "a-v3": {
+      "analysis_ms_6_images": 506.042885,
+      "decode_ms_6_images": 182.379476,
+      "crop_write_ms_6_images": 754.3679079999999,
+      "analysis_ms_5_docs": 469.999006,
+      "png_hashes_match_baseline": 24
+    },
+    "a-v5": {
+      "analysis_ms_6_images": 546.199847,
+      "decode_ms_6_images": 182.39931,
+      "crop_write_ms_6_images": 745.736325,
+      "analysis_ms_5_docs": 509.5297599999999,
+      "png_hashes_match_baseline": 23
+    },
+    "b-v5": {
+      "analysis_ms_6_images": 529.878762,
+      "decode_ms_6_images": 181.696977,
+      "crop_write_ms_6_images": 741.691199,
+      "analysis_ms_5_docs": 493.236675,
+      "png_hashes_match_baseline": 23
+    },
+    "b-v3": {
+      "analysis_ms_6_images": 506.66092399999997,
+      "decode_ms_6_images": 182.233642,
+      "crop_write_ms_6_images": 752.911327,
+      "analysis_ms_5_docs": 470.854754,
+      "png_hashes_match_baseline": 24
+    }
+  },
+  "mean": {
+    "v3": {
+      "analysis_ms_6_images": 506.3519045,
+      "decode_ms_6_images": 182.306559,
+      "crop_write_ms_6_images": 753.6396175,
+      "analysis_ms_5_docs": 470.42688
+    },
+    "v5": {
+      "analysis_ms_6_images": 538.0393045000001,
+      "decode_ms_6_images": 182.0481435,
+      "crop_write_ms_6_images": 743.713762,
+      "analysis_ms_5_docs": 501.38321749999994
+    }
+  }
+}

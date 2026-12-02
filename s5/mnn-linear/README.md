@@ -28,7 +28,7 @@
 - [bench.cpp](bench.cpp) 把同一输入交给两个后端。先看 `benchmark_rows()` 里的输入行切片、打包和计时起止位置。
 - [summarize.py](summarize.py) 用独立解包后的四比特权重重算参考，并汇总两轮时长。
 
-从板端目录 `/path/to/board-run` 运行。
+从板端目录 `/home/cat/ai/edgedoc-xiaomi-vlm/s5-mnn-linear-2026-11-24.CQVuiW` 运行。
 
 ```sh
 export LD_LIBRARY_PATH="$PWD"

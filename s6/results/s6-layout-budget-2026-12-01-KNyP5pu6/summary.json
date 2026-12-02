@@ -1,0 +1,1410 @@
+{
+  "scope": "reused S6 development/diagnostic set, no formal acceptance or generalization claim",
+  "evaluation": "legacy S5/S6 diagnostic normalization for historical comparison; formal v1 metrics remain null until scope parser is validated",
+  "rounds": {
+    "a-v3": {
+      "mode": "v3",
+      "aggregate": {
+        "language_ms": 81540.86807000001,
+        "prefill_ms": 33246.057,
+        "decode_ms": 48108.33299999999,
+        "sample_ms": 168.59900000000002,
+        "vision_ms": 15487.434929000001,
+        "preprocess_ms": 160.48434899999995,
+        "generated_tokens": 1786,
+        "tile_count": 17,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 1,
+        "diagnostic_doc_cer": 0.1018867924528302,
+        "diagnostic_document_edits": 243,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "formal_cer_text_micro": null,
+        "formal_receipt_field_f1_micro": null,
+        "formal_critical_field_exact_rate": null,
+        "formal_formula_exact_rate": null,
+        "process_wall_ms": 85399.33758099869,
+        "peak_process_rss_kib": 941820,
+        "min_soc_temp_c": 37.0,
+        "max_soc_temp_c": 61.0
+      },
+      "pages": {
+        "cord-024-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "metrics": {
+            "language_ms": 8854.456765,
+            "prefill_ms": 3854.6059999999998,
+            "decode_ms": 4980.809,
+            "sample_ms": 16.956,
+            "vision_ms": 2251.22985,
+            "preprocess_ms": 18.761752,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "omni-en-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1426,
+            "approx_cer": 0.0979498861047836
+          },
+          "prediction_sha256": "4bb433e9bd8ffa163b7c0a7b997f5b2409fadcb0a1ebc522d7ad301206212d27",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "metrics": {
+            "language_ms": 14738.648773,
+            "prefill_ms": 3902.2129999999997,
+            "decode_ms": 10793.744999999999,
+            "sample_ms": 39.058,
+            "vision_ms": 1796.039763,
+            "preprocess_ms": 33.579878,
+            "generated_tokens": 417,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "omni-zh-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 12,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.03314917127071823
+          },
+          "prediction_sha256": "930ee369cf226298df06fcc085337dc3f508ac6097e3acb83d45096dadcd3595",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "metrics": {
+            "language_ms": 16764.258225999998,
+            "prefill_ms": 5865.848,
+            "decode_ms": 10856.885999999999,
+            "sample_ms": 37.739999999999995,
+            "vision_ms": 2624.732222,
+            "preprocess_ms": 49.03588,
+            "generated_tokens": 401,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference_count": 3
+          }
+        },
+        "cord-070-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 4,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0121580547112462
+          },
+          "prediction_sha256": "f31f8c77703992e09ec5cb242be4dfb0cfa1722133f490fc5dffa450d6118894",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "metrics": {
+            "language_ms": 17151.367891,
+            "prefill_ms": 7943.112999999999,
+            "decode_ms": 9173.491,
+            "sample_ms": 31.235999999999997,
+            "vision_ms": 3524.332937,
+            "preprocess_ms": 28.686002000000002,
+            "generated_tokens": 327,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "omni-zh-double-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 102,
+            "reference_chars": 706,
+            "prediction_chars": 806,
+            "approx_cer": 0.14447592067988668
+          },
+          "prediction_sha256": "7b1333a5c044781e5bf795cbc9e4174a41529db3301aea2b13a86257883d6b19",
+          "reference_sha256": "b5f6b65786b0e30df355d80b897596de13005cc5eaf8962ca7ecc98e67485f7d",
+          "metrics": {
+            "language_ms": 24032.136415,
+            "prefill_ms": 11680.277000000002,
+            "decode_ms": 12303.402,
+            "sample_ms": 43.608999999999995,
+            "vision_ms": 5291.100157,
+            "preprocess_ms": 30.420837000000002,
+            "generated_tokens": 461,
+            "tile_count": 6,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 1
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-double-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-5.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-6.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "empty_eog",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        }
+      },
+      "process": {
+        "command": [
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/edgedoc_pipeline_s6",
+          "pipeline",
+          "gpu-aa-cubic",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+          "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+          "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+          "result",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-024-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-024-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-en-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-en-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-4.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-4.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-5.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-6.png"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "process_wall_ms": 85399.33758099869,
+        "peak_process_rss_kib": 941820,
+        "minimum_board_mem_available_kib": 2521240,
+        "opened_mali_device": true
+      }
+    },
+    "a-v4": {
+      "mode": "v4",
+      "aggregate": {
+        "language_ms": 77109.49299800002,
+        "prefill_ms": 27021.245000000003,
+        "decode_ms": 49894.526999999995,
+        "sample_ms": 176.189,
+        "vision_ms": 12383.947368999998,
+        "preprocess_ms": 155.05393199999997,
+        "generated_tokens": 1862,
+        "tile_count": 14,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0,
+        "diagnostic_doc_cer": 0.129979035639413,
+        "diagnostic_document_edits": 310,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "formal_cer_text_micro": null,
+        "formal_receipt_field_f1_micro": null,
+        "formal_critical_field_exact_rate": null,
+        "formal_formula_exact_rate": null,
+        "process_wall_ms": 80571.51271999828,
+        "peak_process_rss_kib": 941248,
+        "min_soc_temp_c": 45.307,
+        "max_soc_temp_c": 61.923
+      },
+      "pages": {
+        "cord-024-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 59,
+            "reference_chars": 157,
+            "prediction_chars": 215,
+            "approx_cer": 0.37579617834394907
+          },
+          "prediction_sha256": "abd5b61b850470381b616ddefbaa81636abae723d1db60eeb99cbe04e611ea8e",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "metrics": {
+            "language_ms": 8077.386853,
+            "prefill_ms": 3856.2889999999998,
+            "decode_ms": 4204.394,
+            "sample_ms": 14.975999999999999,
+            "vision_ms": 2154.789175,
+            "preprocess_ms": 13.914085,
+            "generated_tokens": 158,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "omni-en-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 135,
+            "reference_chars": 1317,
+            "prediction_chars": 1438,
+            "approx_cer": 0.10250569476082004
+          },
+          "prediction_sha256": "fdbeb1f7195feeabc3efd54c2f9355b151f19a574eaa912f34c088b05efe29a1",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "metrics": {
+            "language_ms": 15019.922217,
+            "prefill_ms": 3986.4700000000003,
+            "decode_ms": 10990.948,
+            "sample_ms": 38.910000000000004,
+            "vision_ms": 1835.7312259999999,
+            "preprocess_ms": 33.944461000000004,
+            "generated_tokens": 414,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "omni-zh-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 24,
+            "reference_chars": 362,
+            "prediction_chars": 376,
+            "approx_cer": 0.06629834254143646
+          },
+          "prediction_sha256": "5812dc6025a781d584c994f0b564e2a4d33388795f33632f3152bab69ce4cd01",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "metrics": {
+            "language_ms": 17243.860065999997,
+            "prefill_ms": 5761.48,
+            "decode_ms": 11439.086,
+            "sample_ms": 39.522999999999996,
+            "vision_ms": 2572.367258,
+            "preprocess_ms": 49.743171,
+            "generated_tokens": 414,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference_count": 3
+          }
+        },
+        "cord-070-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 2,
+            "reference_chars": 329,
+            "prediction_chars": 330,
+            "approx_cer": 0.0060790273556231
+          },
+          "prediction_sha256": "84f7c44f1ed4ecddfdf2ecce920cf070b2ebed26542c3f4c7d05b2f3c33dc7c8",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "metrics": {
+            "language_ms": 16441.309111000002,
+            "prefill_ms": 5683.206999999999,
+            "decode_ms": 10716.3,
+            "sample_ms": 37.902,
+            "vision_ms": 2466.561665,
+            "preprocess_ms": 20.699294000000002,
+            "generated_tokens": 400,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "omni-zh-double-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 151,
+            "reference_chars": 706,
+            "prediction_chars": 850,
+            "approx_cer": 0.21388101983002833
+          },
+          "prediction_sha256": "5b51e4840b366d599d5f349a483fe2a25d84b38a4ef1ec4029b9f506956a1fed",
+          "reference_sha256": "b5f6b65786b0e30df355d80b897596de13005cc5eaf8962ca7ecc98e67485f7d",
+          "metrics": {
+            "language_ms": 20327.014751,
+            "prefill_ms": 7733.799,
+            "decode_ms": 12543.798999999999,
+            "sample_ms": 44.878,
+            "vision_ms": 3354.498045,
+            "preprocess_ms": 36.752921,
+            "generated_tokens": 476,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-double-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        }
+      },
+      "process": {
+        "command": [
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/edgedoc_pipeline_s6",
+          "pipeline",
+          "gpu-aa-cubic",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+          "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+          "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+          "result",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-024-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-024-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-en-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-en-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-4.png"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "process_wall_ms": 80571.51271999828,
+        "peak_process_rss_kib": 941248,
+        "minimum_board_mem_available_kib": 2484132,
+        "opened_mali_device": true
+      }
+    },
+    "b-v4": {
+      "mode": "v4",
+      "aggregate": {
+        "language_ms": 76801.796925,
+        "prefill_ms": 27303.424000000006,
+        "decode_ms": 49306.56799999999,
+        "sample_ms": 175.603,
+        "vision_ms": 12630.039101000002,
+        "preprocess_ms": 154.329309,
+        "generated_tokens": 1862,
+        "tile_count": 14,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0,
+        "diagnostic_doc_cer": 0.129979035639413,
+        "diagnostic_document_edits": 310,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "formal_cer_text_micro": null,
+        "formal_receipt_field_f1_micro": null,
+        "formal_critical_field_exact_rate": null,
+        "formal_formula_exact_rate": null,
+        "process_wall_ms": 79865.33498300196,
+        "peak_process_rss_kib": 940780,
+        "min_soc_temp_c": 47.153,
+        "max_soc_temp_c": 62.846
+      },
+      "pages": {
+        "cord-024-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 59,
+            "reference_chars": 157,
+            "prediction_chars": 215,
+            "approx_cer": 0.37579617834394907
+          },
+          "prediction_sha256": "abd5b61b850470381b616ddefbaa81636abae723d1db60eeb99cbe04e611ea8e",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "metrics": {
+            "language_ms": 8090.787521,
+            "prefill_ms": 3924.04,
+            "decode_ms": 4150.281999999999,
+            "sample_ms": 14.756,
+            "vision_ms": 1821.4374739999998,
+            "preprocess_ms": 10.528002,
+            "generated_tokens": 158,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 32,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "omni-en-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 135,
+            "reference_chars": 1317,
+            "prediction_chars": 1438,
+            "approx_cer": 0.10250569476082004
+          },
+          "prediction_sha256": "fdbeb1f7195feeabc3efd54c2f9355b151f19a574eaa912f34c088b05efe29a1",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "metrics": {
+            "language_ms": 14683.061767,
+            "prefill_ms": 3904.001,
+            "decode_ms": 10737.327000000001,
+            "sample_ms": 38.414,
+            "vision_ms": 1699.054463,
+            "preprocess_ms": 33.592421,
+            "generated_tokens": 414,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "omni-zh-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 24,
+            "reference_chars": 362,
+            "prediction_chars": 376,
+            "approx_cer": 0.06629834254143646
+          },
+          "prediction_sha256": "5812dc6025a781d584c994f0b564e2a4d33388795f33632f3152bab69ce4cd01",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "metrics": {
+            "language_ms": 17054.366838,
+            "prefill_ms": 5956.766,
+            "decode_ms": 11054.57,
+            "sample_ms": 39.456999999999994,
+            "vision_ms": 3019.525845,
+            "preprocess_ms": 49.640505,
+            "generated_tokens": 414,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference_count": 3
+          }
+        },
+        "cord-070-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 2,
+            "reference_chars": 329,
+            "prediction_chars": 330,
+            "approx_cer": 0.0060790273556231
+          },
+          "prediction_sha256": "84f7c44f1ed4ecddfdf2ecce920cf070b2ebed26542c3f4c7d05b2f3c33dc7c8",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "metrics": {
+            "language_ms": 16588.193042,
+            "prefill_ms": 5706.311,
+            "decode_ms": 10840.022,
+            "sample_ms": 38.372,
+            "vision_ms": 2598.504094,
+            "preprocess_ms": 19.32146,
+            "generated_tokens": 400,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "omni-zh-double-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 151,
+            "reference_chars": 706,
+            "prediction_chars": 850,
+            "approx_cer": 0.21388101983002833
+          },
+          "prediction_sha256": "5b51e4840b366d599d5f349a483fe2a25d84b38a4ef1ec4029b9f506956a1fed",
+          "reference_sha256": "b5f6b65786b0e30df355d80b897596de13005cc5eaf8962ca7ecc98e67485f7d",
+          "metrics": {
+            "language_ms": 20385.387757,
+            "prefill_ms": 7812.305999999999,
+            "decode_ms": 12524.367,
+            "sample_ms": 44.60399999999999,
+            "vision_ms": 3491.517225,
+            "preprocess_ms": 41.246921,
+            "generated_tokens": 476,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-double-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        }
+      },
+      "process": {
+        "command": [
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/edgedoc_pipeline_s6",
+          "pipeline",
+          "gpu-aa-cubic",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+          "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+          "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+          "result",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-024-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-024-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-en-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-en-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-single-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/cord-070-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-budget-2026-12-01.KNyP5pu6/crops-v4/omni-zh-double-holdout--tile-4.png"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "process_wall_ms": 79865.33498300196,
+        "peak_process_rss_kib": 940780,
+        "minimum_board_mem_available_kib": 2517152,
+        "opened_mali_device": true
+      }
+    },
+    "b-v3": {
+      "mode": "v3",
+      "aggregate": {
+        "language_ms": 81172.942865,
+        "prefill_ms": 32673.909,
+        "decode_ms": 48312.04400000001,
+        "sample_ms": 170.64100000000002,
+        "vision_ms": 14806.073279000002,
+        "preprocess_ms": 140.55622200000002,
+        "generated_tokens": 1786,
+        "tile_count": 17,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 1,
+        "diagnostic_doc_cer": 0.1018867924528302,
+        "diagnostic_document_edits": 243,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "formal_cer_text_micro": null,
+        "formal_receipt_field_f1_micro": null,
+        "formal_critical_field_exact_rate": null,
+        "formal_formula_exact_rate": null,
+        "process_wall_ms": 84583.96462400196,
+        "peak_process_rss_kib": 941988,
+        "min_soc_temp_c": 46.23,
+        "max_soc_temp_c": 62.846
+      },
+      "pages": {
+        "cord-024-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "metrics": {
+            "language_ms": 8839.140846999999,
+            "prefill_ms": 3891.918,
+            "decode_ms": 4928.071,
+            "sample_ms": 17.253,
+            "vision_ms": 2211.779638,
+            "preprocess_ms": 7.675209000000001,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "omni-en-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1426,
+            "approx_cer": 0.0979498861047836
+          },
+          "prediction_sha256": "4bb433e9bd8ffa163b7c0a7b997f5b2409fadcb0a1ebc522d7ad301206212d27",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "metrics": {
+            "language_ms": 14968.255213,
+            "prefill_ms": 3866.545,
+            "decode_ms": 11058.624,
+            "sample_ms": 39.576,
+            "vision_ms": 1732.3435490000002,
+            "preprocess_ms": 33.539629,
+            "generated_tokens": 417,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "omni-zh-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 12,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.03314917127071823
+          },
+          "prediction_sha256": "930ee369cf226298df06fcc085337dc3f508ac6097e3acb83d45096dadcd3595",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "metrics": {
+            "language_ms": 16610.990002,
+            "prefill_ms": 5798.952,
+            "decode_ms": 10770.440999999999,
+            "sample_ms": 38.103,
+            "vision_ms": 2563.8351329999996,
+            "preprocess_ms": 48.443504000000004,
+            "generated_tokens": 401,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference_count": 3
+          }
+        },
+        "cord-070-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 4,
+            "reference_chars": 329,
+            "prediction_chars": 328,
+            "approx_cer": 0.0121580547112462
+          },
+          "prediction_sha256": "f31f8c77703992e09ec5cb242be4dfb0cfa1722133f490fc5dffa450d6118894",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "metrics": {
+            "language_ms": 16778.627478000002,
+            "prefill_ms": 7710.367,
+            "decode_ms": 9033.827,
+            "sample_ms": 31.359,
+            "vision_ms": 3349.273421,
+            "preprocess_ms": 22.32096,
+            "generated_tokens": 327,
+            "tile_count": 4,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-4.png",
+              "overlap_above_analysis_px": 12,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "omni-zh-double-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 102,
+            "reference_chars": 706,
+            "prediction_chars": 806,
+            "approx_cer": 0.14447592067988668
+          },
+          "prediction_sha256": "7b1333a5c044781e5bf795cbc9e4174a41529db3301aea2b13a86257883d6b19",
+          "reference_sha256": "b5f6b65786b0e30df355d80b897596de13005cc5eaf8962ca7ecc98e67485f7d",
+          "metrics": {
+            "language_ms": 23975.929325,
+            "prefill_ms": 11406.127,
+            "decode_ms": 12521.081,
+            "sample_ms": 44.35000000000001,
+            "vision_ms": 4948.841538,
+            "preprocess_ms": 28.57692,
+            "generated_tokens": 461,
+            "tile_count": 6,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 1
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-double-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-5.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-6.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "empty_eog",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        }
+      },
+      "process": {
+        "command": [
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/edgedoc_pipeline_s6",
+          "pipeline",
+          "gpu-aa-cubic",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+          "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+          "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+          "result",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-024-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-024-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-en-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-en-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-single-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/cord-070-holdout--tile-4.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-4.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-5.png",
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/crops-v3/omni-zh-double-holdout--tile-6.png"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "process_wall_ms": 84583.96462400196,
+        "peak_process_rss_kib": 941988,
+        "minimum_board_mem_available_kib": 2515124,
+        "opened_mali_device": true
+      }
+    }
+  },
+  "combined": {
+    "v3": {
+      "round_count": 2,
+      "mean": {
+        "language_ms": 81356.90546750001,
+        "prefill_ms": 32959.983,
+        "decode_ms": 48210.188500000004,
+        "sample_ms": 169.62,
+        "vision_ms": 15146.754104000001,
+        "preprocess_ms": 150.5202855,
+        "generated_tokens": 1786,
+        "tile_count": 17,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 1,
+        "diagnostic_doc_cer": 0.1018867924528302,
+        "diagnostic_document_edits": 243,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "process_wall_ms": 84991.65110250033,
+        "peak_process_rss_kib": 941904,
+        "min_soc_temp_c": 41.614999999999995,
+        "max_soc_temp_c": 61.923
+      },
+      "per_page_repeat_byte_equal": {
+        "cord-024-holdout": true,
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "cord-070-holdout": true,
+        "omni-zh-double-holdout": true
+      }
+    },
+    "v4": {
+      "round_count": 2,
+      "mean": {
+        "language_ms": 76955.64496150002,
+        "prefill_ms": 27162.334500000004,
+        "decode_ms": 49600.54749999999,
+        "sample_ms": 175.89600000000002,
+        "vision_ms": 12506.993235,
+        "preprocess_ms": 154.6916205,
+        "generated_tokens": 1862,
+        "tile_count": 14,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 0,
+        "diagnostic_doc_cer": 0.129979035639413,
+        "diagnostic_document_edits": 310,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "process_wall_ms": 80218.42385150012,
+        "peak_process_rss_kib": 941014,
+        "min_soc_temp_c": 46.230000000000004,
+        "max_soc_temp_c": 62.3845
+      },
+      "per_page_repeat_byte_equal": {
+        "cord-024-holdout": true,
+        "omni-en-single-holdout": true,
+        "omni-zh-single-holdout": true,
+        "cord-070-holdout": true,
+        "omni-zh-double-holdout": true
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+sample_id,cpu_tokens_a_b,gpu_tokens_a_b,cpu_decode_tps,gpu_decode_tps,cpu_decode_ms_per_token,gpu_decode_ms_per_token,cpu_language_ms,gpu_language_ms,cpu_status_a_b,gpu_status_a_b,same_rgb,same_visual_embedding,all_four_text_exact,all_four_token_exact
+cord-024-holdout,182/182,197/197,38.147019335098264,26.861937455101064,26.222741758241757,37.24804822335025,6791.988891,9587.25663,ok/ok,ok/ok,True,True,False,False
+omni-en-single-holdout,425/425,423/414,38.3651438958194,26.661328419367052,26.067396470588236,37.508218136499124,13080.00196,18120.874112,ok/ok,ok/ok,True,True,False,False
+omni-zh-single-holdout,405/405,406/406,37.26614794706718,26.79344658084097,26.85048395061728,37.32991995073892,12860.598896,17534.776616,ok/ok,ok/ok,True,True,False,False
+cord-070-holdout,512/512,512/512,38.40155409280674,26.668088571960443,26.04163671875,37.498455078125005,15363.63596,21784.8044185,limit/limit,limit/limit,True,True,False,False
+omni-zh-double-holdout,495/495,511/512,38.509022424291885,26.64944695740241,25.968071717171718,37.52431053540852,14849.695617500001,22036.827151999998,ok/ok,ok/limit,True,True,False,False

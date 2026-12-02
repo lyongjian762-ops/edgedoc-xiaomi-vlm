@@ -87,8 +87,6 @@ MNN 内部的 `decode_us` 不含采样；实验版把投影移到 `sample()` 后
 
 ## 5. 复现与归档
 
-> GitHub 公开版保留源码、配置、计时与校验结果，不包含模型、权重、二进制、视觉/浮点操作数或第三方样本正文。下述 217 文件的校验及数值复核针对完整 PC 归档；公开子集可用各目录的 PUBLIC_SHA256SUMS 核验。
-
 已存在的板端实验目录 `$HOME/ai/edgedoc-xiaomi-vlm/s5-head-integration-2026-11-26.ss30kNw3` 中保存了两个 ARM64 可执行文件和模型配置。`model/` 中使用原语言权重、tokenizer 及语言配置的链接，`select-gemv/prepared` 指向先前验证的 tile64 权重。其余部署依赖说明参见 [MNN 语言实验](../mnn-hybrid/README.md) 与 [Q4 权重重排](README.md)。重新编译 replay 时在原 MNN ARM64 构建参数基础上增加 `-DEDGEDOC_CUSTOM_HEAD`、OpenCL 头文件路径及 `-l:libOpenCL.so.1`；不加该宏仍可构建为原来的程序。应保持源码相对位置（`s5/mnn-hybrid` 和 `s5/lm-head-opencl`）。
 
 ```sh

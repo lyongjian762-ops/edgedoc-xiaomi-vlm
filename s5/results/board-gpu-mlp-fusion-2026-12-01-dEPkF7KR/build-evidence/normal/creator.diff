@@ -1,0 +1,56 @@
+--- a/source/backend/opencl/execution/buffer/FuseBufExecution.cpp
++++ b/source/backend/opencl/execution/buffer/FuseBufExecution.cpp
+@@ -16,11 +16,53 @@
+ namespace MNN {
+ namespace OpenCL {
+ 
++
++class EdgedocGateUpSiluExecution : public CommonExecution {
++public:
++    EdgedocGateUpSiluExecution(const MNN::Op* op, Backend* backend) : CommonExecution(backend, op) {}
++    ErrorCode onEncode(const std::vector<Tensor*>& inputs, const std::vector<Tensor*>& outputs) override {
++        if (inputs.size() != 1 || outputs.size() != 1) return NOT_SUPPORT;
++        auto in = inputs[0], out = outputs[0];
++        auto a = tensorShapeFormat(in), b = tensorShapeFormat(out);
++        if (a.size() != 4 || b.size() != 4 || a[0] != b[0] || a[0] <= 0 ||
++            a[1] != 1 || a[2] != 1 || b[1] != 1 || b[2] != 1 ||
++            a[3] != 7168 || b[3] != 3584 ||
++            TensorUtils::getDescribe(in)->dimensionFormat != MNN_DATA_FORMAT_NC4HW4 ||
++            TensorUtils::getDescribe(out)->dimensionFormat != MNN_DATA_FORMAT_NC4HW4 ||
++            TensorUtils::getTensorChannelPack(in) != 4 || TensorUtils::getTensorChannelPack(out) != 4)
++            return NOT_SUPPORT;
++        auto cl = static_cast<OpenCLBackend*>(backend());
++        auto runtime = cl->getOpenCLRuntime();
++        mUnits.resize(1);
++        auto& unit = mUnits[0];
++        std::set<std::string> options = {"-DOPERATOR=in0*(in1*native_recip((float4)1+native_exp(-in1)))"};
++        unit.kernel = runtime->buildKernel("binary_buf", "edgedoc_gateup_silu", options,
++                                           cl->getPrecision(), in, out);
++        OPENCL_CHECK_KERNEL(unit.kernel);
++        std::vector<uint32_t> gws = {static_cast<uint32_t>(a[0] * 3584 / 4), 1};
++        cl_int ret = CL_SUCCESS;
++        ret |= unit.kernel->get().setArg(0, static_cast<int>(gws[0]));
++        ret |= unit.kernel->get().setArg(1, static_cast<int>(gws[1]));
++        ret |= unit.kernel->get().setArg(2, openCLBuffer(in));
++        ret |= unit.kernel->get().setArg(3, openCLBuffer(out));
++        if (ret != CL_SUCCESS) return NOT_SUPPORT;
++        uint32_t maxWGS = static_cast<uint32_t>(runtime->getMaxWorkGroupSize(unit.kernel));
++        auto lws = localWS2DDefault(gws, maxWGS, runtime, "edgedoc_gateup_silu",
++                                    unit.kernel, cl->getCLTuneLevel(), "binary_buf").first;
++        cl->recordKernel2d(unit.kernel, gws, lws);
++        unit.globalWorkSize = {gws[0],gws[1]};
++        unit.localWorkSize = {lws[0],lws[1]};
++        return NO_ERROR;
++    }
++};
++
+ class FuseBufCreator : public OpenCLBackend::Creator {
+ public:
+     virtual Execution *onCreate(const std::vector<Tensor *> &inputs, const std::vector<Tensor *> &outputs,
+                                 const MNN::Op *op, Backend *backend) const override {
+         auto param = op->main_as_Extra();
++        if(param && param->type() && param->type()->str() == "EdgedocGateUpSilu")
++            OPENCL_CREATOR_CHECK(new EdgedocGateUpSiluExecution(op, backend));
+         if(param->type()->str() == "ExtraConvolution2DPrelu")OPENCL_CREATOR_CHECK(new ConvBufExecution(inputs, outputs, op, backend, true));
+         return nullptr;
+     }

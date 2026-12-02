@@ -1,0 +1,2127 @@
+{
+  "samples": [
+    {
+      "id": "cord-024-holdout",
+      "split": "holdout",
+      "image": "holdout/cord-024/image.jpg",
+      "annotation": "holdout/cord-024/annotation.json",
+      "width": 576,
+      "height": 864,
+      "sha256": "d65e1061625a27c8819d540dcff3868536d923f2f9b69ed0903b6ce1f827964a",
+      "image_bytes": 51671,
+      "reference_nonspace_characters": 157,
+      "dataset": "CORD v2",
+      "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+      "source_split": "test",
+      "source_row": 24,
+      "source_document": "24",
+      "source_row_url": "https://datasets-server.huggingface.co/rows?dataset=naver-clova-ix%2Fcord-v2&config=default&split=test&offset=24&length=1",
+      "language": "indonesian",
+      "metric_scope": "annotated_receipt_fields",
+      "order": 1,
+      "test_image": "inputs/cord-024-holdout.jpg",
+      "reference_folder": "references/cord-024-holdout",
+      "test_image_sha256": "d65e1061625a27c8819d540dcff3868536d923f2f9b69ed0903b6ce1f827964a"
+    },
+    {
+      "id": "omni-en-single-holdout",
+      "split": "holdout",
+      "image": "holdout/omni-en-single/image.jpg",
+      "annotation": "holdout/omni-en-single/annotation.json",
+      "width": 1654,
+      "height": 2339,
+      "sha256": "bf5b8765489554df829e802055b7ba2b032e78655d8237aa2cb7ca74df67a41c",
+      "image_bytes": 633351,
+      "reference_nonspace_characters": 1317,
+      "dataset": "OmniDocBench",
+      "revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+      "source_image": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/91fe284bbfacfa687959ae3eb00846ca852aa907/images/docstructbench_enbook-zlib-o.O-21882649.pdf_3.jpg",
+      "source_annotation_index": 577,
+      "source_page_no": 3,
+      "language": "english",
+      "layout": "single_column",
+      "source_type": "magazine",
+      "metric_scope": "annotated_body_and_title",
+      "source_document": "docstructbench_enbook-zlib-o.O-21882649.pdf",
+      "reference_blocks": 6,
+      "order": 2,
+      "test_image": "inputs/omni-en-single-holdout.jpg",
+      "reference_folder": "references/omni-en-single-holdout",
+      "test_image_sha256": "bf5b8765489554df829e802055b7ba2b032e78655d8237aa2cb7ca74df67a41c"
+    },
+    {
+      "id": "omni-zh-single-holdout",
+      "split": "holdout",
+      "image": "holdout/omni-zh-single/image.jpg",
+      "annotation": "holdout/omni-zh-single/annotation.json",
+      "width": 1654,
+      "height": 2339,
+      "sha256": "f5a03228dac83bea5afc50cf86488ab7bb82c65de0df47fdda828e09ea6d0b3f",
+      "image_bytes": 228187,
+      "reference_nonspace_characters": 384,
+      "dataset": "OmniDocBench",
+      "revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+      "source_image": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/91fe284bbfacfa687959ae3eb00846ca852aa907/images/jiaocaineedrop_jiaocai_needrop_en_3810.jpg",
+      "source_annotation_index": 524,
+      "source_page_no": 2497,
+      "language": "simplified_chinese",
+      "layout": "single_column",
+      "source_type": "colorful_textbook",
+      "metric_scope": "annotated_body_and_title",
+      "source_document": "jiaocaineedrop_jiaocai_needrop_en_3810.jpg",
+      "reference_blocks": 10,
+      "order": 3,
+      "test_image": "inputs/omni-zh-single-holdout.jpg",
+      "reference_folder": "references/omni-zh-single-holdout",
+      "test_image_sha256": "f5a03228dac83bea5afc50cf86488ab7bb82c65de0df47fdda828e09ea6d0b3f"
+    },
+    {
+      "id": "cord-070-holdout",
+      "split": "holdout",
+      "image": "holdout/cord-070/image.jpg",
+      "annotation": "holdout/cord-070/annotation.json",
+      "width": 1108,
+      "height": 1478,
+      "sha256": "1de57c8f4995b822b9ba3ca091dbd16cc1a2496533160b4d6e2fb314d9c461bf",
+      "image_bytes": 160293,
+      "reference_nonspace_characters": 329,
+      "dataset": "CORD v2",
+      "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+      "source_split": "test",
+      "source_row": 70,
+      "source_document": "70",
+      "source_row_url": "https://datasets-server.huggingface.co/rows?dataset=naver-clova-ix%2Fcord-v2&config=default&split=test&offset=70&length=1",
+      "language": "indonesian",
+      "metric_scope": "annotated_receipt_fields",
+      "order": 4,
+      "test_image": "inputs/cord-070-holdout.jpg",
+      "reference_folder": "references/cord-070-holdout",
+      "test_image_sha256": "1de57c8f4995b822b9ba3ca091dbd16cc1a2496533160b4d6e2fb314d9c461bf"
+    },
+    {
+      "id": "omni-zh-double-holdout",
+      "split": "holdout",
+      "image": "holdout/omni-zh-double/image.jpg",
+      "annotation": "holdout/omni-zh-double/annotation.json",
+      "width": 1654,
+      "height": 2339,
+      "sha256": "1c3643fdde43d30df3e7fb07e02c403dcb5c90157527579707821e778acf15a6",
+      "image_bytes": 295836,
+      "reference_nonspace_characters": 710,
+      "dataset": "OmniDocBench",
+      "revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+      "source_image": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/91fe284bbfacfa687959ae3eb00846ca852aa907/images/yanbaor2_f197117877bfd892faf3c89f14c35ae92c3150ec7affb49dd51d8f8ce202604a.pdf_22.jpg",
+      "source_annotation_index": 286,
+      "source_page_no": 22,
+      "language": "simplified_chinese",
+      "layout": "double_column",
+      "source_type": "book",
+      "metric_scope": "annotated_body_and_title",
+      "source_document": "yanbaor2_f197117877bfd892faf3c89f14c35ae92c3150ec7affb49dd51d8f8ce202604a.pdf",
+      "reference_blocks": 6,
+      "order": 5,
+      "test_image": "inputs/omni-zh-double-holdout.jpg",
+      "reference_folder": "references/omni-zh-double-holdout",
+      "test_image_sha256": "1c3643fdde43d30df3e7fb07e02c403dcb5c90157527579707821e778acf15a6"
+    }
+  ],
+  "pipeline_cases": {
+    "cpu": [
+      {
+        "run": "pipeline-a-cpu",
+        "backend": "cpu",
+        "schedule": "pipeline",
+        "init": {
+          "consumer_cores": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "language_backend": "cpu",
+          "language_load_ms": 1055.668648,
+          "mode": "pipeline",
+          "opencv_threads": 1,
+          "preprocess": "gpu-aa-cubic",
+          "preprocessor_load_ms": 133.81143,
+          "producer_cores": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "slot_count": 2,
+          "vision_load_ms": 523.828719
+        },
+        "metrics": {
+          "generated_tokens": 2019,
+          "decode_ms": 53056.591,
+          "sample_ms": 188.826,
+          "prefill_ms": 9931.326000000001,
+          "language_ms": 63193.36485,
+          "preprocess_ms": 108.517719,
+          "vision_ms": 4474.569366,
+          "image_decode_ms": 423.338294,
+          "process_wall_ms": 66358.69620900121,
+          "app_wall_ms": 65922.936041,
+          "active_span_ms": 64206.751118,
+          "decode_tps": 38.05370759685635,
+          "decode_ms_per_token": 26.278648340762754,
+          "load_ms": 1055.668648,
+          "peak_rss_kib": 972768,
+          "min_available_kib": 2488884,
+          "temperature_max_c": 61.0,
+          "temperature_start_c": 36.076,
+          "pages_per_min": 4.520884482948997,
+          "limited_pages": [
+            "cord-070-holdout"
+          ],
+          "doc_approx_cer": 0.44919120696806303,
+          "doc_edits": 1083,
+          "doc_reference_chars": 2411,
+          "receipt_field_hits": 7,
+          "receipt_field_count": 10,
+          "vision_overlap_ms": 3498.336392999999
+        },
+        "frequency_samples": {
+          "300000000": 645
+        },
+        "pages": [
+          {
+            "decode_ms": 4857.824,
+            "fingerprint_ms": 9.084541999999999,
+            "finish_ms": 9671.822889,
+            "first_text_ms": 2067.210583,
+            "generated_tokens": 182,
+            "gpu_configure_ms": 0.754834,
+            "gpu_kernel_ms": 2.5395719999999997,
+            "history_before_reset": 0,
+            "image_decode_ms": 19.918502,
+            "language_end_ms": 9671.635347,
+            "language_ms": 6943.444323,
+            "language_start_ms": 2728.170899,
+            "logical_length_after_reset": 0,
+            "original_height": 864,
+            "original_width": 576,
+            "page": 1,
+            "page_latency_ms": 7955.716424999999,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-024-holdout.jpg",
+            "prefill_ms": 2066.622,
+            "prepare_start_ms": 1716.106464,
+            "preprocess_ms": 6.521876,
+            "prompt_tokens": 268,
+            "ready_ms": 2727.946316,
+            "rgb_fingerprint": "81cc24a6b8b9c453",
+            "sample_ms": 17.132,
+            "status": "ok",
+            "vision_end_ms": 2722.48894,
+            "vision_ms": 976.272931,
+            "vision_start_ms": 1746.204342,
+            "visual_fingerprint": "f4ef5586294a31cf",
+            "sample_id": "cord-024-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "05bb8649826387732f1b1f24026d2356a117a318e0b317a3c716fa666c7c74bf",
+            "token_sha256": "5df94a2ae0bb9f55bbe8f6666035d10ba0b09b16f12560623fcad8ec5385994a",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              20,
+              15,
+              15,
+              16,
+              7415
+            ],
+            "decode_ms_per_token": 26.691340659340657,
+            "decode_tps": 37.46533427312311,
+            "quality": {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          },
+          {
+            "decode_ms": 10979.919,
+            "fingerprint_ms": 5.492376,
+            "finish_ms": 22656.778402,
+            "first_text_ms": 1962.108947,
+            "generated_tokens": 425,
+            "gpu_configure_ms": 1.593084,
+            "gpu_kernel_ms": 20.792167,
+            "history_before_reset": 450,
+            "image_decode_ms": 219.983606,
+            "language_end_ms": 22656.578902,
+            "language_ms": 12984.666763,
+            "language_start_ms": 9671.89493,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 2,
+            "page_latency_ms": 19928.767336,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-en-single-holdout.jpg",
+            "prefill_ms": 1961.825,
+            "prepare_start_ms": 2728.011066,
+            "preprocess_ms": 33.967211,
+            "prompt_tokens": 268,
+            "ready_ms": 3929.363562,
+            "rgb_fingerprint": "1c00e9f6fb77add8",
+            "sample_ms": 39.505,
+            "status": "ok",
+            "vision_end_ms": 3926.226103,
+            "vision_ms": 941.868178,
+            "vision_start_ms": 2984.347717,
+            "visual_fingerprint": "8807813362facfd7",
+            "sample_id": "omni-en-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "6d2800084191612246f94eed8407443bf9aade4e23dbba5046264da1a11ef505",
+            "token_sha256": "5637ae68fa8b9effa211542419e0087ab4e522d13a2af613f3cfd1a55bc050eb",
+            "first_tokens": [
+              550,
+              6694,
+              220,
+              16,
+              15,
+              6886,
+              46624,
+              17300
+            ],
+            "decode_ms_per_token": 25.835103529411764,
+            "decode_tps": 38.70702507003922,
+            "quality": {
+              "edits": 229,
+              "reference_chars": 1317,
+              "prediction_chars": 1417,
+              "normalized_character_error_rate": 0.1738800303720577
+            }
+          },
+          {
+            "decode_ms": 11143.845,
+            "fingerprint_ms": 5.636751,
+            "finish_ms": 35782.408554,
+            "first_text_ms": 1940.05807,
+            "generated_tokens": 405,
+            "gpu_configure_ms": 0.0,
+            "gpu_kernel_ms": 20.643693,
+            "history_before_reset": 693,
+            "image_decode_ms": 73.520715,
+            "language_end_ms": 35782.219845,
+            "language_ms": 13125.361235,
+            "language_start_ms": 22656.841402,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 3,
+            "page_latency_ms": 26110.43604,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-single-holdout.jpg",
+            "prefill_ms": 1939.767,
+            "prepare_start_ms": 9671.972514,
+            "preprocess_ms": 29.50442,
+            "prompt_tokens": 268,
+            "ready_ms": 10643.36932,
+            "rgb_fingerprint": "25ab215bf7a998e3",
+            "sample_ms": 38.396,
+            "status": "ok",
+            "vision_end_ms": 10640.219319,
+            "vision_ms": 862.676295,
+            "vision_start_ms": 9777.531941,
+            "visual_fingerprint": "89ca1d7c8b19c7fe",
+            "sample_id": "omni-zh-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "4f03a9416ba8e1210eadda5da262fcdbcd1a0bc2e8bb43bdaf83214c4009daf7",
+            "token_sha256": "e4686c5fcea5c3311c09dfa23e4aafab13bc0ca4c420e64a6d27d636f4afd16f",
+            "first_tokens": [
+              2,
+              220,
+              103733,
+              101878,
+              97015,
+              97322,
+              95911,
+              95944
+            ],
+            "decode_ms_per_token": 27.515666666666664,
+            "decode_tps": 36.34293190545992,
+            "quality": {
+              "edits": 222,
+              "reference_chars": 384,
+              "prediction_chars": 516,
+              "normalized_character_error_rate": 0.578125
+            }
+          },
+          {
+            "decode_ms": 13249.711,
+            "fingerprint_ms": 5.5265,
+            "finish_ms": 51090.990092,
+            "first_text_ms": 2007.194785,
+            "generated_tokens": 512,
+            "gpu_configure_ms": 0.672292,
+            "gpu_kernel_ms": 7.558056,
+            "history_before_reset": 673,
+            "image_decode_ms": 35.526171,
+            "language_end_ms": 51090.78155,
+            "language_ms": 15308.295413,
+            "language_start_ms": 35782.468345,
+            "logical_length_after_reset": 0,
+            "original_height": 1478,
+            "original_width": 1108,
+            "page": 4,
+            "page_latency_ms": 28434.01744,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-070-holdout.jpg",
+            "prefill_ms": 2006.911,
+            "prepare_start_ms": 22656.972652,
+            "preprocess_ms": 11.947251,
+            "prompt_tokens": 268,
+            "ready_ms": 23519.483863,
+            "rgb_fingerprint": "48879cbb1d92229c",
+            "sample_ms": 47.63,
+            "status": "limit",
+            "vision_end_ms": 23516.32453,
+            "vision_ms": 809.46579,
+            "vision_start_ms": 22706.849115,
+            "visual_fingerprint": "7bdbf4f65011d2cf",
+            "sample_id": "cord-070-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "c8397d55a39a4cc17aadcd366665016c0bd88908c4d9ebfffd16e546a5f36e43",
+            "token_sha256": "ef00c1ca46cd05541b8acb856977f8b8c9292f96b1b80a90edfa5379ffb84c61",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              17,
+              61738,
+              3546,
+              29,
+              4505
+            ],
+            "decode_ms_per_token": 25.878341796875,
+            "decode_tps": 38.642352274702446,
+            "quality": {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          },
+          {
+            "decode_ms": 12825.292,
+            "fingerprint_ms": 5.5387509999999995,
+            "finish_ms": 65922.857582,
+            "first_text_ms": 1956.492322,
+            "generated_tokens": 495,
+            "gpu_configure_ms": 0.965417,
+            "gpu_kernel_ms": 20.598238000000002,
+            "history_before_reset": 780,
+            "image_decode_ms": 74.3893,
+            "language_end_ms": 65922.658082,
+            "language_ms": 14831.597116,
+            "language_start_ms": 51091.042884,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 5,
+            "page_latency_ms": 30140.247194999996,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-double-holdout.jpg",
+            "prefill_ms": 1956.201,
+            "prepare_start_ms": 35782.610387,
+            "preprocess_ms": 26.576961,
+            "prompt_tokens": 268,
+            "ready_ms": 36773.456695,
+            "rgb_fingerprint": "4fa489711514a9d5",
+            "sample_ms": 46.163,
+            "status": "ok",
+            "vision_end_ms": 36770.294445,
+            "vision_ms": 884.286172,
+            "vision_start_ms": 35885.999231,
+            "visual_fingerprint": "879287d99a774c60",
+            "sample_id": "omni-zh-double-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "a5bbced6ae6f0be1c4ee1dfe43d94329275292d0410d30384d9e722e3dddfea5",
+            "token_sha256": "8dfb81679b51cccdb4cc918e5d231365a22c73567f9a52fec7d512667dd1f899",
+            "first_tokens": [
+              97018,
+              96200,
+              97719,
+              100016,
+              96353,
+              102443,
+              95883,
+              115348
+            ],
+            "decode_ms_per_token": 25.909680808080807,
+            "decode_tps": 38.595612481961425,
+            "quality": {
+              "edits": 632,
+              "reference_chars": 710,
+              "prediction_chars": 817,
+              "normalized_character_error_rate": 0.8901408450704226
+            }
+          }
+        ]
+      },
+      {
+        "run": "pipeline-b-cpu",
+        "backend": "cpu",
+        "schedule": "pipeline",
+        "init": {
+          "consumer_cores": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "language_backend": "cpu",
+          "language_load_ms": 978.856765,
+          "mode": "pipeline",
+          "opencv_threads": 1,
+          "preprocess": "gpu-aa-cubic",
+          "preprocessor_load_ms": 150.358265,
+          "producer_cores": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "slot_count": 2,
+          "vision_load_ms": 536.884013
+        },
+        "metrics": {
+          "generated_tokens": 2019,
+          "decode_ms": 52769.693,
+          "sample_ms": 188.212,
+          "prefill_ms": 9722.097,
+          "language_ms": 62698.477799,
+          "preprocess_ms": 106.055137,
+          "vision_ms": 4353.695938,
+          "image_decode_ms": 409.416915,
+          "process_wall_ms": 65726.45497900157,
+          "app_wall_ms": 65340.846273,
+          "active_span_ms": 63670.148231,
+          "decode_tps": 38.26059780184812,
+          "decode_ms_per_token": 26.136549281822685,
+          "load_ms": 978.856765,
+          "peak_rss_kib": 972548,
+          "min_available_kib": 2497500,
+          "temperature_max_c": 62.846,
+          "temperature_start_c": 43.461,
+          "pages_per_min": 4.56437214050027,
+          "limited_pages": [
+            "cord-070-holdout"
+          ],
+          "doc_approx_cer": 0.44919120696806303,
+          "doc_edits": 1083,
+          "doc_reference_chars": 2411,
+          "receipt_field_hits": 7,
+          "receipt_field_count": 10,
+          "vision_overlap_ms": 3418.463175
+        },
+        "frequency_samples": {
+          "300000000": 637
+        },
+        "pages": [
+          {
+            "decode_ms": 4687.254,
+            "fingerprint_ms": 9.033959,
+            "finish_ms": 9280.683516,
+            "first_text_ms": 1935.064445,
+            "generated_tokens": 182,
+            "gpu_configure_ms": 0.721291,
+            "gpu_kernel_ms": 2.523673,
+            "history_before_reset": 0,
+            "image_decode_ms": 18.267668,
+            "language_end_ms": 9280.461557,
+            "language_ms": 6640.533459,
+            "language_start_ms": 2639.908848,
+            "logical_length_after_reset": 0,
+            "original_height": 864,
+            "original_width": 576,
+            "page": 1,
+            "page_latency_ms": 7610.050807,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-024-holdout.jpg",
+            "prefill_ms": 1932.36,
+            "prepare_start_ms": 1670.632709,
+            "preprocess_ms": 6.425293,
+            "prompt_tokens": 268,
+            "ready_ms": 2639.731223,
+            "rgb_fingerprint": "81cc24a6b8b9c453",
+            "sample_ms": 16.915,
+            "status": "ok",
+            "vision_end_ms": 2634.852639,
+            "vision_ms": 935.275052,
+            "vision_start_ms": 1699.566212,
+            "visual_fingerprint": "f4ef5586294a31cf",
+            "sample_id": "cord-024-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "05bb8649826387732f1b1f24026d2356a117a318e0b317a3c716fa666c7c74bf",
+            "token_sha256": "5df94a2ae0bb9f55bbe8f6666035d10ba0b09b16f12560623fcad8ec5385994a",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              20,
+              15,
+              15,
+              16,
+              7415
+            ],
+            "decode_ms_per_token": 25.754142857142856,
+            "decode_tps": 38.82870439707342,
+            "quality": {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          },
+          {
+            "decode_ms": 11177.368,
+            "fingerprint_ms": 5.504917,
+            "finish_ms": 22456.286964,
+            "first_text_ms": 1955.042738,
+            "generated_tokens": 425,
+            "gpu_configure_ms": 1.539709,
+            "gpu_kernel_ms": 20.724286,
+            "history_before_reset": 450,
+            "image_decode_ms": 214.501896,
+            "language_end_ms": 22456.098256,
+            "language_ms": 13175.337157,
+            "language_start_ms": 9280.743599,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 2,
+            "page_latency_ms": 19816.503824,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-en-single-holdout.jpg",
+            "prefill_ms": 1954.755,
+            "prepare_start_ms": 2639.78314,
+            "preprocess_ms": 31.493003,
+            "prompt_tokens": 268,
+            "ready_ms": 3698.145621,
+            "rgb_fingerprint": "1c00e9f6fb77add8",
+            "sample_ms": 39.805,
+            "status": "ok",
+            "vision_end_ms": 3695.000579,
+            "vision_ms": 806.82679,
+            "vision_start_ms": 2888.16329,
+            "visual_fingerprint": "8807813362facfd7",
+            "sample_id": "omni-en-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "6d2800084191612246f94eed8407443bf9aade4e23dbba5046264da1a11ef505",
+            "token_sha256": "5637ae68fa8b9effa211542419e0087ab4e522d13a2af613f3cfd1a55bc050eb",
+            "first_tokens": [
+              550,
+              6694,
+              220,
+              16,
+              15,
+              6886,
+              46624,
+              17300
+            ],
+            "decode_ms_per_token": 26.299689411764707,
+            "decode_tps": 38.02326272159957,
+            "quality": {
+              "edits": 229,
+              "reference_chars": 1317,
+              "prediction_chars": 1417,
+              "normalized_character_error_rate": 0.1738800303720577
+            }
+          },
+          {
+            "decode_ms": 10605.047,
+            "fingerprint_ms": 5.646084,
+            "finish_ms": 35053.466063,
+            "first_text_ms": 1950.150321,
+            "generated_tokens": 405,
+            "gpu_configure_ms": 0.0,
+            "gpu_kernel_ms": 20.617824,
+            "history_before_reset": 693,
+            "image_decode_ms": 70.29284,
+            "language_end_ms": 35053.280855,
+            "language_ms": 12595.836557,
+            "language_start_ms": 22457.427673,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 3,
+            "page_latency_ms": 25772.634963999997,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-single-holdout.jpg",
+            "prefill_ms": 1949.866,
+            "prepare_start_ms": 9280.831099,
+            "preprocess_ms": 25.991295,
+            "prompt_tokens": 268,
+            "ready_ms": 10260.254864,
+            "rgb_fingerprint": "25ab215bf7a998e3",
+            "sample_ms": 37.693,
+            "status": "ok",
+            "vision_end_ms": 10257.08853,
+            "vision_ms": 877.444546,
+            "vision_start_ms": 9379.633484,
+            "visual_fingerprint": "89ca1d7c8b19c7fe",
+            "sample_id": "omni-zh-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "4f03a9416ba8e1210eadda5da262fcdbcd1a0bc2e8bb43bdaf83214c4009daf7",
+            "token_sha256": "e4686c5fcea5c3311c09dfa23e4aafab13bc0ca4c420e64a6d27d636f4afd16f",
+            "first_tokens": [
+              2,
+              220,
+              103733,
+              101878,
+              97015,
+              97322,
+              95911,
+              95944
+            ],
+            "decode_ms_per_token": 26.185301234567902,
+            "decode_tps": 38.189363988674444,
+            "quality": {
+              "edits": 222,
+              "reference_chars": 384,
+              "prediction_chars": 516,
+              "normalized_character_error_rate": 0.578125
+            }
+          },
+          {
+            "decode_ms": 13416.925,
+            "fingerprint_ms": 5.569376,
+            "finish_ms": 50472.709154,
+            "first_text_ms": 1950.643237,
+            "generated_tokens": 512,
+            "gpu_configure_ms": 0.677833,
+            "gpu_kernel_ms": 7.513557,
+            "history_before_reset": 673,
+            "image_decode_ms": 33.222295,
+            "language_end_ms": 50472.516071,
+            "language_ms": 15418.976507,
+            "language_start_ms": 35053.521188,
+            "logical_length_after_reset": 0,
+            "original_height": 1478,
+            "original_width": 1108,
+            "page": 4,
+            "page_latency_ms": 28015.202439999997,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-070-holdout.jpg",
+            "prefill_ms": 1950.349,
+            "prepare_start_ms": 22457.506714,
+            "preprocess_ms": 11.17521,
+            "prompt_tokens": 268,
+            "ready_ms": 23393.455517,
+            "rgb_fingerprint": "48879cbb1d92229c",
+            "sample_ms": 47.784,
+            "status": "limit",
+            "vision_end_ms": 23390.290933,
+            "vision_ms": 885.930298,
+            "vision_start_ms": 22504.349261,
+            "visual_fingerprint": "7bdbf4f65011d2cf",
+            "sample_id": "cord-070-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "c8397d55a39a4cc17aadcd366665016c0bd88908c4d9ebfffd16e546a5f36e43",
+            "token_sha256": "ef00c1ca46cd05541b8acb856977f8b8c9292f96b1b80a90edfa5379ffb84c61",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              17,
+              61738,
+              3546,
+              29,
+              4505
+            ],
+            "decode_ms_per_token": 26.204931640625,
+            "decode_tps": 38.160755910911035,
+            "quality": {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          },
+          {
+            "decode_ms": 12883.099,
+            "fingerprint_ms": 5.593584,
+            "finish_ms": 65340.78094,
+            "first_text_ms": 1935.057736,
+            "generated_tokens": 495,
+            "gpu_configure_ms": 1.078292,
+            "gpu_kernel_ms": 20.591681,
+            "history_before_reset": 780,
+            "image_decode_ms": 73.132216,
+            "language_end_ms": 65340.568898,
+            "language_ms": 14867.794119,
+            "language_start_ms": 50472.757863,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 5,
+            "page_latency_ms": 30287.119167999997,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-double-holdout.jpg",
+            "prefill_ms": 1934.767,
+            "prepare_start_ms": 35053.661772,
+            "preprocess_ms": 30.970336,
+            "prompt_tokens": 268,
+            "ready_ms": 36011.634326,
+            "rgb_fingerprint": "4fa489711514a9d5",
+            "sample_ms": 46.015,
+            "status": "ok",
+            "vision_end_ms": 36008.432409,
+            "vision_ms": 848.219252,
+            "vision_start_ms": 35160.203241,
+            "visual_fingerprint": "879287d99a774c60",
+            "sample_id": "omni-zh-double-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "a5bbced6ae6f0be1c4ee1dfe43d94329275292d0410d30384d9e722e3dddfea5",
+            "token_sha256": "8dfb81679b51cccdb4cc918e5d231365a22c73567f9a52fec7d512667dd1f899",
+            "first_tokens": [
+              97018,
+              96200,
+              97719,
+              100016,
+              96353,
+              102443,
+              95883,
+              115348
+            ],
+            "decode_ms_per_token": 26.026462626262628,
+            "decode_tps": 38.422432366622346,
+            "quality": {
+              "edits": 632,
+              "reference_chars": 710,
+              "prediction_chars": 817,
+              "normalized_character_error_rate": 0.8901408450704226
+            }
+          }
+        ]
+      }
+    ],
+    "gpu": [
+      {
+        "run": "pipeline-a-gpu",
+        "backend": "gpu",
+        "schedule": "pipeline",
+        "init": {
+          "consumer_cores": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "language_backend": "opencl",
+          "language_load_ms": 1185.928078,
+          "mode": "pipeline",
+          "opencv_threads": 1,
+          "preprocess": "gpu-aa-cubic",
+          "preprocessor_load_ms": 116.135261,
+          "producer_cores": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "slot_count": 2,
+          "vision_load_ms": 442.990836
+        },
+        "metrics": {
+          "generated_tokens": 2049,
+          "decode_ms": 76804.073,
+          "sample_ms": 2271.159,
+          "prefill_ms": 9818.986,
+          "language_ms": 88927.485852,
+          "preprocess_ms": 54.867839000000004,
+          "vision_ms": 4553.18879,
+          "image_decode_ms": 437.749251,
+          "process_wall_ms": 92106.80958800003,
+          "app_wall_ms": 91659.195501,
+          "active_span_ms": 89907.17632500001,
+          "decode_tps": 26.678272648378947,
+          "decode_ms_per_token": 37.48368618838458,
+          "load_ms": 1185.928078,
+          "peak_rss_kib": 1062928,
+          "min_available_kib": 2448844,
+          "temperature_max_c": 51.769,
+          "temperature_start_c": 51.769,
+          "pages_per_min": 3.2570881712429323,
+          "limited_pages": [
+            "cord-070-holdout"
+          ],
+          "doc_approx_cer": 0.45541269182911653,
+          "doc_edits": 1098,
+          "doc_reference_chars": 2411,
+          "receipt_field_hits": 7,
+          "receipt_field_count": 10,
+          "vision_overlap_ms": 3608.7080309999983
+        },
+        "frequency_samples": {
+          "300000000": 87,
+          "1000000000": 819
+        },
+        "pages": [
+          {
+            "decode_ms": 7165.085,
+            "fingerprint_ms": 7.860125,
+            "finish_ms": 12039.801168,
+            "first_text_ms": 1916.537234,
+            "generated_tokens": 197,
+            "gpu_configure_ms": 0.70525,
+            "gpu_kernel_ms": 2.5320489999999998,
+            "history_before_reset": 0,
+            "image_decode_ms": 18.568668,
+            "language_end_ms": 12039.519126,
+            "language_ms": 9311.056894,
+            "language_start_ms": 2728.434232,
+            "logical_length_after_reset": 0,
+            "original_height": 864,
+            "original_width": 576,
+            "page": 1,
+            "page_latency_ms": 10288.033409,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-024-holdout.jpg",
+            "prefill_ms": 1914.54,
+            "prepare_start_ms": 1751.767759,
+            "preprocess_ms": 5.436667,
+            "prompt_tokens": 268,
+            "ready_ms": 2728.215482,
+            "rgb_fingerprint": "81cc24a6b8b9c453",
+            "sample_ms": 228.088,
+            "status": "ok",
+            "vision_end_ms": 2722.730107,
+            "vision_ms": 944.539386,
+            "vision_start_ms": 1778.179928,
+            "visual_fingerprint": "f4ef5586294a31cf",
+            "sample_id": "cord-024-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "3d5488f2f3b89f0292b41cab1bc909286cf22999fd0c02c82f8ca5158593fca7",
+            "token_sha256": "1df3cba741b1531c83f37a8f8222637773b34b592501e8b2fb8c5e985c61632e",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              20,
+              15,
+              15,
+              16,
+              7415
+            ],
+            "decode_ms_per_token": 36.370989847715734,
+            "decode_tps": 27.494440052002176,
+            "quality": {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          },
+          {
+            "decode_ms": 15934.992,
+            "fingerprint_ms": 9.410335,
+            "finish_ms": 30252.787914,
+            "first_text_ms": 1819.469974,
+            "generated_tokens": 423,
+            "gpu_configure_ms": 2.022417,
+            "gpu_kernel_ms": 7.188004,
+            "history_before_reset": 465,
+            "image_decode_ms": 213.124771,
+            "language_end_ms": 30252.369956,
+            "language_ms": 18212.422663,
+            "language_start_ms": 12039.908501,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 2,
+            "page_latency_ms": 27524.511473,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-en-single-holdout.jpg",
+            "prefill_ms": 1818.167,
+            "prepare_start_ms": 2728.276441,
+            "preprocess_ms": 17.085127,
+            "prompt_tokens": 268,
+            "ready_ms": 3872.201389,
+            "rgb_fingerprint": "1c00e9f6fb77add8",
+            "sample_ms": 452.938,
+            "status": "ok",
+            "vision_end_ms": 3869.075014,
+            "vision_ms": 904.221591,
+            "vision_start_ms": 2964.844089,
+            "visual_fingerprint": "8807813362facfd7",
+            "sample_id": "omni-en-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "a6f3f340553ee4a61502b15888ee385dcfcdd7269b50660f575d0b7953db6e8d",
+            "token_sha256": "6c5c595d8ea7db8e0db49c3d2ccf9a2e110441e283a41f807f34475357098cd9",
+            "first_tokens": [
+              550,
+              6694,
+              220,
+              16,
+              15,
+              6886,
+              46624,
+              17300
+            ],
+            "decode_ms_per_token": 37.67137588652482,
+            "decode_tps": 26.54535377237717,
+            "quality": {
+              "edits": 230,
+              "reference_chars": 1317,
+              "prediction_chars": 1413,
+              "normalized_character_error_rate": 0.17463933181473046
+            }
+          },
+          {
+            "decode_ms": 15368.767,
+            "fingerprint_ms": 19.600586,
+            "finish_ms": 47841.53939,
+            "first_text_ms": 1770.688511,
+            "generated_tokens": 406,
+            "gpu_configure_ms": 0.0,
+            "gpu_kernel_ms": 7.146389,
+            "history_before_reset": 691,
+            "image_decode_ms": 88.215467,
+            "language_end_ms": 47841.13514,
+            "language_ms": 17588.134892,
+            "language_start_ms": 30252.962039,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 3,
+            "page_latency_ms": 35801.546304999996,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-single-holdout.jpg",
+            "prefill_ms": 1769.288,
+            "prepare_start_ms": 12039.993085,
+            "preprocess_ms": 12.712168,
+            "prompt_tokens": 268,
+            "ready_ms": 13040.367643,
+            "rgb_fingerprint": "25ab215bf7a998e3",
+            "sample_ms": 443.266,
+            "status": "ok",
+            "vision_end_ms": 13025.920517,
+            "vision_ms": 879.764963,
+            "vision_start_ms": 12146.13572,
+            "visual_fingerprint": "89ca1d7c8b19c7fe",
+            "sample_id": "omni-zh-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "4a8ce06c5bade6a19156ab6d65e13b96e1d337ac3dcd6cb9e7a969931093b6c4",
+            "token_sha256": "07259f612607d1f96dbcade8aa294b578214585d35820cf830be72ed190f8250",
+            "first_tokens": [
+              2,
+              220,
+              103733,
+              101878,
+              97015,
+              97322,
+              95911,
+              95944
+            ],
+            "decode_ms_per_token": 37.85410591133005,
+            "decode_tps": 26.417213560463242,
+            "quality": {
+              "edits": 220,
+              "reference_chars": 384,
+              "prediction_chars": 518,
+              "normalized_character_error_rate": 0.5729166666666666
+            }
+          },
+          {
+            "decode_ms": 19132.366,
+            "fingerprint_ms": 9.183417,
+            "finish_ms": 69660.491791,
+            "first_text_ms": 2121.626422,
+            "generated_tokens": 512,
+            "gpu_configure_ms": 0.742875,
+            "gpu_kernel_ms": 2.605825,
+            "history_before_reset": 674,
+            "image_decode_ms": 36.904879,
+            "language_end_ms": 69660.013749,
+            "language_ms": 21818.278651,
+            "language_start_ms": 47841.689598,
+            "logical_length_after_reset": 0,
+            "original_height": 1478,
+            "original_width": 1108,
+            "page": 4,
+            "page_latency_ms": 39407.455376,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-070-holdout.jpg",
+            "prefill_ms": 2120.228,
+            "prepare_start_ms": 30253.036415,
+            "preprocess_ms": 5.588834,
+            "prompt_tokens": 268,
+            "ready_ms": 31221.056845,
+            "rgb_fingerprint": "48879cbb1d92229c",
+            "sample_ms": 557.579,
+            "status": "limit",
+            "vision_end_ms": 31217.018428,
+            "vision_ms": 916.285842,
+            "vision_start_ms": 30300.719169,
+            "visual_fingerprint": "7bdbf4f65011d2cf",
+            "sample_id": "cord-070-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "36edc0ae2aa28628d05c7e36f2d200ca7752d2761ad7e634afa432f2b6eab59b",
+            "token_sha256": "6f7e4b97b8abbcfd8d780159231f5325f78cecd86e6d323ab0f00672bb6e09d1",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              17,
+              61738,
+              3546,
+              29,
+              4505
+            ],
+            "decode_ms_per_token": 37.36790234375,
+            "decode_tps": 26.76093484726353,
+            "quality": {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          },
+          {
+            "decode_ms": 19202.863,
+            "fingerprint_ms": 13.135209999999999,
+            "finish_ms": 91658.944084,
+            "first_text_ms": 2199.61568,
+            "generated_tokens": 511,
+            "gpu_configure_ms": 0.963084,
+            "gpu_kernel_ms": 7.15632,
+            "history_before_reset": 780,
+            "image_decode_ms": 80.935466,
+            "language_end_ms": 91658.289293,
+            "language_ms": 21997.592752,
+            "language_start_ms": 69660.638791,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 5,
+            "page_latency_ms": 43817.180694,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-double-holdout.jpg",
+            "prefill_ms": 2196.763,
+            "prepare_start_ms": 47841.76339,
+            "preprocess_ms": 14.045043,
+            "prompt_tokens": 268,
+            "ready_ms": 48858.320576,
+            "rgb_fingerprint": "4fa489711514a9d5",
+            "sample_ms": 589.288,
+            "status": "ok",
+            "vision_end_ms": 48848.735533,
+            "vision_ms": 908.377008,
+            "vision_start_ms": 47940.342483,
+            "visual_fingerprint": "879287d99a774c60",
+            "sample_id": "omni-zh-double-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "f2b771bcd5b4c0210bf4db74ad955647e042954df169526bcc8f4dbf52ce1d74",
+            "token_sha256": "6834c533ef523d3a1a5c0e10524f78ff33d86d267b6cc31280d99040ea30ca3f",
+            "first_tokens": [
+              97018,
+              96200,
+              97719,
+              100016,
+              96353,
+              102443,
+              95883,
+              115348
+            ],
+            "decode_ms_per_token": 37.578988258317025,
+            "decode_tps": 26.61061530252025,
+            "quality": {
+              "edits": 648,
+              "reference_chars": 710,
+              "prediction_chars": 832,
+              "normalized_character_error_rate": 0.9126760563380282
+            }
+          }
+        ]
+      },
+      {
+        "run": "pipeline-b-gpu",
+        "backend": "gpu",
+        "schedule": "pipeline",
+        "init": {
+          "consumer_cores": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "language_backend": "opencl",
+          "language_load_ms": 1036.491938,
+          "mode": "pipeline",
+          "opencv_threads": 1,
+          "preprocess": "gpu-aa-cubic",
+          "preprocessor_load_ms": 112.77672,
+          "producer_cores": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "slot_count": 2,
+          "vision_load_ms": 444.052919
+        },
+        "metrics": {
+          "generated_tokens": 2041,
+          "decode_ms": 76365.133,
+          "sample_ms": 2395.159,
+          "prefill_ms": 10409.85,
+          "language_ms": 89201.592005,
+          "preprocess_ms": 175.542018,
+          "vision_ms": 5451.748756,
+          "image_decode_ms": 485.092215,
+          "process_wall_ms": 92248.2396430023,
+          "app_wall_ms": 91741.131843,
+          "active_span_ms": 90140.915849,
+          "decode_tps": 26.72685713779874,
+          "decode_ms_per_token": 37.41554777070064,
+          "load_ms": 1036.491938,
+          "peak_rss_kib": 1063292,
+          "min_available_kib": 2446944,
+          "temperature_max_c": 47.153,
+          "temperature_start_c": 44.384,
+          "pages_per_min": 3.25209457829212,
+          "limited_pages": [
+            "cord-070-holdout",
+            "omni-zh-double-holdout"
+          ],
+          "doc_approx_cer": 0.48403152218996265,
+          "doc_edits": 1167,
+          "doc_reference_chars": 2411,
+          "receipt_field_hits": 7,
+          "receipt_field_count": 10,
+          "vision_overlap_ms": 4553.828166000005
+        },
+        "frequency_samples": {
+          "300000000": 84,
+          "1000000000": 825
+        },
+        "pages": [
+          {
+            "decode_ms": 7510.646,
+            "fingerprint_ms": 12.719584000000001,
+            "finish_ms": 12400.166746,
+            "first_text_ms": 2116.928171,
+            "generated_tokens": 197,
+            "gpu_configure_ms": 0.679583,
+            "gpu_kernel_ms": 2.532485,
+            "history_before_reset": 0,
+            "image_decode_ms": 18.520835,
+            "language_end_ms": 12399.822288,
+            "language_ms": 9863.456366,
+            "language_start_ms": 2536.31138,
+            "logical_length_after_reset": 0,
+            "original_height": 864,
+            "original_width": 576,
+            "page": 1,
+            "page_latency_ms": 10800.147627,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-024-holdout.jpg",
+            "prefill_ms": 2115.118,
+            "prepare_start_ms": 1600.019119,
+            "preprocess_ms": 6.818292,
+            "prompt_tokens": 268,
+            "ready_ms": 2536.111297,
+            "rgb_fingerprint": "81cc24a6b8b9c453",
+            "sample_ms": 234.236,
+            "status": "ok",
+            "vision_end_ms": 2530.647504,
+            "vision_ms": 897.98884,
+            "vision_start_ms": 1632.646414,
+            "visual_fingerprint": "f4ef5586294a31cf",
+            "sample_id": "cord-024-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "3d5488f2f3b89f0292b41cab1bc909286cf22999fd0c02c82f8ca5158593fca7",
+            "token_sha256": "1df3cba741b1531c83f37a8f8222637773b34b592501e8b2fb8c5e985c61632e",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              20,
+              15,
+              15,
+              16,
+              7415
+            ],
+            "decode_ms_per_token": 38.12510659898477,
+            "decode_tps": 26.229434858199948,
+            "quality": {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          },
+          {
+            "decode_ms": 15460.855,
+            "fingerprint_ms": 19.568502000000002,
+            "finish_ms": 30430.161974,
+            "first_text_ms": 2104.699211,
+            "generated_tokens": 414,
+            "gpu_configure_ms": 1.753208,
+            "gpu_kernel_ms": 20.686827,
+            "history_before_reset": 465,
+            "image_decode_ms": 253.921442,
+            "language_end_ms": 30429.740224,
+            "language_ms": 18029.325561,
+            "language_start_ms": 12400.374413,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 2,
+            "page_latency_ms": 27893.989718999997,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-en-single-holdout.jpg",
+            "prefill_ms": 2102.829,
+            "prepare_start_ms": 2536.172255,
+            "preprocess_ms": 31.35317,
+            "prompt_tokens": 268,
+            "ready_ms": 3756.809252,
+            "rgb_fingerprint": "1c00e9f6fb77add8",
+            "sample_ms": 459.423,
+            "status": "ok",
+            "vision_end_ms": 3742.387209,
+            "vision_ms": 915.723884,
+            "vision_start_ms": 2826.645242,
+            "visual_fingerprint": "8807813362facfd7",
+            "sample_id": "omni-en-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "a8298289a906208f609dda6cbf3598d4354a82e51f809ae9b0fe516467609012",
+            "token_sha256": "d32e0e1ff4b311cecb8fb2fe29420d6ad3b63fa11f8858c7087751008b8430f7",
+            "first_tokens": [
+              550,
+              6694,
+              220,
+              16,
+              15,
+              6886,
+              46624,
+              17300
+            ],
+            "decode_ms_per_token": 37.34506038647343,
+            "decode_tps": 26.77730306635694,
+            "quality": {
+              "edits": 301,
+              "reference_chars": 1317,
+              "prediction_chars": 1349,
+              "normalized_character_error_rate": 0.22854973424449507
+            }
+          },
+          {
+            "decode_ms": 14943.128,
+            "fingerprint_ms": 11.999167,
+            "finish_ms": 47912.335147,
+            "first_text_ms": 2052.154873,
+            "generated_tokens": 406,
+            "gpu_configure_ms": 0.0,
+            "gpu_kernel_ms": 7.146328,
+            "history_before_reset": 682,
+            "image_decode_ms": 79.462258,
+            "language_end_ms": 47911.944314,
+            "language_ms": 17481.41834,
+            "language_start_ms": 30430.487474,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 3,
+            "page_latency_ms": 35511.888693,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-single-holdout.jpg",
+            "prefill_ms": 2050.329,
+            "prepare_start_ms": 12400.446454,
+            "preprocess_ms": 14.151877,
+            "prompt_tokens": 268,
+            "ready_ms": 13500.67944,
+            "rgb_fingerprint": "25ab215bf7a998e3",
+            "sample_ms": 481.858,
+            "status": "ok",
+            "vision_end_ms": 13493.830231,
+            "vision_ms": 994.555516,
+            "vision_start_ms": 12499.261006,
+            "visual_fingerprint": "89ca1d7c8b19c7fe",
+            "sample_id": "omni-zh-single-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "4a8ce06c5bade6a19156ab6d65e13b96e1d337ac3dcd6cb9e7a969931093b6c4",
+            "token_sha256": "07259f612607d1f96dbcade8aa294b578214585d35820cf830be72ed190f8250",
+            "first_tokens": [
+              2,
+              220,
+              103733,
+              101878,
+              97015,
+              97322,
+              95911,
+              95944
+            ],
+            "decode_ms_per_token": 36.805733990147786,
+            "decode_tps": 27.1696796012187,
+            "quality": {
+              "edits": 220,
+              "reference_chars": 384,
+              "prediction_chars": 518,
+              "normalized_character_error_rate": 0.5729166666666666
+            }
+          },
+          {
+            "decode_ms": 19266.052,
+            "fingerprint_ms": 12.486794,
+            "finish_ms": 69664.193541,
+            "first_text_ms": 1863.093021,
+            "generated_tokens": 512,
+            "gpu_configure_ms": 1.136917,
+            "gpu_kernel_ms": 72.477977,
+            "history_before_reset": 674,
+            "image_decode_ms": 57.304381,
+            "language_end_ms": 69663.851708,
+            "language_ms": 21751.330186,
+            "language_start_ms": 47912.487106,
+            "logical_length_after_reset": 0,
+            "original_height": 1478,
+            "original_width": 1108,
+            "page": 4,
+            "page_latency_ms": 39233.634025,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-070-holdout.jpg",
+            "prefill_ms": 1861.254,
+            "prepare_start_ms": 30430.559516,
+            "preprocess_ms": 107.602844,
+            "prompt_tokens": 268,
+            "ready_ms": 32354.117709,
+            "rgb_fingerprint": "48879cbb1d92229c",
+            "sample_ms": 616.109,
+            "status": "limit",
+            "vision_end_ms": 32350.049125,
+            "vision_ms": 1746.098259,
+            "vision_start_ms": 30603.932783,
+            "visual_fingerprint": "7bdbf4f65011d2cf",
+            "sample_id": "cord-070-holdout",
+            "dataset": "CORD v2",
+            "correctness_scope": "annotated_receipt_fields",
+            "text_sha256": "d082eb7284fb9e7fb3a128a8e1a1af159760a3eb2b284074767af41d02e65973",
+            "token_sha256": "e146184c09a177ee9fa244c5358479545ca4f7c5c544026d28b7492e8dfaa686",
+            "first_tokens": [
+              61738,
+              3546,
+              29,
+              17,
+              61738,
+              3546,
+              29,
+              4505
+            ],
+            "decode_ms_per_token": 37.6290078125,
+            "decode_tps": 26.575242296657354,
+            "quality": {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          },
+          {
+            "decode_ms": 19184.452,
+            "fingerprint_ms": 15.089376000000001,
+            "finish_ms": 91740.934968,
+            "first_text_ms": 2282.13148,
+            "generated_tokens": 512,
+            "gpu_configure_ms": 0.975041,
+            "gpu_kernel_ms": 7.164918999999999,
+            "history_before_reset": 780,
+            "image_decode_ms": 75.883299,
+            "language_end_ms": 91740.403551,
+            "language_ms": 22076.061552,
+            "language_start_ms": 69664.3,
+            "logical_length_after_reset": 0,
+            "original_height": 2339,
+            "original_width": 1654,
+            "page": 5,
+            "page_latency_ms": 43828.374654,
+            "path": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-double-holdout.jpg",
+            "prefill_ms": 2280.32,
+            "prepare_start_ms": 47912.560314,
+            "preprocess_ms": 15.615835,
+            "prompt_tokens": 268,
+            "ready_ms": 48916.605165,
+            "rgb_fingerprint": "4fa489711514a9d5",
+            "sample_ms": 603.533,
+            "status": "limit",
+            "vision_end_ms": 48906.648539,
+            "vision_ms": 897.382257,
+            "vision_start_ms": 48009.247907,
+            "visual_fingerprint": "879287d99a774c60",
+            "sample_id": "omni-zh-double-holdout",
+            "dataset": "OmniDocBench",
+            "correctness_scope": "annotated_body_and_title",
+            "text_sha256": "9a6c2c0510f974899ae3b7a261e0af88b4fe86c54ea178b38e99adf11dc0e2b4",
+            "token_sha256": "fc27c7a5dfea954f18305de7113f8c4cc65a3c0fe07dfc0fdd80a455802b164d",
+            "first_tokens": [
+              97018,
+              96200,
+              97719,
+              100016,
+              96353,
+              102443,
+              95883,
+              115348
+            ],
+            "decode_ms_per_token": 37.4696328125,
+            "decode_tps": 26.68827861228457,
+            "quality": {
+              "edits": 646,
+              "reference_chars": 710,
+              "prediction_chars": 841,
+              "normalized_character_error_rate": 0.9098591549295775
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "aggregate_medians": {
+    "cpu": {
+      "process_wall_ms": 66042.57559400139,
+      "app_wall_ms": 65631.891157,
+      "active_span_ms": 63938.4496745,
+      "generated_tokens": 2019.0,
+      "decode_ms": 52913.142,
+      "decode_ms_per_token": 26.20759881129272,
+      "decode_tps": 38.15715269935224,
+      "prefill_ms": 9826.711500000001,
+      "sample_ms": 188.519,
+      "language_ms": 62945.9213245,
+      "load_ms": 1017.2627065,
+      "peak_rss_kib": 972658.0,
+      "temperature_max_c": 61.923,
+      "pages_per_min": 4.542628311724633,
+      "vision_overlap_ms": 3458.3997839999993,
+      "doc_approx_cer": 0.44919120696806303,
+      "receipt_field_hits": 7.0
+    },
+    "gpu": {
+      "process_wall_ms": 92177.52461550117,
+      "app_wall_ms": 91700.163672,
+      "active_span_ms": 90024.046087,
+      "generated_tokens": 2045.0,
+      "decode_ms": 76584.603,
+      "decode_ms_per_token": 37.44961697954261,
+      "decode_tps": 26.70256489308884,
+      "prefill_ms": 10114.418000000001,
+      "sample_ms": 2333.159,
+      "language_ms": 89064.5389285,
+      "load_ms": 1111.210008,
+      "peak_rss_kib": 1063110.0,
+      "temperature_max_c": 49.461,
+      "pages_per_min": 3.254591374767526,
+      "vision_overlap_ms": 4081.2680985000015,
+      "doc_approx_cer": 0.4697221070095396,
+      "receipt_field_hits": 7.0
+    }
+  },
+  "gpu_vs_cpu_change_percent": {
+    "process_wall_ms": 39.57287974679413,
+    "app_wall_ms": 39.718911119963465,
+    "active_span_ms": 40.79798078511041,
+    "generated_tokens": 1.2877662209014318,
+    "decode_ms": 44.736449406085164,
+    "decode_ms_per_token": 42.896025115455316,
+    "decode_tps": -30.019503542406223,
+    "prefill_ms": 2.9278004142077485,
+    "sample_ms": 1137.6253852396842,
+    "language_ms": 41.49374106282886,
+    "load_ms": 9.23530381087454,
+    "peak_rss_kib": 9.29946599935434,
+    "temperature_max_c": -20.124993944091862,
+    "pages_per_min": -28.354442595108498,
+    "vision_overlap_ms": 18.01030399613286,
+    "doc_approx_cer": 4.570637119113563,
+    "receipt_field_hits": 0.0
+  },
+  "pages": [
+    {
+      "sample_id": "cord-024-holdout",
+      "dataset": "CORD v2",
+      "same_resized_rgb": true,
+      "same_visual_embedding": true,
+      "both_backends_all_text_exact": false,
+      "both_backends_all_tokens_exact": false,
+      "paired_round_text_exact": [
+        false,
+        false
+      ],
+      "paired_round_tokens_exact": [
+        false,
+        false
+      ],
+      "medians": {
+        "cpu": {
+          "generated_tokens": [
+            182,
+            182
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            },
+            {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          ],
+          "decode_tps": 38.147019335098264,
+          "decode_ms_per_token": 26.222741758241757,
+          "decode_ms": 4772.539,
+          "prefill_ms": 1999.491,
+          "language_ms": 6791.988891,
+          "page_latency_ms": 7782.883615999999,
+          "sample_ms": 17.0235
+        },
+        "gpu": {
+          "generated_tokens": [
+            197,
+            197
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            },
+            {
+              "annotated_fields": {
+                "total.total_price": "Rp.118.000",
+                "total.creditcardprice": "118.000",
+                "total.menuqty_cnt": "3"
+              },
+              "value_presence": {
+                "total.total_price": true,
+                "total.creditcardprice": true,
+                "total.menuqty_cnt": true
+              }
+            }
+          ],
+          "decode_tps": 26.861937455101064,
+          "decode_ms_per_token": 37.24804822335025,
+          "decode_ms": 7337.8655,
+          "prefill_ms": 2014.829,
+          "language_ms": 9587.25663,
+          "page_latency_ms": 10544.090518,
+          "sample_ms": 231.16199999999998
+        }
+      }
+    },
+    {
+      "sample_id": "omni-en-single-holdout",
+      "dataset": "OmniDocBench",
+      "same_resized_rgb": true,
+      "same_visual_embedding": true,
+      "both_backends_all_text_exact": false,
+      "both_backends_all_tokens_exact": false,
+      "paired_round_text_exact": [
+        false,
+        false
+      ],
+      "paired_round_tokens_exact": [
+        false,
+        false
+      ],
+      "medians": {
+        "cpu": {
+          "generated_tokens": [
+            425,
+            425
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "edits": 229,
+              "reference_chars": 1317,
+              "prediction_chars": 1417,
+              "normalized_character_error_rate": 0.1738800303720577
+            },
+            {
+              "edits": 229,
+              "reference_chars": 1317,
+              "prediction_chars": 1417,
+              "normalized_character_error_rate": 0.1738800303720577
+            }
+          ],
+          "decode_tps": 38.3651438958194,
+          "decode_ms_per_token": 26.067396470588236,
+          "decode_ms": 11078.6435,
+          "prefill_ms": 1958.29,
+          "language_ms": 13080.00196,
+          "page_latency_ms": 19872.635580000002,
+          "sample_ms": 39.655
+        },
+        "gpu": {
+          "generated_tokens": [
+            423,
+            414
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": false,
+          "repeat_token_exact": false,
+          "quality": [
+            {
+              "edits": 230,
+              "reference_chars": 1317,
+              "prediction_chars": 1413,
+              "normalized_character_error_rate": 0.17463933181473046
+            },
+            {
+              "edits": 301,
+              "reference_chars": 1317,
+              "prediction_chars": 1349,
+              "normalized_character_error_rate": 0.22854973424449507
+            }
+          ],
+          "decode_tps": 26.661328419367052,
+          "decode_ms_per_token": 37.508218136499124,
+          "decode_ms": 15697.9235,
+          "prefill_ms": 1960.498,
+          "language_ms": 18120.874112,
+          "page_latency_ms": 27709.250595999998,
+          "sample_ms": 456.1805
+        }
+      }
+    },
+    {
+      "sample_id": "omni-zh-single-holdout",
+      "dataset": "OmniDocBench",
+      "same_resized_rgb": true,
+      "same_visual_embedding": true,
+      "both_backends_all_text_exact": false,
+      "both_backends_all_tokens_exact": false,
+      "paired_round_text_exact": [
+        false,
+        false
+      ],
+      "paired_round_tokens_exact": [
+        false,
+        false
+      ],
+      "medians": {
+        "cpu": {
+          "generated_tokens": [
+            405,
+            405
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "edits": 222,
+              "reference_chars": 384,
+              "prediction_chars": 516,
+              "normalized_character_error_rate": 0.578125
+            },
+            {
+              "edits": 222,
+              "reference_chars": 384,
+              "prediction_chars": 516,
+              "normalized_character_error_rate": 0.578125
+            }
+          ],
+          "decode_tps": 37.26614794706718,
+          "decode_ms_per_token": 26.85048395061728,
+          "decode_ms": 10874.446,
+          "prefill_ms": 1944.8165,
+          "language_ms": 12860.598896,
+          "page_latency_ms": 25941.535502,
+          "sample_ms": 38.0445
+        },
+        "gpu": {
+          "generated_tokens": [
+            406,
+            406
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "edits": 220,
+              "reference_chars": 384,
+              "prediction_chars": 518,
+              "normalized_character_error_rate": 0.5729166666666666
+            },
+            {
+              "edits": 220,
+              "reference_chars": 384,
+              "prediction_chars": 518,
+              "normalized_character_error_rate": 0.5729166666666666
+            }
+          ],
+          "decode_tps": 26.79344658084097,
+          "decode_ms_per_token": 37.32991995073892,
+          "decode_ms": 15155.9475,
+          "prefill_ms": 1909.8085,
+          "language_ms": 17534.776616,
+          "page_latency_ms": 35656.717499,
+          "sample_ms": 462.562
+        }
+      }
+    },
+    {
+      "sample_id": "cord-070-holdout",
+      "dataset": "CORD v2",
+      "same_resized_rgb": true,
+      "same_visual_embedding": true,
+      "both_backends_all_text_exact": false,
+      "both_backends_all_tokens_exact": false,
+      "paired_round_text_exact": [
+        false,
+        false
+      ],
+      "paired_round_tokens_exact": [
+        false,
+        false
+      ],
+      "medians": {
+        "cpu": {
+          "generated_tokens": [
+            512,
+            512
+          ],
+          "statuses": [
+            "limit",
+            "limit"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            },
+            {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          ],
+          "decode_tps": 38.40155409280674,
+          "decode_ms_per_token": 26.04163671875,
+          "decode_ms": 13333.318,
+          "prefill_ms": 1978.63,
+          "language_ms": 15363.63596,
+          "page_latency_ms": 28224.60994,
+          "sample_ms": 47.707
+        },
+        "gpu": {
+          "generated_tokens": [
+            512,
+            512
+          ],
+          "statuses": [
+            "limit",
+            "limit"
+          ],
+          "repeat_text_exact": false,
+          "repeat_token_exact": false,
+          "quality": [
+            {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            },
+            {
+              "annotated_fields": {
+                "sub_total.subtotal_price": "1,343,000",
+                "sub_total.service_price": "80,580",
+                "sub_total.tax_price": "142,358",
+                "sub_total.etc[0]": "1,213,000",
+                "sub_total.etc[1]": "60,000",
+                "sub_total.etc[2]": "70,000",
+                "total.total_price": "1,565,938"
+              },
+              "value_presence": {
+                "sub_total.subtotal_price": false,
+                "sub_total.service_price": false,
+                "sub_total.tax_price": true,
+                "sub_total.etc[0]": true,
+                "sub_total.etc[1]": true,
+                "sub_total.etc[2]": true,
+                "total.total_price": false
+              }
+            }
+          ],
+          "decode_tps": 26.668088571960443,
+          "decode_ms_per_token": 37.498455078125005,
+          "decode_ms": 19199.209000000003,
+          "prefill_ms": 1990.741,
+          "language_ms": 21784.8044185,
+          "page_latency_ms": 39320.5447005,
+          "sample_ms": 586.844
+        }
+      }
+    },
+    {
+      "sample_id": "omni-zh-double-holdout",
+      "dataset": "OmniDocBench",
+      "same_resized_rgb": true,
+      "same_visual_embedding": true,
+      "both_backends_all_text_exact": false,
+      "both_backends_all_tokens_exact": false,
+      "paired_round_text_exact": [
+        false,
+        false
+      ],
+      "paired_round_tokens_exact": [
+        false,
+        false
+      ],
+      "medians": {
+        "cpu": {
+          "generated_tokens": [
+            495,
+            495
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ],
+          "repeat_text_exact": true,
+          "repeat_token_exact": true,
+          "quality": [
+            {
+              "edits": 632,
+              "reference_chars": 710,
+              "prediction_chars": 817,
+              "normalized_character_error_rate": 0.8901408450704226
+            },
+            {
+              "edits": 632,
+              "reference_chars": 710,
+              "prediction_chars": 817,
+              "normalized_character_error_rate": 0.8901408450704226
+            }
+          ],
+          "decode_tps": 38.509022424291885,
+          "decode_ms_per_token": 25.968071717171718,
+          "decode_ms": 12854.1955,
+          "prefill_ms": 1945.484,
+          "language_ms": 14849.695617500001,
+          "page_latency_ms": 30213.683181499997,
+          "sample_ms": 46.089
+        },
+        "gpu": {
+          "generated_tokens": [
+            511,
+            512
+          ],
+          "statuses": [
+            "ok",
+            "limit"
+          ],
+          "repeat_text_exact": false,
+          "repeat_token_exact": false,
+          "quality": [
+            {
+              "edits": 648,
+              "reference_chars": 710,
+              "prediction_chars": 832,
+              "normalized_character_error_rate": 0.9126760563380282
+            },
+            {
+              "edits": 646,
+              "reference_chars": 710,
+              "prediction_chars": 841,
+              "normalized_character_error_rate": 0.9098591549295775
+            }
+          ],
+          "decode_tps": 26.64944695740241,
+          "decode_ms_per_token": 37.52431053540852,
+          "decode_ms": 19193.6575,
+          "prefill_ms": 2238.5415000000003,
+          "language_ms": 22036.827151999998,
+          "page_latency_ms": 43822.777674,
+          "sample_ms": 596.4105
+        }
+      }
+    }
+  ],
+  "all_rgb_features_equal": true
+}

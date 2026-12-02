@@ -1,0 +1,13 @@
+image,filter,width,height,cpu_configure_ms,gpu_configure_ms,cpu_ms,gpu_wall_ms,gpu_kernel_ms,max_abs_diff,pixel_values_different
+notice.png,aa-cubic,1100,790,0.4950,0.8791,44.2371,6.3893,4.1157,0,0
+receipt.jpg,aa-cubic,576,864,0.6148,0.6352,37.0587,4.1502,2.5397,0,0
+mixed.jpg,aa-cubic,1334,2033,0.7799,1.5021,112.4237,19.0303,13.0597,0,0
+omni-en-single.jpg,aa-cubic,1750,2200,0.9497,1.6558,144.2758,28.3898,20.7326,0,0
+omni-zh-single.jpg,aa-cubic,1500,2167,0.8455,0.9462,129.6157,22.5450,16.8131,0,0
+omni-zh-double.jpg,aa-cubic,1205,1701,0.6875,0.8511,92.3693,14.7962,10.0376,0,0
+notice.png,aa-lanczos,1100,790,2.4929,2.7977,58.1863,9.4378,7.1378,0,0
+receipt.jpg,aa-lanczos,576,864,1.8941,2.1528,48.2165,5.4711,3.8046,0,0
+mixed.jpg,aa-lanczos,1334,2033,4.3762,4.7238,144.2492,26.8545,21.8178,0,0
+omni-en-single.jpg,aa-lanczos,1750,2200,5.1115,5.8497,183.0548,41.0425,33.6792,0,0
+omni-zh-single.jpg,aa-lanczos,1500,2167,4.7338,4.7985,169.1191,33.8434,27.0635,0,0
+omni-zh-double.jpg,aa-lanczos,1205,1701,3.8150,3.8564,121.2379,22.5185,16.6371,0,0

@@ -1,0 +1,28 @@
+--- a/transformers/llm/engine/src/sampler.cpp
++++ b/transformers/llm/engine/src/sampler.cpp
+@@ -11,6 +11,7 @@
+ 
+ #include "llm/llm.hpp"
+ #include "sampler.hpp"
++#include "greedy_scan.hpp"
+ #include "llmconfig.hpp"
+ 
+ namespace MNN {
+@@ -218,6 +219,17 @@
+ 
+ int Sampler::sample(Express::VARP logits) {
+     Timer _t;
++    // EdgeDoc: the original pure greedy pipeline contains only stepSelect.
++    // Read the same mapped scores directly; no vocabulary-sized vector copy.
++    if (mConfig.type == "greedy" && mConfig.select_type == "greedy" && mPipeline.size() == 1) {
++        const float* ptr = logits->readMap<float>();
++        const int n = logits->getInfo()->dim.back();
++        if (ptr != nullptr && n > 0) {
++            const int id = edgedoc::greedy_scan(ptr, n);
++            mContext->sample_us += _t.durationInUs();
++            return id;
++        }
++    }
+     SamplerState state = createState(logits);
+     for (auto& step : mPipeline) {
+         step(state);

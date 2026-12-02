@@ -1,0 +1,32 @@
+{
+  "notice": {
+    "png_match": true,
+    "reference_variant": "v3",
+    "merged_prediction_match": null
+  },
+  "cord-024-holdout": {
+    "png_match": true,
+    "reference_variant": "v3",
+    "merged_prediction_match": true
+  },
+  "omni-en-single-holdout": {
+    "png_match": true,
+    "reference_variant": "v3",
+    "merged_prediction_match": true
+  },
+  "omni-zh-single-holdout": {
+    "png_match": true,
+    "reference_variant": "v3",
+    "merged_prediction_match": true
+  },
+  "cord-070-holdout": {
+    "png_match": true,
+    "reference_variant": "v4",
+    "merged_prediction_match": true
+  },
+  "omni-zh-double-holdout": {
+    "png_match": true,
+    "reference_variant": "v3",
+    "merged_prediction_match": true
+  }
+}

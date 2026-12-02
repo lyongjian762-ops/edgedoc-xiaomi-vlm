@@ -1,0 +1,89 @@
+{
+  "pillow_version": "10.4.0",
+  "comparisons": [
+    {
+      "image": "mixed.jpg",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "mixed.jpg",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "notice.png",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "notice.png",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-en-single.jpg",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-en-single.jpg",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-zh-double.jpg",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-zh-double.jpg",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-zh-single.jpg",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "omni-zh-single.jpg",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "receipt.jpg",
+      "filter": "aa-cubic",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    },
+    {
+      "image": "receipt.jpg",
+      "filter": "aa-lanczos",
+      "max_abs_diff": 0,
+      "different_channel_values": 0,
+      "mae": 0.0
+    }
+  ]
+}

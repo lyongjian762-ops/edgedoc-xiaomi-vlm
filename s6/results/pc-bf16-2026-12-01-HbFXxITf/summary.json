@@ -1,0 +1,35 @@
+{
+  "torch": "2.6.0+cpu",
+  "device": "CPU",
+  "precision": "BF16",
+  "threads": 8,
+  "max_tokens": 512,
+  "high_pixel_cap": 1048576,
+  "samples": [
+    {
+      "sample": "omni-zh-single",
+      "mode": "fixed448",
+      "source_image_sha256": "f5a03228dac83bea5afc50cf86488ab7bb82c65de0df47fdda828e09ea6d0b3f",
+      "image_shape": [
+        448,
+        448
+      ],
+      "original_shape": [
+        1654,
+        2339
+      ],
+      "prompt_tokens": 268,
+      "grid_thw": [
+        [
+          1,
+          28,
+          28
+        ]
+      ],
+      "visual_tokens": 196,
+      "generated_content_tokens": 401,
+      "finish_reason": "eog",
+      "generate_ms": 415549.25870200165
+    }
+  ]
+}

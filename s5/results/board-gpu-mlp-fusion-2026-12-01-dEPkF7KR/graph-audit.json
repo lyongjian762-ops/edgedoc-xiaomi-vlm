@@ -1,0 +1,3760 @@
+{
+  "graph_op_count": 1143,
+  "graph_types": {
+    "Input": 4,
+    "Const": 80,
+    "Reshape": 58,
+    "ConvertTensor": 2,
+    "LayerNorm": 67,
+    "Convolution": 193,
+    "BinaryOp": 234,
+    "UnaryOp": 80,
+    "LinearAttention": 18,
+    "Cast": 19,
+    "Unsqueeze": 179,
+    "StridedSlice": 52,
+    "Squeeze": 51,
+    "GatherV2": 51,
+    "Concat": 38,
+    "Permute": 1,
+    "Shape": 2,
+    "Rank": 2,
+    "RoPE": 6,
+    "Attention": 6
+  },
+  "classes": {
+    "linear_attention": [
+      {
+        "input_tensor": "/blocks.0/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 9,
+            "name": "/layers.0/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              8192,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 22,
+                "name": "/layers.0/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 11,
+            "name": "/layers.0/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              3547158,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 13,
+                "name": "/blocks.0/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 19,
+            "name": "/layers.0/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              3556396,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 20,
+                "name": "/blocks.0/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 27,
+            "name": "/layers.0/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              3566658,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 28,
+                "name": "/blocks.0/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.1/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 61,
+            "name": "/layers.1/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              12135600,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 73,
+                "name": "/layers.1/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 63,
+            "name": "/layers.1/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              15674566,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 65,
+                "name": "/blocks.1/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 70,
+            "name": "/layers.1/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              15683804,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 71,
+                "name": "/blocks.1/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 77,
+            "name": "/layers.1/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              15694066,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 78,
+                "name": "/blocks.1/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.2/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 107,
+            "name": "/layers.2/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              24263008,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 119,
+                "name": "/layers.2/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 109,
+            "name": "/layers.2/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              27801974,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 111,
+                "name": "/blocks.2/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 116,
+            "name": "/layers.2/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              27811212,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 117,
+                "name": "/blocks.2/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 123,
+            "name": "/layers.2/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              27821474,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 124,
+                "name": "/blocks.2/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.4/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 242,
+            "name": "/layers.4/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              46728896,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 254,
+                "name": "/layers.4/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 244,
+            "name": "/layers.4/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              50267862,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 246,
+                "name": "/blocks.4/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 251,
+            "name": "/layers.4/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              50277100,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 252,
+                "name": "/blocks.4/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 258,
+            "name": "/layers.4/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              50287362,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 259,
+                "name": "/blocks.4/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.5/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 288,
+            "name": "/layers.5/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              58856304,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 300,
+                "name": "/layers.5/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 290,
+            "name": "/layers.5/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              62395270,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 292,
+                "name": "/blocks.5/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 297,
+            "name": "/layers.5/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              62404508,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 298,
+                "name": "/blocks.5/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 304,
+            "name": "/layers.5/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              62414770,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 305,
+                "name": "/blocks.5/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.6/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 334,
+            "name": "/layers.6/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              70983712,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 346,
+                "name": "/layers.6/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 336,
+            "name": "/layers.6/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              74522678,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 338,
+                "name": "/blocks.6/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 343,
+            "name": "/layers.6/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              74531916,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 344,
+                "name": "/blocks.6/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 350,
+            "name": "/layers.6/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              74542178,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 351,
+                "name": "/blocks.6/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.8/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 421,
+            "name": "/layers.8/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              93449600,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 433,
+                "name": "/layers.8/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 423,
+            "name": "/layers.8/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              96988566,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 425,
+                "name": "/blocks.8/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 430,
+            "name": "/layers.8/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              96997804,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 431,
+                "name": "/blocks.8/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 437,
+            "name": "/layers.8/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              97008066,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 438,
+                "name": "/blocks.8/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.9/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 467,
+            "name": "/layers.9/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              105577008,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 479,
+                "name": "/layers.9/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 469,
+            "name": "/layers.9/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              109115974,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 471,
+                "name": "/blocks.9/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 476,
+            "name": "/layers.9/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              109125212,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 477,
+                "name": "/blocks.9/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 483,
+            "name": "/layers.9/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              109135474,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 484,
+                "name": "/blocks.9/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.10/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 513,
+            "name": "/layers.10/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              117704416,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 525,
+                "name": "/layers.10/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 515,
+            "name": "/layers.10/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              121243382,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 517,
+                "name": "/blocks.10/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 522,
+            "name": "/layers.10/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              121252620,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 523,
+                "name": "/blocks.10/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 529,
+            "name": "/layers.10/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              121262882,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 530,
+                "name": "/blocks.10/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.12/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 600,
+            "name": "/layers.12/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              140170304,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 612,
+                "name": "/layers.12/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 602,
+            "name": "/layers.12/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              143709270,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 604,
+                "name": "/blocks.12/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 609,
+            "name": "/layers.12/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              143718508,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 610,
+                "name": "/blocks.12/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 616,
+            "name": "/layers.12/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              143728770,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 617,
+                "name": "/blocks.12/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.13/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 646,
+            "name": "/layers.13/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              152297712,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 658,
+                "name": "/layers.13/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 648,
+            "name": "/layers.13/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              155836678,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 650,
+                "name": "/blocks.13/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 655,
+            "name": "/layers.13/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              155845916,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 656,
+                "name": "/blocks.13/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 662,
+            "name": "/layers.13/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              155856178,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 663,
+                "name": "/blocks.13/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.14/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 692,
+            "name": "/layers.14/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              164425120,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 704,
+                "name": "/layers.14/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 694,
+            "name": "/layers.14/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              167964086,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 696,
+                "name": "/blocks.14/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 701,
+            "name": "/layers.14/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              167973324,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 702,
+                "name": "/blocks.14/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 708,
+            "name": "/layers.14/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              167983586,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 709,
+                "name": "/blocks.14/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.16/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 779,
+            "name": "/layers.16/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              186891008,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 791,
+                "name": "/layers.16/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 781,
+            "name": "/layers.16/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              190429974,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 783,
+                "name": "/blocks.16/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 788,
+            "name": "/layers.16/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              190439212,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 789,
+                "name": "/blocks.16/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 795,
+            "name": "/layers.16/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              190449474,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 796,
+                "name": "/blocks.16/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.17/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 825,
+            "name": "/layers.17/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              199018416,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 837,
+                "name": "/layers.17/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 827,
+            "name": "/layers.17/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              202557382,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 829,
+                "name": "/blocks.17/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 834,
+            "name": "/layers.17/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              202566620,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 835,
+                "name": "/blocks.17/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 841,
+            "name": "/layers.17/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              202576882,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 842,
+                "name": "/blocks.17/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.18/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 871,
+            "name": "/layers.18/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              211145824,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 883,
+                "name": "/layers.18/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 873,
+            "name": "/layers.18/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              214684790,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 875,
+                "name": "/blocks.18/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 880,
+            "name": "/layers.18/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              214694028,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 881,
+                "name": "/blocks.18/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 887,
+            "name": "/layers.18/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              214704290,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 888,
+                "name": "/blocks.18/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.20/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 958,
+            "name": "/layers.20/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              233611712,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 970,
+                "name": "/layers.20/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 960,
+            "name": "/layers.20/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              237150678,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 962,
+                "name": "/blocks.20/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 967,
+            "name": "/layers.20/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              237159916,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 968,
+                "name": "/blocks.20/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 974,
+            "name": "/layers.20/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              237170178,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 975,
+                "name": "/blocks.20/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.21/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1004,
+            "name": "/layers.21/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              245739120,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1016,
+                "name": "/layers.21/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 1006,
+            "name": "/layers.21/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              249278086,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1008,
+                "name": "/blocks.21/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1013,
+            "name": "/layers.21/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              249287324,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1014,
+                "name": "/blocks.21/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1020,
+            "name": "/layers.21/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              249297586,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1021,
+                "name": "/blocks.21/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.22/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1050,
+            "name": "/layers.22/self_attn/in_proj_qkv/Linear",
+            "shape": [
+              1024,
+              6144
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              257866528,
+              3145750,
+              393216,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1062,
+                "name": "/layers.22/self_attn/FusedLinearAttention",
+                "type": "LinearAttention"
+              }
+            ]
+          },
+          {
+            "index": 1052,
+            "name": "/layers.22/self_attn/in_proj_a/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              261405494,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1054,
+                "name": "/blocks.22/self_attn/Add_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1059,
+            "name": "/layers.22/self_attn/in_proj_b/Linear",
+            "shape": [
+              1024,
+              16
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              261414732,
+              8214,
+              1024,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1060,
+                "name": "/blocks.22/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1066,
+            "name": "/layers.22/self_attn/in_proj_z/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              261424994,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1067,
+                "name": "/blocks.22/self_attn/Reshape_1_output_0",
+                "type": "Reshape"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "mlp": [
+      {
+        "input_tensor": "/blocks.0/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 56,
+            "name": "/layers.0/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              5934190,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 58,
+                "name": "/blocks.0/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 57,
+            "name": "/layers.0/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              7998596,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 58,
+                "name": "/blocks.0/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.1/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 102,
+            "name": "/layers.1/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              18061598,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 104,
+                "name": "/blocks.1/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 103,
+            "name": "/layers.1/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              20126004,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 104,
+                "name": "/blocks.1/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.2/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 148,
+            "name": "/layers.2/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              30189006,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 150,
+                "name": "/blocks.2/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 149,
+            "name": "/layers.2/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              32253412,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 150,
+                "name": "/blocks.2/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.3/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 237,
+            "name": "/layers.3/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              40527486,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 239,
+                "name": "/blocks.3/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 238,
+            "name": "/layers.3/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              42591892,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 239,
+                "name": "/blocks.3/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.4/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 283,
+            "name": "/layers.4/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              52654894,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 285,
+                "name": "/blocks.4/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 284,
+            "name": "/layers.4/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              54719300,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 285,
+                "name": "/blocks.4/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.5/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 329,
+            "name": "/layers.5/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              64782302,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 331,
+                "name": "/blocks.5/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 330,
+            "name": "/layers.5/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              66846708,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 331,
+                "name": "/blocks.5/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.6/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 375,
+            "name": "/layers.6/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              76909710,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 377,
+                "name": "/blocks.6/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 376,
+            "name": "/layers.6/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              78974116,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 377,
+                "name": "/blocks.6/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.7/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 416,
+            "name": "/layers.7/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              87248190,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 418,
+                "name": "/blocks.7/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 417,
+            "name": "/layers.7/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              89312596,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 418,
+                "name": "/blocks.7/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.8/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 462,
+            "name": "/layers.8/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              99375598,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 464,
+                "name": "/blocks.8/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 463,
+            "name": "/layers.8/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              101440004,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 464,
+                "name": "/blocks.8/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.9/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 508,
+            "name": "/layers.9/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              111503006,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 510,
+                "name": "/blocks.9/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 509,
+            "name": "/layers.9/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              113567412,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 510,
+                "name": "/blocks.9/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.10/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 554,
+            "name": "/layers.10/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              123630414,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 556,
+                "name": "/blocks.10/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 555,
+            "name": "/layers.10/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              125694820,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 556,
+                "name": "/blocks.10/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.11/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 595,
+            "name": "/layers.11/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              133968894,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 597,
+                "name": "/blocks.11/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 596,
+            "name": "/layers.11/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              136033300,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 597,
+                "name": "/blocks.11/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.12/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 641,
+            "name": "/layers.12/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              146096302,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 643,
+                "name": "/blocks.12/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 642,
+            "name": "/layers.12/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              148160708,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 643,
+                "name": "/blocks.12/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.13/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 687,
+            "name": "/layers.13/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              158223710,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 689,
+                "name": "/blocks.13/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 688,
+            "name": "/layers.13/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              160288116,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 689,
+                "name": "/blocks.13/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.14/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 733,
+            "name": "/layers.14/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              170351118,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 735,
+                "name": "/blocks.14/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 734,
+            "name": "/layers.14/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              172415524,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 735,
+                "name": "/blocks.14/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.15/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 774,
+            "name": "/layers.15/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              180689598,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 776,
+                "name": "/blocks.15/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 775,
+            "name": "/layers.15/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              182754004,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 776,
+                "name": "/blocks.15/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.16/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 820,
+            "name": "/layers.16/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              192817006,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 822,
+                "name": "/blocks.16/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 821,
+            "name": "/layers.16/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              194881412,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 822,
+                "name": "/blocks.16/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.17/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 866,
+            "name": "/layers.17/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              204944414,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 868,
+                "name": "/blocks.17/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 867,
+            "name": "/layers.17/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              207008820,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 868,
+                "name": "/blocks.17/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.18/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 912,
+            "name": "/layers.18/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              217071822,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 914,
+                "name": "/blocks.18/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 913,
+            "name": "/layers.18/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              219136228,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 914,
+                "name": "/blocks.18/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.19/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 953,
+            "name": "/layers.19/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              227410302,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 955,
+                "name": "/blocks.19/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 954,
+            "name": "/layers.19/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              229474708,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 955,
+                "name": "/blocks.19/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.20/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 999,
+            "name": "/layers.20/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              239537710,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1001,
+                "name": "/blocks.20/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1000,
+            "name": "/layers.20/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              241602116,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1001,
+                "name": "/blocks.20/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.21/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1045,
+            "name": "/layers.21/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              251665118,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1047,
+                "name": "/blocks.21/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1046,
+            "name": "/layers.21/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              253729524,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1047,
+                "name": "/blocks.21/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.22/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1091,
+            "name": "/layers.22/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              263792526,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1093,
+                "name": "/blocks.22/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1092,
+            "name": "/layers.22/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              265856932,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1093,
+                "name": "/blocks.22/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.23/post_attention_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1132,
+            "name": "/layers.23/mlp/gate_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              274131006,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1134,
+                "name": "/blocks.23/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          },
+          {
+            "index": 1133,
+            "name": "/layers.23/mlp/up_proj/Linear",
+            "shape": [
+              1024,
+              3584
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              276195412,
+              1835030,
+              229376,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1134,
+                "name": "/blocks.23/mlp/Mul_output_0",
+                "type": "BinaryOp"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "full_attention": [
+      {
+        "input_tensor": "/blocks.3/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 153,
+            "name": "/layers.3/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              36390416,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 226,
+                "name": "/layers.3/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 174,
+            "name": "/layers.3/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              37570086,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 226,
+                "name": "/layers.3/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 227,
+            "name": "/layers.3/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              37865020,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 231,
+                "name": "/layers.3/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 232,
+            "name": "/layers.3/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              38159954,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 233,
+                "name": "/blocks.3/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.7/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 380,
+            "name": "/layers.7/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              83111120,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 405,
+                "name": "/layers.7/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 399,
+            "name": "/layers.7/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              84290790,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 405,
+                "name": "/layers.7/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 406,
+            "name": "/layers.7/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              84585724,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 410,
+                "name": "/layers.7/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 411,
+            "name": "/layers.7/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              84880658,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 412,
+                "name": "/blocks.7/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.11/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 559,
+            "name": "/layers.11/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              129831824,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 584,
+                "name": "/layers.11/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 578,
+            "name": "/layers.11/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              131011494,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 584,
+                "name": "/layers.11/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 585,
+            "name": "/layers.11/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              131306428,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 589,
+                "name": "/layers.11/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 590,
+            "name": "/layers.11/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              131601362,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 591,
+                "name": "/blocks.11/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.15/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 738,
+            "name": "/layers.15/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              176552528,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 763,
+                "name": "/layers.15/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 757,
+            "name": "/layers.15/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              177732198,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 763,
+                "name": "/layers.15/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 764,
+            "name": "/layers.15/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              178027132,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 768,
+                "name": "/layers.15/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 769,
+            "name": "/layers.15/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              178322066,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 770,
+                "name": "/blocks.15/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.19/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 917,
+            "name": "/layers.19/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              223273232,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 942,
+                "name": "/layers.19/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 936,
+            "name": "/layers.19/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              224452902,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 942,
+                "name": "/layers.19/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 943,
+            "name": "/layers.19/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              224747836,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 947,
+                "name": "/layers.19/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 948,
+            "name": "/layers.19/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              225042770,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 949,
+                "name": "/blocks.19/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input_tensor": "/blocks.23/input_layernorm/Mul_1_output_0",
+        "projections": [
+          {
+            "index": 1096,
+            "name": "/layers.23/self_attn/q_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              269993936,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1121,
+                "name": "/layers.23/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 1115,
+            "name": "/layers.23/self_attn/k_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              271173606,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1121,
+                "name": "/layers.23/self_attn/FusedRoPE",
+                "type": "RoPE"
+              }
+            ]
+          },
+          {
+            "index": 1122,
+            "name": "/layers.23/self_attn/v_proj/Linear",
+            "shape": [
+              1024,
+              512
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              271468540,
+              262166,
+              32768,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1126,
+                "name": "/layers.23/self_attn/FusedAttention",
+                "type": "Attention"
+              }
+            ]
+          },
+          {
+            "index": 1127,
+            "name": "/layers.23/self_attn/q_gate_proj/Linear",
+            "shape": [
+              1024,
+              2048
+            ],
+            "quant_bits": 4,
+            "group": 64,
+            "external": [
+              271763474,
+              1048598,
+              131072,
+              0,
+              0
+            ],
+            "consumers": [
+              {
+                "index": 1128,
+                "name": "/blocks.23/self_attn/Sigmoid_output_0",
+                "type": "UnaryOp"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "profile_source": "${PROJECT_ROOT}/s5/results/board-gpu-decode-memory-2026-12-01-QJU7S4VT/runs/full-profile-selected",
+  "profile_class_median_event_ms_per_step": {
+    "linear_attention": 5.360028999999999,
+    "mlp": 5.172869,
+    "full_attention": 1.3031375
+  },
+  "profile_projection_event_ms_per_step": {
+    "/layers.N/self_attn/in_proj_qkv/Linear": 3.1290525000000002,
+    "/layers.N/self_attn/in_proj_a/Linear": 0.29167849999999995,
+    "/layers.N/self_attn/in_proj_b/Linear": 0.276796,
+    "/layers.N/self_attn/in_proj_z/Linear": 1.6622124999999999,
+    "/layers.N/mlp/gate_proj/Linear": 2.5779705,
+    "/layers.N/mlp/up_proj/Linear": 2.5967675,
+    "/layers.N/self_attn/q_proj/Linear": 0.4830255,
+    "/layers.N/self_attn/k_proj/Linear": 0.17382799999999998,
+    "/layers.N/self_attn/v_proj/Linear": 0.1722245,
+    "/layers.N/self_attn/q_gate_proj/Linear": 0.4746835
+  },
+  "events_per_step_by_projection": {
+    "/layers.N/self_attn/in_proj_qkv/Linear": 18.0,
+    "/layers.N/self_attn/in_proj_a/Linear": 18.0,
+    "/layers.N/self_attn/in_proj_b/Linear": 18.0,
+    "/layers.N/self_attn/in_proj_z/Linear": 18.0,
+    "/layers.N/mlp/gate_proj/Linear": 24.0,
+    "/layers.N/mlp/up_proj/Linear": 24.0,
+    "/layers.N/self_attn/q_proj/Linear": 6.0,
+    "/layers.N/self_attn/k_proj/Linear": 6.0,
+    "/layers.N/self_attn/v_proj/Linear": 6.0,
+    "/layers.N/self_attn/q_gate_proj/Linear": 6.0
+  },
+  "notes": "Graph candidate groups are not verified fusions. Event data comes from previous Selected full-model diagnostic, not predicted savings."
+}

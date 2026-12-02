@@ -4,6 +4,12 @@
 #ifdef EDGEDOC_CUSTOM_HEAD
 #include "../lm-head-opencl/q4_gemv.hpp"
 #endif
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+#include <dlfcn.h>
+#ifdef EDGEDOC_CUSTOM_HEAD
+#error Build the GPU profiling runner separately from the custom head runner
+#endif
+#endif
 
 #include <algorithm>
 #include <chrono>
@@ -28,6 +34,30 @@ namespace fs = std::filesystem;
 double elapsed_ms(Clock::time_point start) {
     return std::chrono::duration<double, std::milli>(Clock::now() - start).count();
 }
+
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+// Look up the profiling-only API at runtime: the same ARM64 replay executable
+// can be used with the untouched or the instrumented libMNN.so.
+class DeviceTraceApi {
+public:
+    DeviceTraceApi() {
+        step_ = reinterpret_cast<StepFn>(dlsym(RTLD_DEFAULT, "edgedoc_trace_step"));
+        save_ = reinterpret_cast<SaveFn>(dlsym(RTLD_DEFAULT, "edgedoc_trace_save"));
+        if (!step_ || !save_) throw std::runtime_error("GPU trace requires the instrumented MNN library");
+    }
+    void step(int value) const { step_(value); }
+    void save(const fs::path & directory) const {
+        if (save_((directory / "gpu-host.tsv").c_str(), (directory / "gpu-events.tsv").c_str()) != 0) {
+            throw std::runtime_error("could not save GPU trace");
+        }
+    }
+private:
+    using StepFn = void (*)(int);
+    using SaveFn = int (*)(const char *, const char *);
+    StepFn step_ = nullptr;
+    SaveFn save_ = nullptr;
+};
+#endif
 
 class DecodeProfile {
 public:
@@ -214,6 +244,33 @@ public:
         profile_ = &profile;
     }
 
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+    void enable_token_trace(DeviceTraceApi * api) {
+        token_trace_enabled_ = true;
+        device_trace_ = api;
+    }
+
+    int sample(VARP logits, int offset = 0, int size = 0) override {
+        const int id = Llm::sample(logits, offset, size);
+        if (token_trace_enabled_) token_ids_.emplace_back(mContext->gen_seq_len, id);
+        return id;
+    }
+
+    void save_token_trace(const fs::path & directory) const {
+        std::ofstream out(directory / "token-ids.jsonl");
+        out.exceptions(std::ios::badbit | std::ios::failbit);
+        for (const auto & row : token_ids_) out << json{{"step", row.first}, {"id", row.second}}.dump() << '\n';
+        if (device_trace_ != nullptr) {
+            device_trace_->save(directory);
+            std::ofstream forwards(directory / "gpu-forwards.jsonl");
+            forwards.exceptions(std::ios::badbit | std::ios::failbit);
+            for (const auto & row : gpu_forwards_) {
+                forwards << json{{"step", row.first}, {"duration_us", row.second}}.dump() << '\n';
+            }
+        }
+    }
+#endif
+
 #ifdef EDGEDOC_CUSTOM_HEAD
     void enable_custom_head(edgedoc::Q4Gemv & head) {
         custom_head_ = &head;
@@ -274,6 +331,22 @@ public:
 
     std::vector<VARP> forwardRaw(VARP hidden_state, VARP mask, VARP input_pos,
                                  VARPS extra_args = {}) override {
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+        if (device_trace_ != nullptr && mContext->gen_seq_len > 0) {
+            const int step = mContext->gen_seq_len;
+            const auto start = Clock::now();
+            device_trace_->step(step);
+            try {
+                auto output = Llm::forwardRaw(hidden_state, mask, input_pos, extra_args);
+                device_trace_->step(0);
+                gpu_forwards_.emplace_back(step, elapsed_ms(start) * 1000.0);
+                return output;
+            } catch (...) {
+                device_trace_->step(0);
+                throw;
+            }
+        }
+#endif
 #ifdef EDGEDOC_CUSTOM_HEAD
         if (custom_head_ != nullptr) {
             const auto trunk_start = Clock::now();
@@ -334,6 +407,12 @@ public:
 private:
     const Request & request_;
     DecodeProfile * profile_ = nullptr;
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+    bool token_trace_enabled_ = false;
+    DeviceTraceApi * device_trace_ = nullptr;
+    std::vector<std::pair<int, int>> token_ids_;
+    std::vector<std::pair<int, double>> gpu_forwards_;
+#endif
 #ifdef EDGEDOC_CUSTOM_HEAD
     struct HeadTiming {
         int step;
@@ -352,14 +431,20 @@ private:
 
 int main(int argc, char ** argv) {
     const bool profile_enabled = argc == 6 && std::string(argv[5]) == "--profile-decode";
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+    const bool gpu_profile_enabled = argc == 6 && std::string(argv[5]) == "--profile-gpu";
+    const bool token_trace_enabled = gpu_profile_enabled || (argc == 6 && std::string(argv[5]) == "--trace-tokens");
+#else
+    const bool token_trace_enabled = false;
+#endif
 #ifdef EDGEDOC_CUSTOM_HEAD
     const bool argmax_enabled = argc == 7 && std::string(argv[5]) == "--custom-head-max";
     const bool custom_enabled = argmax_enabled || (argc == 7 && std::string(argv[5]) == "--custom-head");
 #else
     const bool custom_enabled = false;
 #endif
-    if (argc != 5 && !profile_enabled && !custom_enabled) {
-        std::cerr << "Usage: mnn_image_replay CONFIG REQUEST_JSON IMAGE_EMBEDDING OUTPUT_DIR [--profile-decode | --custom-head GEMV_DIR | --custom-head-max GEMV_DIR]\n";
+    if (argc != 5 && !profile_enabled && !custom_enabled && !token_trace_enabled) {
+        std::cerr << "Usage: mnn_image_replay CONFIG REQUEST_JSON IMAGE_EMBEDDING OUTPUT_DIR [--profile-decode | --profile-gpu | --trace-tokens | --custom-head GEMV_DIR | --custom-head-max GEMV_DIR]\n";
         return 2;
     }
     try {
@@ -369,6 +454,13 @@ int main(int argc, char ** argv) {
         if (profile_enabled && config->backend_type() != "cpu") {
             throw std::runtime_error("decode profiling requires the synchronous CPU backend");
         }
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+        if (gpu_profile_enabled && config->backend_type() != "opencl") {
+            throw std::runtime_error("GPU trace requires the OpenCL backend");
+        }
+        std::unique_ptr<DeviceTraceApi> device_trace;
+        if (gpu_profile_enabled) device_trace = std::make_unique<DeviceTraceApi>();
+#endif
 #ifdef EDGEDOC_CUSTOM_HEAD
         if (custom_enabled && config->backend_type() != "opencl") {
             throw std::runtime_error("custom head experiment requires an OpenCL trunk");
@@ -411,6 +503,9 @@ int main(int argc, char ** argv) {
         if (profile_enabled) {
             llm.enable_decode_profile(profile);
         }
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+        if (token_trace_enabled) llm.enable_token_trace(device_trace.get());
+#endif
         const auto request_start = Clock::now();
         FirstText buffer(request_start);
         std::ostream output(&buffer);
@@ -467,6 +562,9 @@ int main(int argc, char ** argv) {
         if (profile_enabled) {
             profile.save(target);
         }
+#ifdef EDGEDOC_GPU_TRACE_RUNNER
+        if (token_trace_enabled) llm.save_token_trace(target);
+#endif
         return ended ? 0 : 2;
     } catch (const std::exception & error) {
         std::cerr << error.what() << '\n';

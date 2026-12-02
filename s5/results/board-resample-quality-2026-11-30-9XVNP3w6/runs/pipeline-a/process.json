@@ -1,0 +1,21 @@
+{
+  "command": [
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/edgedoc_pipeline",
+    "pipeline",
+    "gpu-aa-cubic",
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+    "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+    "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+    "result",
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/inputs/notice.png",
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/inputs/receipt.jpg",
+    "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/inputs/mixed.jpg"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "process_wall_ms": 21786.014022999552,
+  "peak_process_rss_kib": 935376,
+  "minimum_board_mem_available_kib": 2520208,
+  "opened_mali_device": true
+}

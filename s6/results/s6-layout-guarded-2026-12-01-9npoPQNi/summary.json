@@ -1,0 +1,378 @@
+{
+  "scope": "reused S6 development/diagnostic set, no formal acceptance or generalization claim",
+  "evaluation": "legacy S5/S6 diagnostic normalization for historical comparison; formal v1 metrics remain null until scope parser is validated",
+  "rounds": {
+    "pilot-v5": {
+      "mode": "v5",
+      "aggregate": {
+        "language_ms": 81846.526098,
+        "prefill_ms": 31733.394,
+        "decode_ms": 49919.893,
+        "sample_ms": 176.33499999999995,
+        "vision_ms": 14555.320381999998,
+        "preprocess_ms": 160.44459899999998,
+        "generated_tokens": 1859,
+        "tile_count": 16,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 1,
+        "diagnostic_doc_cer": 0.1018867924528302,
+        "diagnostic_document_edits": 243,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "formal_cer_text_micro": null,
+        "formal_receipt_field_f1_micro": null,
+        "formal_critical_field_exact_rate": null,
+        "formal_formula_exact_rate": null,
+        "process_wall_ms": 85171.59530699792,
+        "peak_process_rss_kib": 941544,
+        "min_soc_temp_c": 37.0,
+        "max_soc_temp_c": 61.0
+      },
+      "pages": {
+        "cord-024-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 1,
+            "reference_chars": 157,
+            "prediction_chars": 157,
+            "approx_cer": 0.006369426751592357
+          },
+          "prediction_sha256": "907d08736116fecb10c51a302af015824bb4d702da8e2a6761e007df730548b7",
+          "reference_sha256": "13ba37221831aeacf62d30ca1eb91ce93b1bf2a887ddab1ea50e7a10841bbe78",
+          "metrics": {
+            "language_ms": 8991.477486,
+            "prefill_ms": 4192.075,
+            "decode_ms": 4780.5160000000005,
+            "sample_ms": 17.026,
+            "vision_ms": 2164.012468,
+            "preprocess_ms": 23.810128,
+            "generated_tokens": 180,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-024-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-024-holdout--tile-2.png",
+              "overlap_above_analysis_px": 24,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "omni-en-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 129,
+            "reference_chars": 1317,
+            "prediction_chars": 1426,
+            "approx_cer": 0.0979498861047836
+          },
+          "prediction_sha256": "4bb433e9bd8ffa163b7c0a7b997f5b2409fadcb0a1ebc522d7ad301206212d27",
+          "reference_sha256": "ce5abc8c6d8bb22fe1fea6d87a5c53664c460ed0cfe1722769201ab6d7dadcce",
+          "metrics": {
+            "language_ms": 15260.316534,
+            "prefill_ms": 3966.581,
+            "decode_ms": 11250.757,
+            "sample_ms": 39.45099999999999,
+            "vision_ms": 1690.072878,
+            "preprocess_ms": 33.86221,
+            "generated_tokens": 417,
+            "tile_count": 2,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-en-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-en-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        },
+        "omni-zh-single-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 12,
+            "reference_chars": 362,
+            "prediction_chars": 359,
+            "approx_cer": 0.03314917127071823
+          },
+          "prediction_sha256": "930ee369cf226298df06fcc085337dc3f508ac6097e3acb83d45096dadcd3595",
+          "reference_sha256": "35bcb67683004bf42498aa85028ede963831222e75969a6a6e2c90c12bc254c2",
+          "metrics": {
+            "language_ms": 16590.531042000002,
+            "prefill_ms": 5993.124,
+            "decode_ms": 10556.146999999999,
+            "sample_ms": 37.774,
+            "vision_ms": 2843.5096599999997,
+            "preprocess_ms": 48.762005,
+            "generated_tokens": 401,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-single-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-single-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_specific_formula_count": {
+            "correct": 3,
+            "reference_count": 3
+          }
+        },
+        "cord-070-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 2,
+            "reference_chars": 329,
+            "prediction_chars": 330,
+            "approx_cer": 0.0060790273556231
+          },
+          "prediction_sha256": "84f7c44f1ed4ecddfdf2ecce920cf070b2ebed26542c3f4c7d05b2f3c33dc7c8",
+          "reference_sha256": "01267ffc240422ef480dcf251713156442d35ebd1da3ec0f87af558d7bd51230",
+          "metrics": {
+            "language_ms": 16425.9934,
+            "prefill_ms": 5739.589,
+            "decode_ms": 10645.158,
+            "sample_ms": 37.839,
+            "vision_ms": 2557.908758,
+            "preprocess_ms": 19.802711000000002,
+            "generated_tokens": 400,
+            "tile_count": 3,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 0
+          },
+          "merge_actions": [
+            {
+              "file": "cord-070-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "cord-070-holdout--tile-2.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            },
+            {
+              "file": "cord-070-holdout--tile-3.png",
+              "overlap_above_analysis_px": 16,
+              "duplicate_lines_removed": 0,
+              "warning": "no exact boundary overlap match; preserved all text"
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null,
+          "diagnostic_receipt_value_presence": {
+            "hits": 7,
+            "total": 7
+          }
+        },
+        "omni-zh-double-holdout": {
+          "diagnostic_flat_cer": {
+            "edits": 102,
+            "reference_chars": 706,
+            "prediction_chars": 806,
+            "approx_cer": 0.14447592067988668
+          },
+          "prediction_sha256": "7b1333a5c044781e5bf795cbc9e4174a41529db3301aea2b13a86257883d6b19",
+          "reference_sha256": "b5f6b65786b0e30df355d80b897596de13005cc5eaf8962ca7ecc98e67485f7d",
+          "metrics": {
+            "language_ms": 24578.207636,
+            "prefill_ms": 11842.025,
+            "decode_ms": 12687.315,
+            "sample_ms": 44.245000000000005,
+            "vision_ms": 5299.816618,
+            "preprocess_ms": 34.207544999999996,
+            "generated_tokens": 461,
+            "tile_count": 6,
+            "limited_tiles": 0,
+            "empty_eog_tiles": 1
+          },
+          "merge_actions": [
+            {
+              "file": "omni-zh-double-holdout--tile-1.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-2.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-3.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-4.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-5.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            },
+            {
+              "file": "omni-zh-double-holdout--tile-6.png",
+              "overlap_above_analysis_px": 0,
+              "duplicate_lines_removed": 0
+            }
+          ],
+          "limited": false,
+          "empty_page": false,
+          "roi_status": [
+            "ok",
+            "ok",
+            "empty_eog",
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "formal_cer_text": null,
+          "formal_receipt_field_f1": null,
+          "formal_critical_field_exact_rate": null,
+          "formal_formula_exact_rate": null
+        }
+      },
+      "process": {
+        "command": [
+          "${BOARD_ROOT}/s6-layout-2026-12-01.WoenlES8/edgedoc_pipeline_s6",
+          "pipeline",
+          "gpu-aa-cubic",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/model-replay/cpu.json",
+          "${BOARD_ROOT}/s5-npu-mnn-2026-11-24.eAgvzp/request.json",
+          "${BOARD_ROOT}/s5-emmc-2026-11-23.ZcXVOr/npu/xiaomi_vision_rk3588.rknn",
+          "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/resample.cl",
+          "result",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/cord-024-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/cord-024-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-en-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-en-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-single-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-single-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-single-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/cord-070-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/cord-070-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/cord-070-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-1.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-2.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-3.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-4.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-5.png",
+          "${BOARD_ROOT}/s6-layout-guarded-2026-12-01.9npoPQNi/crops-v5/omni-zh-double-holdout--tile-6.png"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "process_wall_ms": 85171.59530699792,
+        "peak_process_rss_kib": 941544,
+        "minimum_board_mem_available_kib": 2517504,
+        "opened_mali_device": true
+      }
+    }
+  },
+  "combined": {
+    "v5": {
+      "round_count": 1,
+      "mean": {
+        "language_ms": 81846.526098,
+        "prefill_ms": 31733.394,
+        "decode_ms": 49919.893,
+        "sample_ms": 176.33499999999995,
+        "vision_ms": 14555.320381999998,
+        "preprocess_ms": 160.44459899999998,
+        "generated_tokens": 1859,
+        "tile_count": 16,
+        "limited_tiles": 0,
+        "empty_eog_tiles": 1,
+        "diagnostic_doc_cer": 0.1018867924528302,
+        "diagnostic_document_edits": 243,
+        "diagnostic_document_reference_chars": 2385,
+        "diagnostic_receipt_hits": 10,
+        "diagnostic_receipt_total": 10,
+        "limited_pages": 0,
+        "empty_pages": 0,
+        "process_wall_ms": 85171.59530699792,
+        "peak_process_rss_kib": 941544,
+        "min_soc_temp_c": 37.0,
+        "max_soc_temp_c": 61.0
+      },
+      "per_page_repeat_byte_equal": {
+        "cord-024-holdout": null,
+        "omni-en-single-holdout": null,
+        "omni-zh-single-holdout": null,
+        "cord-070-holdout": null,
+        "omni-zh-double-holdout": null
+      }
+    }
+  }
+}

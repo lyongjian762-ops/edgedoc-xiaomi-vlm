@@ -1,0 +1,19 @@
+--- a/source/backend/arm82/asm/arm64/low_memory/MNNGemmInt8AddBiasScale_ARMV82_w4_Unit_FP16.S
++++ b/source/backend/arm82/asm/arm64/low_memory/MNNGemmInt8AddBiasScale_ARMV82_w4_Unit_FP16.S
+@@ -697,6 +697,16 @@
+     mov x11, x1
+     mov x19, #0
+ TILE1_BLOCKNUM:
++    // EdgeDoc: bounded software prefetch of future packed W4 cache lines.
++    sub x16, x26, x19
++    mul x16, x16, x3
++    cmp x16, #76
++    b.le .Ledgedoc_prefetch_done_fp16
++    prfm pldl2keep, [x12, #1024]
++    prfm pldl2keep, [x12, #1088]
++    prfm pldl2keep, [x12, #1152]
++    prfm pldl2keep, [x12, #1216]
++.Ledgedoc_prefetch_done_fp16:
+     mov x13, x3
+ 
+     movi v8.16b, #0

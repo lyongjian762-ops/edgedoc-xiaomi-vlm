@@ -55,7 +55,7 @@ CPU 行使用与 16 项 GPU 核配对的 OpenBLAS 计时，输入已转成 FP32�
 
 ### 复跑本次对照
 
-板端目录是 `/path/to/board-run`，含操作数、头文件和运行库。CLBlast 用 Debian 11 ARM64 软件包的本地解包，RKNN 使用板上已验证的运行库。[CLBlast 软件包](https://packages.debian.org/bullseye/libclblast1) · [构建校验值](../results/board-qkv-backends-2026-11-24-l0E4mu/environment/final-build-sha256.txt)
+板端目录是 `/home/cat/ai/edgedoc-xiaomi-vlm/s5-qkv-backends-2026-11-24.l0E4mu`，含操作数、头文件和运行库。CLBlast 用 Debian 11 ARM64 软件包的本地解包，RKNN 使用板上已验证的运行库。[CLBlast 软件包](https://packages.debian.org/bullseye/libclblast1) · [构建校验值](../results/board-qkv-backends-2026-11-24-l0E4mu/environment/final-build-sha256.txt)
 
 ```bash
 export LD_LIBRARY_PATH="$PWD/lib" OPENBLAS_NUM_THREADS=4
@@ -83,7 +83,7 @@ PYTHONDONTWRITEBYTECODE=1 "$cache/s5-xiaomi-export/bin/python" s5/gpu-matmul/sum
 
 ## 复跑首次 GPU 实验
 
-板端工作目录是 `/path/to/board-run`。其中有首次测量用的 C++、OpenCL 和采样脚本，以及已校验的 `operands`、`include` 和 `lib`。OpenCL 头文件与 OpenBLAS 来自 Debian 软件包的本地解包，动态库路径只设给测试进程。[首次源码快照](../results/board-mali-matmul-2026-11-24-4vs7mI/source/) · [Debian Bullseye OpenBLAS](https://packages.debian.org/bullseye/libopenblas0-pthread)
+板端工作目录是 `/home/cat/ai/edgedoc-xiaomi-vlm/s5-mali-matmul-2026-11-24.4vs7mI`。其中有首次测量用的 C++、OpenCL 和采样脚本，以及已校验的 `operands`、`include` 和 `lib`。OpenCL 头文件与 OpenBLAS 来自 Debian 软件包的本地解包，动态库路径只设给测试进程。[首次源码快照](../results/board-mali-matmul-2026-11-24-4vs7mI/source/) · [Debian Bullseye OpenBLAS](https://packages.debian.org/bullseye/libopenblas0-pthread)
 
 ```bash
 sha256sum -c operands/SHA256SUMS

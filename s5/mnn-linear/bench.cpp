@@ -20,7 +20,10 @@ using namespace MNN;
 using namespace MNN::Express;
 using Clock = std::chrono::steady_clock;
 constexpr int kInputs = 1024;
-constexpr int kOutputs = 3584;
+#ifndef EDGEDOC_LINEAR_OUTPUT_WIDTH
+#define EDGEDOC_LINEAR_OUTPUT_WIDTH 3584
+#endif
+constexpr int kOutputs = EDGEDOC_LINEAR_OUTPUT_WIDTH;
 constexpr int kChannelPack = 4;
 constexpr int kMaxRows = 268;
 constexpr int kCpuThreads = 4;
@@ -62,7 +65,8 @@ void save_rows(int rows, const float * output) {
     file.close();
 }
 
-void benchmark_rows(Module & model, const std::vector<float> & input, int rows, std::ofstream & csv) {
+void benchmark_rows(Module & model, const std::vector<float> & input, int rows, std::ofstream & csv,
+                    bool wait_before_read) {
     const auto * values = input.data() + (kMaxRows - rows) * kInputs;
     auto tensor = _Input({rows, kInputs, 1, 1}, NC4HW4);
     const float * result = nullptr;
@@ -80,8 +84,18 @@ void benchmark_rows(Module & model, const std::vector<float> & input, int rows, 
         }
         const auto start = Clock::now();
         auto outputs = model.onForward({tensor});
+        const double forward_us = elapsed_us(start);
         if (outputs.size() != 1 || !outputs[0].get()) {
             throw std::runtime_error("projection failed");
+        }
+        double wait_us = 0;
+        if (wait_before_read) {
+            auto * device_output = const_cast<Tensor *>(outputs[0]->getTensor());
+            const auto wait_start = Clock::now();
+            if (!device_output || device_output->wait(Tensor::MAP_TENSOR_READ, true) != 0) {
+                throw std::runtime_error("cannot wait for output tensor");
+            }
+            wait_us = elapsed_us(wait_start);
         }
         result = outputs[0]->readMap<float>();
         const double elapsed = elapsed_us(start);
@@ -90,7 +104,8 @@ void benchmark_rows(Module & model, const std::vector<float> & input, int rows, 
             throw std::runtime_error("unexpected output size");
         }
         if (iteration >= 0) {
-            csv << rows << ',' << iteration + 1 << ',' << elapsed << '\n';
+            csv << rows << ',' << iteration + 1 << ',' << elapsed << ','
+                << forward_us << ',' << wait_us << ',' << elapsed - forward_us - wait_us << '\n';
         }
         if (iteration == kRepeats - 1) {
             save_rows(rows, result);
@@ -101,8 +116,11 @@ void benchmark_rows(Module & model, const std::vector<float> & input, int rows, 
 }  // namespace
 
 int main(int argc, char ** argv) {
-    if ((argc != 5 && argc != 6) || (argc == 6 && std::string(argv[5]) != "single")) {
-        std::cerr << "Usage: mnn_linear_bench cpu|opencl|opencl-heavy MODEL INPUT forward|reverse [single]\n";
+    const bool single = argc >= 6 && std::string(argv[5]) == "single";
+    const bool small_batch = argc == 6 && std::string(argv[5]) == "batch";
+    const bool wait_before_read = argc == 7 && single && std::string(argv[6]) == "wait";
+    if (argc != 5 && !(argc == 6 && single) && !small_batch && !wait_before_read) {
+        std::cerr << "Usage: mnn_linear_bench cpu|opencl|opencl-heavy MODEL INPUT forward|reverse [batch|single [wait]]\n";
         return 2;
     }
     try {
@@ -141,17 +159,19 @@ int main(int argc, char ** argv) {
         }
 
         std::vector<int> row_counts{1, 8, 32, 128, kMaxRows};
-        if (argc == 6) {
+        if (single) {
             row_counts = {1};
+        } else if (small_batch) {
+            row_counts = {1, 2, 4, 8};
         }
         if (order == "reverse") {
             std::reverse(row_counts.begin(), row_counts.end());
         }
         std::ofstream csv("timing.csv");
         csv.exceptions(std::ios::badbit | std::ios::failbit);
-        csv << "rows,iteration,wall_us\n" << std::fixed << std::setprecision(3);
+        csv << "rows,iteration,wall_us,forward_us,wait_us,readmap_us\n" << std::fixed << std::setprecision(3);
         for (int rows : row_counts) {
-            benchmark_rows(*model, input, rows, csv);
+            benchmark_rows(*model, input, rows, csv, wait_before_read);
             csv.flush();
         }
         csv.close();

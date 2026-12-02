@@ -1,0 +1,20 @@
+--- a/source/backend/opencl/execution/cl/opencl_source_map.hpp
++++ b/source/backend/opencl/execution/cl/opencl_source_map.hpp
+@@ -371,7 +371,7 @@
+     {"range_buf", "427ab3d6f9ad0cafd08a0b08264df779"},
+     {"self_attention_buf", "653a99a0693d9173084de43e577f9cfd"},
+     {"winogradTransformSource2_3_1", "5cae94a94c822b4b6f82e238ab518f4a"},
+-    {"gemv_conv1x1_buf", "7dd25918e2ce6095618a8029dfffc9c6"},
++    {"gemv_conv1x1_buf", "8974503f1ad8ee24c7d43822077aa9e7"},
+     {"raster", "0cf8ee1f7927d0027ce0f07ad564266e"},
+     {"conv_2d_c1_subgroup_buf", "04a28a410c79fa6917827d16e189f322"},
+     {"linear_attention_buf", "eab9022c67655623e7ce91b727620313"},
+@@ -380,7 +380,7 @@
+     {"interp_buf", "2e5ff1b5184be705580ab6a221864a0c"},
+     {"scale", "95773334e603db663c594945a064b9cc"},
+     {"softmax", "aaa633bb6dd2c40f4379d09d754b5adc"},
+-    {"binary_buf", "6c5ee786c70aa485d9b49368517296e3"},
++    {"binary_buf", "5b33c9eb2a98a41d5c615cd0503cb984"},
+     {"raster_buf", "7e9c4013c436cc929c8e1b4d69cf1bd4"},
+     {"binary_subgroup_buf", "8444f988543cd4a4d9b124442f02f999"},
+     {"depthwise_conv2d_subgroup_buf", "3e37457e72b7e629655aa04bd03e559e"},

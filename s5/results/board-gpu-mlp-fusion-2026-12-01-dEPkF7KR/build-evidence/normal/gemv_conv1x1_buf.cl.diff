@@ -1,0 +1,135 @@
+--- a/source/backend/opencl/execution/cl/gemv_conv1x1_buf.cl
++++ b/source/backend/opencl/execution/cl/gemv_conv1x1_buf.cl
+@@ -132,6 +132,132 @@
+     input_offset = out_b_idx * srcChannelAlign;
+     output_offset = oc8 + out_b_idx * dstChannelAlign;
+ #endif
++#if QUANT_BIT == 4 && !defined(COMPUTE_BATCH) && INPUT_CHANNEL_LEAVES_NUM == 0
++    if (blockDim == 64 && srcChannel % 64 == 0 && ((srcChannel == 1024 && dstChannelC4 == 1536) || (srcChannel == 1024 && dstChannelC4 == 896) || (srcChannel == 3584 && dstChannelC4 == 256) || (srcChannel == 1024 && dstChannelC4 == 1792))) {
++        float8 accumulated = 0;
++        for (int chunk = lid; chunk < srcChannel / 16; chunk += WGS) {
++            int block = chunk / 4;
++            int j0 = block * 16 + chunk % 4;
++            COMPUTE_FLOAT8 scale, offset;
++            #ifdef ASYMMETRIC
++            COMPUTE_FLOAT16 so = CONVERT_COMPUTE_FLOAT16(convert_float16(vload16(0, dequantScaleOffset + oc8 * 2 + block * dstChannelC4 * 8)) / coef);
++            scale = so.s02468ace;
++            offset = so.s13579bdf;
++            #else
++            scale = CONVERT_COMPUTE_FLOAT8(convert_float8(vload8(0, dequantScaleOffset + oc8 + block * dstChannelC4 * 4)) / coef);
++            offset = (COMPUTE_FLOAT8)(-8) * scale;
++            #endif
++            float8 dotq = 0;
++            float xsum = 0;
++            for (int t = 0; t < 4; ++t) {
++                int j = j0 + t * 4;
++                #ifdef USE_IMAGE1D_INPUT
++                float4 x = convert_float4(RI_F(input, j));
++                #else
++                float4 x = convert_float4(vload4(j, input));
++                #endif
++                #ifdef USE_IMAGE
++                uchar16 w = as_uchar16(read_imagei(weight, SAMPLER, (int2)(j, oc)));
++                #else
++                uchar16 w = vload16(j, weight + weight_offset);
++                #endif
++                #define EDGEDOC_NIBBLE(v) convert_float8(shuffle2((uchar4)((v) >> (uchar4)4), (uchar4)((v) & (uchar4)15), (uchar8)(0,4,1,5,2,6,3,7)))
++                dotq = mad((float8)x.s0, EDGEDOC_NIBBLE(w.s0123), dotq);
++                dotq = mad((float8)x.s1, EDGEDOC_NIBBLE(w.s4567), dotq);
++                dotq = mad((float8)x.s2, EDGEDOC_NIBBLE(w.s89ab), dotq);
++                dotq = mad((float8)x.s3, EDGEDOC_NIBBLE(w.scdef), dotq);
++                #undef EDGEDOC_NIBBLE
++                xsum += x.s0 + x.s1 + x.s2 + x.s3;
++            }
++            accumulated += dotq * convert_float8(scale) + (float8)xsum * convert_float8(offset);
++        }
++        out0 = CONVERT_COMPUTE_FLOAT8(accumulated);
++    } else
++#endif
++#if QUANT_BIT == 4 && !defined(COMPUTE_BATCH) && INPUT_CHANNEL_LEAVES_NUM == 0
++    if (blockDim == 64 && srcChannel % 64 == 0 && ((srcChannel == 1024 && dstChannelC4 == 62080))) {
++        float8 accumulated = 0;
++        for (int chunk = lid; chunk < srcChannel / 8; chunk += WGS) {
++            int block = chunk / 8;
++            int j0 = block * 16 + chunk % 8;
++            COMPUTE_FLOAT8 scale, offset;
++            #ifdef ASYMMETRIC
++            COMPUTE_FLOAT16 so = CONVERT_COMPUTE_FLOAT16(convert_float16(vload16(0, dequantScaleOffset + oc8 * 2 + block * dstChannelC4 * 8)) / coef);
++            scale = so.s02468ace;
++            offset = so.s13579bdf;
++            #else
++            scale = CONVERT_COMPUTE_FLOAT8(convert_float8(vload8(0, dequantScaleOffset + oc8 + block * dstChannelC4 * 4)) / coef);
++            offset = (COMPUTE_FLOAT8)(-8) * scale;
++            #endif
++            float8 dotq = 0;
++            float xsum = 0;
++            for (int t = 0; t < 2; ++t) {
++                int j = j0 + t * 8;
++                #ifdef USE_IMAGE1D_INPUT
++                float4 x = convert_float4(RI_F(input, j));
++                #else
++                float4 x = convert_float4(vload4(j, input));
++                #endif
++                #ifdef USE_IMAGE
++                uchar16 w = as_uchar16(read_imagei(weight, SAMPLER, (int2)(j, oc)));
++                #else
++                uchar16 w = vload16(j, weight + weight_offset);
++                #endif
++                #define EDGEDOC_NIBBLE(v) convert_float8(shuffle2((uchar4)((v) >> (uchar4)4), (uchar4)((v) & (uchar4)15), (uchar8)(0,4,1,5,2,6,3,7)))
++                dotq = mad((float8)x.s0, EDGEDOC_NIBBLE(w.s0123), dotq);
++                dotq = mad((float8)x.s1, EDGEDOC_NIBBLE(w.s4567), dotq);
++                dotq = mad((float8)x.s2, EDGEDOC_NIBBLE(w.s89ab), dotq);
++                dotq = mad((float8)x.s3, EDGEDOC_NIBBLE(w.scdef), dotq);
++                #undef EDGEDOC_NIBBLE
++                xsum += x.s0 + x.s1 + x.s2 + x.s3;
++            }
++            accumulated += dotq * convert_float8(scale) + (float8)xsum * convert_float8(offset);
++        }
++        out0 = CONVERT_COMPUTE_FLOAT8(accumulated);
++    } else
++#endif
++#if QUANT_BIT == 4 && !defined(COMPUTE_BATCH) && INPUT_CHANNEL_LEAVES_NUM == 0
++    if (blockDim == 64 && srcChannel % 64 == 0) {
++        float8 accumulated = 0;
++        for (int chunk = lid; chunk < srcChannel / 16; chunk += WGS) {
++            int j0 = chunk * 4;
++            int block = chunk / 4;
++            COMPUTE_FLOAT8 scale, offset;
++            #ifdef ASYMMETRIC
++            COMPUTE_FLOAT16 so = CONVERT_COMPUTE_FLOAT16(convert_float16(vload16(0, dequantScaleOffset + oc8 * 2 + block * dstChannelC4 * 8)) / coef);
++            scale = so.s02468ace;
++            offset = so.s13579bdf;
++            #else
++            scale = CONVERT_COMPUTE_FLOAT8(convert_float8(vload8(0, dequantScaleOffset + oc8 + block * dstChannelC4 * 4)) / coef);
++            offset = (COMPUTE_FLOAT8)(-8) * scale;
++            #endif
++            float8 dotq = 0;
++            float xsum = 0;
++            for (int t = 0; t < 4; ++t) {
++                int j = j0 + t;
++                #ifdef USE_IMAGE1D_INPUT
++                float4 x = convert_float4(RI_F(input, j));
++                #else
++                float4 x = convert_float4(vload4(j, input));
++                #endif
++                #ifdef USE_IMAGE
++                uchar16 w = as_uchar16(read_imagei(weight, SAMPLER, (int2)(j, oc)));
++                #else
++                uchar16 w = vload16(j, weight + weight_offset);
++                #endif
++                #define EDGEDOC_NIBBLE(v) convert_float8(shuffle2((uchar4)((v) >> (uchar4)4), (uchar4)((v) & (uchar4)15), (uchar8)(0,4,1,5,2,6,3,7)))
++                dotq = mad((float8)x.s0, EDGEDOC_NIBBLE(w.s0123), dotq);
++                dotq = mad((float8)x.s1, EDGEDOC_NIBBLE(w.s4567), dotq);
++                dotq = mad((float8)x.s2, EDGEDOC_NIBBLE(w.s89ab), dotq);
++                dotq = mad((float8)x.s3, EDGEDOC_NIBBLE(w.scdef), dotq);
++                #undef EDGEDOC_NIBBLE
++                xsum += x.s0 + x.s1 + x.s2 + x.s3;
++            }
++            accumulated += dotq * convert_float8(scale) + (float8)xsum * convert_float8(offset);
++        }
++        out0 = CONVERT_COMPUTE_FLOAT8(accumulated);
++    } else
++#endif
+     for(int j = lid; j < loop; j+=WGS){
+         #if QUANT_BIT == 8
+         int k2 = j << 1;

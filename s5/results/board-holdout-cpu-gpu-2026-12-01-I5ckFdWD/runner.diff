@@ -1,0 +1,32 @@
+--- R17/main.cpp
++++ holdout/main.cpp
+@@ -181,9 +181,9 @@
+ class ResidentLanguage : public Llm {
+ public:
+     ResidentLanguage(std::shared_ptr<LlmConfig> config, const Request& request) : Llm(config), request_(request) {
+-        if (config->backend_type() != "cpu" || config->reuse_kv() || config->prompt_cache() ||
++        if ((config->backend_type() != "cpu" && config->backend_type() != "opencl") || config->reuse_kv() || config->prompt_cache() ||
+             !config->is_mrope() || config->is_visual() || config->hidden_size() != kHidden || config->sampler_type() != "greedy")
+-            throw std::runtime_error("expected the verified CPU-only MNN language config without cross-page KV/prompt reuse");
++            throw std::runtime_error("expected CPU or OpenCL MNN language config without cross-page KV/prompt reuse");
+         if (!load()) throw std::runtime_error("MNN load failed");
+         // Reuse the fixed prompt embeddings and input tensor. Every page rebuilds
+         // the image section and resets the model's sequence/history state.
+@@ -392,7 +392,8 @@
+         const auto consumer_cores = bind_current(4, 7);
+         const auto request = read_request(argv[4]);
+         const auto model_start = Clock::now();
+-        ResidentLanguage language(std::make_shared<LlmConfig>(argv[3]), request);
++        auto language_config = std::make_shared<LlmConfig>(argv[3]);
++        ResidentLanguage language(language_config, request);
+         const double language_load_ms = elapsed_ms(model_start);
+         std::vector<std::string> images(argv + 8, argv + argc);
+         SlotPool slots(mode == "serial" ? 1 : 2);
+@@ -436,6 +437,7 @@
+         size_t next = 1, completed = 0, invalid = 0;
+         try {
+             auto init = init_future.get();
++            init["language_backend"] = language_config->backend_type();
+             init["language_load_ms"] = language_load_ms; init["consumer_cores"] = consumer_cores;
+             init["mode"] = mode; init["preprocess"] = preprocess; init["slot_count"] = mode == "serial" ? 1 : 2;
+             save_json(out / "init.json", init);

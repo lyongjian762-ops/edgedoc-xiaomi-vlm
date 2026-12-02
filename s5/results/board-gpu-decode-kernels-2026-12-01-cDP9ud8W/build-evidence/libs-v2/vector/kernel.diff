@@ -1,0 +1,22 @@
+--- a/source/backend/opencl/execution/cl/gemv_conv1x1_buf.cl
++++ b/source/backend/opencl/execution/cl/gemv_conv1x1_buf.cl
+@@ -22,6 +22,11 @@
+         return; \
+     }
+ 
++#if QUANT_BIT == 4 && !defined(COMPUTE_BATCH)
++#define UCHAR4_TO_CHAR8(b, scale, offset) \
++    wei = CONVERT_FLOAT8(shuffle2((uchar4)((b) >> (uchar4)4), (uchar4)((b) & (uchar4)15), (uchar8)(0,4,1,5,2,6,3,7))); \
++    wei = wei * scale + offset;
++#else
+ #define UCHAR4_TO_CHAR8(b, scale, offset) \
+     wei.s0 = CONVERT_FLOAT((b.s0 >> 4)); \
+     wei.s1 = CONVERT_FLOAT((b.s0 & 15)); \
+@@ -32,6 +37,7 @@
+     wei.s6 = CONVERT_FLOAT((b.s3 >> 4)); \
+     wei.s7 = CONVERT_FLOAT((b.s3 & 15)); \
+     wei = wei * scale + offset;
++#endif
+ 
+ // 2bit unpack: 2 input bytes (b0,b1) → 8 weight floats. Caller must fold the
+ // origin offset (-2) into the bias term (offset = scaleOffset_asym - 2 * scale,

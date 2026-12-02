@@ -1,0 +1,695 @@
+{
+  "policy": "paper candidate + conservative whitespace gutter + line-band adaptive vertical tiling, max 6 tiles, RGB crops, square white padding",
+  "samples": [
+    {
+      "analysis_ms": 99.91801,
+      "analysis_size": [
+        1100,
+        790
+      ],
+      "column_count": 1,
+      "content_rect_analysis": [
+        71,
+        61,
+        959,
+        562
+      ],
+      "crop": {
+        "canvas_size": 987,
+        "file": "notice--crop.png",
+        "original_rect_xywh": [
+          71,
+          61,
+          959,
+          562
+        ]
+      },
+      "crop_write_ms": 79.417342,
+      "decode_ms": 26.149961,
+      "estimated_whole_page_line_px": 18.430379746835442,
+      "gutter_score": 0.0,
+      "gutter_width": 0,
+      "gutter_x": -1,
+      "id": "notice",
+      "ink_ratio": 0.04636939010356732,
+      "input": "${BOARD_ROOT}/s5-resample-quality-2026-11-30.9XVNP3w6/inputs/notice.png",
+      "line_height": 32.5,
+      "median_component_h": 19.5,
+      "original_size": [
+        1100,
+        790
+      ],
+      "paper_detected": false,
+      "paper_rect_analysis": [
+        0,
+        0,
+        1100,
+        790
+      ],
+      "text_components": 258,
+      "tiles": [
+        {
+          "canvas_size": 987,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 15.182481751824817,
+          "file": "notice--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            71,
+            61,
+            959,
+            562
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            71,
+            61,
+            959,
+            562
+          ],
+          "within_column_index": 0
+        }
+      ]
+    },
+    {
+      "analysis_ms": 52.503506,
+      "analysis_size": [
+        576,
+        864
+      ],
+      "column_count": 1,
+      "content_rect_analysis": [
+        16,
+        0,
+        553,
+        864
+      ],
+      "crop": {
+        "canvas_size": 889,
+        "file": "cord-024-holdout--crop.png",
+        "original_rect_xywh": [
+          16,
+          0,
+          553,
+          864
+        ]
+      },
+      "crop_write_ms": 137.938222,
+      "decode_ms": 10.781751,
+      "estimated_whole_page_line_px": 8.814814814814815,
+      "gutter_score": 0.0,
+      "gutter_width": 0,
+      "gutter_x": -1,
+      "id": "cord-024-holdout",
+      "ink_ratio": 0.24744204925411523,
+      "input": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-024-holdout.jpg",
+      "line_height": 17.0,
+      "median_component_h": 3.0,
+      "original_size": [
+        576,
+        864
+      ],
+      "paper_detected": true,
+      "paper_rect_analysis": [
+        16,
+        0,
+        553,
+        864
+      ],
+      "text_components": 713,
+      "tiles": [
+        {
+          "canvas_size": 569,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 13.772151898734178,
+          "file": "cord-024-holdout--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            16,
+            0,
+            553,
+            472
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            16,
+            0,
+            553,
+            472
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 569,
+          "column": 0,
+          "cut_ink_above": 27,
+          "estimated_line_px_at_448": 13.772151898734178,
+          "file": "cord-024-holdout--tile-2.png",
+          "index": 2,
+          "original_rect_xywh": [
+            16,
+            448,
+            553,
+            416
+          ],
+          "overlap_above_analysis_px": 24,
+          "planned_original_rect_xywh": [
+            16,
+            448,
+            553,
+            416
+          ],
+          "within_column_index": 1
+        }
+      ]
+    },
+    {
+      "analysis_ms": 395.430915,
+      "analysis_size": [
+        1061,
+        1500
+      ],
+      "column_count": 1,
+      "content_rect_analysis": [
+        64,
+        79,
+        933,
+        1386
+      ],
+      "crop": {
+        "canvas_size": 2226,
+        "file": "omni-en-single-holdout--crop.png",
+        "original_rect_xywh": [
+          99,
+          123,
+          1456,
+          2162
+        ]
+      },
+      "crop_write_ms": 505.386342,
+      "decode_ms": 214.855396,
+      "estimated_whole_page_line_px": 5.973333333333334,
+      "gutter_score": 0.0,
+      "gutter_width": 0,
+      "gutter_x": -1,
+      "id": "omni-en-single-holdout",
+      "ink_ratio": 0.06732642161482878,
+      "input": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-en-single-holdout.jpg",
+      "line_height": 20.0,
+      "median_component_h": 11.0,
+      "original_size": [
+        1654,
+        2339
+      ],
+      "paper_detected": false,
+      "paper_rect_analysis": [
+        0,
+        0,
+        1061,
+        1500
+      ],
+      "text_components": 1601,
+      "tiles": [
+        {
+          "canvas_size": 1483,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 9.603429796355842,
+          "file": "omni-en-single-holdout--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            107,
+            130,
+            1440,
+            1021
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            99,
+            123,
+            1456,
+            1028
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 1483,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 9.603429796355842,
+          "file": "omni-en-single-holdout--tile-2.png",
+          "index": 2,
+          "original_rect_xywh": [
+            107,
+            1150,
+            1440,
+            1127
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            99,
+            1150,
+            1456,
+            1135
+          ],
+          "within_column_index": 1
+        }
+      ]
+    },
+    {
+      "analysis_ms": 384.682122,
+      "analysis_size": [
+        1061,
+        1500
+      ],
+      "column_count": 1,
+      "content_rect_analysis": [
+        18,
+        0,
+        983,
+        1382
+      ],
+      "crop": {
+        "canvas_size": 2219,
+        "file": "omni-zh-single-holdout--crop.png",
+        "original_rect_xywh": [
+          28,
+          0,
+          1533,
+          2155
+        ]
+      },
+      "crop_write_ms": 490.778216,
+      "decode_ms": 69.446132,
+      "estimated_whole_page_line_px": 4.928,
+      "gutter_score": 0.0,
+      "gutter_width": 0,
+      "gutter_x": -1,
+      "id": "omni-zh-single-holdout",
+      "ink_ratio": 0.035398680490103675,
+      "input": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-single-holdout.jpg",
+      "line_height": 16.5,
+      "median_component_h": 5.0,
+      "original_size": [
+        1654,
+        2339
+      ],
+      "paper_detected": false,
+      "paper_rect_analysis": [
+        0,
+        0,
+        1061,
+        1500
+      ],
+      "text_components": 916,
+      "tiles": [
+        {
+          "canvas_size": 1557,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 7.519837232960326,
+          "file": "omni-zh-single-holdout--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            38,
+            0,
+            1512,
+            677
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            28,
+            0,
+            1533,
+            704
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 1394,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 7.519837232960326,
+          "file": "omni-zh-single-holdout--tile-2.png",
+          "index": 2,
+          "original_rect_xywh": [
+            151,
+            703,
+            1354,
+            668
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            28,
+            703,
+            1533,
+            673
+          ],
+          "within_column_index": 1
+        },
+        {
+          "canvas_size": 1389,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 7.519837232960326,
+          "file": "omni-zh-single-holdout--tile-3.png",
+          "index": 3,
+          "original_rect_xywh": [
+            151,
+            1375,
+            1349,
+            770
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            28,
+            1375,
+            1533,
+            780
+          ],
+          "within_column_index": 2
+        }
+      ]
+    },
+    {
+      "analysis_ms": 241.927899,
+      "analysis_size": [
+        1108,
+        1478
+      ],
+      "column_count": 1,
+      "content_rect_analysis": [
+        215,
+        50,
+        617,
+        1396
+      ],
+      "crop": {
+        "canvas_size": 1437,
+        "file": "cord-070-holdout--crop.png",
+        "original_rect_xywh": [
+          215,
+          50,
+          617,
+          1396
+        ]
+      },
+      "crop_write_ms": 273.106486,
+      "decode_ms": 32.902628,
+      "estimated_whole_page_line_px": 2.42489851150203,
+      "gutter_score": 0.0,
+      "gutter_width": 0,
+      "gutter_x": -1,
+      "id": "cord-070-holdout",
+      "ink_ratio": 0.034306409774160614,
+      "input": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/cord-070-holdout.jpg",
+      "line_height": 8.0,
+      "median_component_h": 9.0,
+      "original_size": [
+        1108,
+        1478
+      ],
+      "paper_detected": true,
+      "paper_rect_analysis": [
+        215,
+        50,
+        617,
+        1396
+      ],
+      "text_components": 720,
+      "tiles": [
+        {
+          "canvas_size": 635,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 5.808752025931929,
+          "file": "cord-070-holdout--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            215,
+            50,
+            617,
+            353
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            215,
+            50,
+            617,
+            353
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 635,
+          "column": 0,
+          "cut_ink_above": 7,
+          "estimated_line_px_at_448": 5.808752025931929,
+          "file": "cord-070-holdout--tile-2.png",
+          "index": 2,
+          "original_rect_xywh": [
+            215,
+            391,
+            617,
+            365
+          ],
+          "overlap_above_analysis_px": 12,
+          "planned_original_rect_xywh": [
+            215,
+            391,
+            617,
+            365
+          ],
+          "within_column_index": 1
+        },
+        {
+          "canvas_size": 635,
+          "column": 0,
+          "cut_ink_above": 5,
+          "estimated_line_px_at_448": 5.808752025931929,
+          "file": "cord-070-holdout--tile-3.png",
+          "index": 3,
+          "original_rect_xywh": [
+            215,
+            744,
+            617,
+            359
+          ],
+          "overlap_above_analysis_px": 12,
+          "planned_original_rect_xywh": [
+            215,
+            744,
+            617,
+            359
+          ],
+          "within_column_index": 2
+        },
+        {
+          "canvas_size": 635,
+          "column": 0,
+          "cut_ink_above": 9,
+          "estimated_line_px_at_448": 5.808752025931929,
+          "file": "cord-070-holdout--tile-4.png",
+          "index": 4,
+          "original_rect_xywh": [
+            215,
+            1091,
+            617,
+            355
+          ],
+          "overlap_above_analysis_px": 12,
+          "planned_original_rect_xywh": [
+            215,
+            1091,
+            617,
+            355
+          ],
+          "within_column_index": 3
+        }
+      ]
+    },
+    {
+      "analysis_ms": 380.420288,
+      "analysis_size": [
+        1061,
+        1500
+      ],
+      "column_count": 2,
+      "content_rect_analysis": [
+        127,
+        48,
+        884,
+        1362
+      ],
+      "crop": {
+        "canvas_size": 2188,
+        "file": "omni-zh-double-holdout--crop.png",
+        "original_rect_xywh": [
+          197,
+          74,
+          1380,
+          2125
+        ]
+      },
+      "crop_write_ms": 375.435121,
+      "decode_ms": 71.242507,
+      "estimated_whole_page_line_px": 4.778666666666667,
+      "gutter_score": 0.03733031674208145,
+      "gutter_width": 33,
+      "gutter_x": 529,
+      "id": "omni-zh-double-holdout",
+      "ink_ratio": 0.04735972353125982,
+      "input": "${BOARD_ROOT}/s5-holdout-cpu-gpu-2026-12-01.I5ckFdWD/inputs/omni-zh-double-holdout.jpg",
+      "line_height": 16.0,
+      "median_component_h": 13.0,
+      "original_size": [
+        1654,
+        2339
+      ],
+      "paper_detected": false,
+      "paper_rect_analysis": [
+        0,
+        0,
+        1061,
+        1500
+      ],
+      "text_components": 1361,
+      "tiles": [
+        {
+          "canvas_size": 645,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 17.742574257425744,
+          "file": "omni-zh-double-holdout--tile-1.png",
+          "index": 1,
+          "original_rect_xywh": [
+            210,
+            216,
+            598,
+            627
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            210,
+            216,
+            615,
+            631
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 621,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 17.398058252427184,
+          "file": "omni-zh-double-holdout--tile-2.png",
+          "index": 2,
+          "original_rect_xywh": [
+            210,
+            846,
+            603,
+            449
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            210,
+            846,
+            615,
+            644
+          ],
+          "within_column_index": 1
+        },
+        {
+          "canvas_size": 135,
+          "column": 0,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 17.568627450980394,
+          "file": "omni-zh-double-holdout--tile-3.png",
+          "index": 3,
+          "original_rect_xywh": [
+            698,
+            2109,
+            127,
+            17
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            210,
+            1489,
+            615,
+            637
+          ],
+          "within_column_index": 2
+        },
+        {
+          "canvas_size": 744,
+          "column": 1,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 15.122362869198312,
+          "file": "omni-zh-double-holdout--tile-4.png",
+          "index": 4,
+          "original_rect_xywh": [
+            841,
+            87,
+            723,
+            693
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            824,
+            87,
+            740,
+            693
+          ],
+          "within_column_index": 0
+        },
+        {
+          "canvas_size": 614,
+          "column": 1,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 15.122362869198312,
+          "file": "omni-zh-double-holdout--tile-5.png",
+          "index": 5,
+          "original_rect_xywh": [
+            841,
+            779,
+            597,
+            502
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            824,
+            779,
+            740,
+            708
+          ],
+          "within_column_index": 1
+        },
+        {
+          "canvas_size": 187,
+          "column": 1,
+          "cut_ink_above": 0,
+          "estimated_line_px_at_448": 15.122362869198312,
+          "file": "omni-zh-double-holdout--tile-6.png",
+          "index": 6,
+          "original_rect_xywh": [
+            824,
+            2109,
+            179,
+            78
+          ],
+          "overlap_above_analysis_px": 0,
+          "planned_original_rect_xywh": [
+            824,
+            1486,
+            740,
+            701
+          ],
+          "within_column_index": 2
+        }
+      ]
+    }
+  ]
+}

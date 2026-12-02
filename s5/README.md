@@ -1,5 +1,35 @@
 # S5 静态单图的 CPU 与 NPU 适配
 
+S6 已完成自适应区域规划和两项预处理消融。试验、样本范围及运行成本见 [S6 质量前端](../s6/README.md)。
+
+## 2026-12-01 保留集 OCR 质量归因
+
+复核全文发现数学负号、几何术语、复杂票据金额和双栏正文存在真实识别错误。事后格式诊断去除已知 LaTeX 分隔符、表格标签后，CPU 三文档近似 CER 44.92%→34.80%，中文数学页 57.81%→16.85%，但中文双栏仍 76.49%。另以两个标注区域做 high/模拟整页 448 低清的同区域裁剪推理，固定 NPU+CPU 路径四次均自然结束；公式两种输入均正确，中文短段正文均正确（high 脚注格式一字符差异）。说明空间细节并非唯一因素，版面、文字占屏及视觉 token 预算值得优先研究。两处裁剪是人工标注诊断，不是自动整页质量验收。见 [质量诊断](ocr-quality-diagnostic/README.md)。
+
+## 2026-12-01 独立五页保留集 CPU 与优化 GPU 对照
+
+复用预留的 5 张公开 CORD/OmniDocBench holdout 原图（此前未用于 S5 调优），同一个 R17 两槽常驻流水线，板端 GPU-aa-cubic 预处理 + RKNN NPU 视觉 + 相同 MNN Q4/64 模型、Prompt、512 Token 上限。CPU 采用此前验证的 NEON 无拷贝 greedy 采样库，GPU 采用 Stripe16/Stripe8 + WGS32（未使用因正确性失败的 MLP 融合）。同序五页 ABBA 两轮各两后端，全部 20 页完成，限长单列。
+
+五页批次中位数：CPU 66.043 s、GPU 92.178 s，GPU 多 39.57%；累计 Decode 52.913 s 对 76.585 s，实际内容 Token 2019 对 2045，归一化 TPS **38.16 对 26.70（CPU 约 1.43 倍）**。四次各页 RGB/视觉指纹一致但 CPU/GPU 正文不同；CPU 两轮 5/5 页 Token 与正文完全重复，GPU 2/5。三个文档的近似 CER 44.92% 对 46.97%，两票据标注数值出现率均 7/10；难页质量仍待提高，不是正式数据集评分。当前优选仍为 NPU 视觉 + CPU 语言流水线。143 个板端文件校验通过。[完整实验说明](holdout-cpu-gpu/README.md) · [数据](results/board-holdout-cpu-gpu-2026-12-01-I5ckFdWD/summary.json) · [逐页 CSV](results/board-holdout-cpu-gpu-2026-12-01-I5ckFdWD/comparison.csv)。
+
+## 2026-12-01 MLP 图融合与一致性诊断
+
+审查真实模型发现 24 组同输入 Gate/Up Q4 投影，SiLU 与乘法原本已由 MUL_SILU 融合。新候选保留原 INT4 码及 FP16 量化参数，拼接为 1024→7168 投影，并实现直接读取输出两半的原生 OpenCL Extra activation（不需 Slice/Raster）；原图 1143 节点降至 1119。完整中文页设备 Profiling（98 步）确认 MLP 每步真实 GPU 命令 72→48，全图 682→658，目标范围每步 Event 5.280→4.768 ms（−9.7%），全图 31.552→30.541 ms（−3.2%）。
+
+但正式 ABBA 中混合页有一轮发生 Token/正文分叉，**未通过等效性验收，不部署**。额外四轮 12-Token 诊断复现第 9 个 Token 的近似 logits 排名反转，首个 Prefill 输出 logits 已存在 0.675% 的相对 L2 差异，具体发生差异的算子还未定位。真实图另外发现 18 组线性注意力的 QKV/A/B/Z、6 组标准注意力 Q/K/V/QGate 共享输入；仅完成审计，尚未进一步融合。398 个板端文件 SHA256 校验通过，完整合并权重在 PC 独立重建且 SHA 一致。见 [实验原理和正确性诊断](gpu-mlp-fusion/README.md)、[完整数据](results/board-gpu-mlp-fusion-2026-12-01-dEPkF7KR/summary.json)、[logits 记录](results/board-gpu-mlp-fusion-2026-12-01-dEPkF7KR/logit-diagnostic-summary.json)、[图审计](results/board-gpu-mlp-fusion-2026-12-01-dEPkF7KR/graph-audit.json)。
+
+## 2026-12-01 继续优化 GPU Decode：交错访存索引与 Workgroup
+
+在上轮 Group 的原生 MNN Q4 GEMV 上引入 Stripe16/Stripe8，同一量化组内相邻 lane 连续读取原打包权重，保留原模型布局；真实 lm_head（1024→248320）执行 3 实现 × 6 WGS × 2 轮的设备 Event 扫描。选定 Stripe8/WGS32 处理 lm_head，Stripe16 处理已验证的 QKV、Gate/Up、Down 形状，其他形状 Group fallback。正常 Release 库通过整 OCR 复测，独立 Profiling 中完整 Decode 每步 GPU Event 累计中位数 34.29→31.59 ms（−7.88%）。
+
+相比本轮同期上轮 Group 对照，混合长页 Decode 12.790→11.868 秒（−7.21%，27.47 Token/s），中文短页 3.910→3.923 秒（基本持平），两页进程墙钟中位数分别下降 7.91%、4.27%，正文、Token 和现场 NPU 特征完全一致。两页仅为开发样本，未证明 DDR 实际流量下降、CPU 优势已反转或泛化正确性；原部署不变，WGS 缓存覆写仅用于独立实验。803 个板端文件 SHA256 校验通过。见 [原理、实验与复现](gpu-decode-memory/README.md)、[数据摘要](results/board-gpu-decode-memory-2026-12-01-QJU7S4VT/summary.json)。
+
+## 2026-12-01 原生 MNN OpenCL Decode GEMV 优化
+
+在固定 MNN 提交 `d407447ed56c4121a11ccbd266dc184ca1ead0c2` 上独立构建 ARM64 Release 候选库，保持原模型、采样及部署配置不变，优化 Mali-G610 Q4/64 单 Token GEMV 的解包/反量化。真实 QKV、Gate、Up、Down 单算子中，向量解包版（Vector）的 GPU Event 下降约 4.3%–10.4%，但整模型 lm_head Event 上升，导致两张开发页 Decode 耗时分别增加 12.8% 和 5.5%。量化小块融合乘加版（Group）完整模型每步设备 Event 累计时间中位数从 37.16 降至 34.46 ms（−7.3%）。
+
+预热缓存、ABBA 各两轮实测，Group 中文页 Decode 4.224→4.006 秒（−5.17%），混合页 13.587→13.241 秒（−2.55%）；进程墙钟分别 9.400→8.561 秒与 18.782→19.559 秒，混合页有 Prefill 波动，不能宣称普遍端到端加速。两页正文、Token 序列、现场 RKNN 特征均逐字节一致。Group 作为实验候选保留，不切换默认后端。完整记录和代码见 [实验原理与复现](gpu-decode-kernels/README.md)、[真机数据摘要](results/board-gpu-decode-kernels-2026-12-01-cDP9ud8W/summary.json)（923 个板端文件 SHA256 校验通过）。
+
 ## 首次上板实测
 
 2026-11-23 实测为鲁班猫 4 V1、RK3588S、Debian 12、内核 `6.1.99-rk3588`，可见内存约 3.81 GiB，系统从 SD 卡启动，RKNPU 驱动为 `0.9.8`。试验使用静态图片。板卡的日期仍为 2026-04-28，运行耗时用单调时钟测量。
@@ -96,23 +126,39 @@ CPU 识别请求中位数为 50.09 秒，视觉阶段约占 74%。CPU 的视觉�
 
 进一步把自定义 `lm_head` 接入真实 OCR Token 循环，保留 RKNN 视觉与 MNN OpenCL 主干，并试验 greedy 分组最大值（回读字节降低 96.875%）。三种开发样本共 18 次整页运行自然结束。混排页两轮墙钟中位数由 20.24 s 降至 18.86 s（完整 logits）或 18.83 s（分组最大值），但校正后的 Decode 分别为 13.83、13.81、13.76 s，未证明 Decode 明显加速。通知单和票据输出一致；混排页原 MNN 两版测试程序的输出不同，原因待查，不能声称整组 OCR 质量完全等价。[接入流程、源代码与实测分析](lm-head-opencl/integration.md) · [统计与验证](results/board-head-integration-2026-11-26-ss30kNw3/summary.json)
 
-## 2026-11-26 公开归档说明
+## 2026-11-28 Mali GPU Decode 设备端剖析
 
-本次公开版保留新实验的源码、运行配置、逐轮数值、逐 Token 算子计时和合成固定页输出。每个新结果目录的 PUBLIC_SHA256SUMS 用于核验实际公开文件。完整本地归档中的运行库、模型、权重、输入/输出浮点数组、视觉向量、二进制程序和第三方评测正文未公开；需要相应素材的复现或统计命令须先按上游说明准备这些依赖。
+在独立的 MNN 3.6.1 构建中开启 OpenCL Event 并按模型算子名关联设备时间戳；原有部署库不变。同一个 ARM64 runner 用原 CPU、原 Mali、剖析库不记录和完整记录各两轮，固定页 98 Token（含结束符 99 个采样 ID）全部完全一致，混排页三次 326 Token 亦一致。固定页原库 CPU / GPU Decode 中位数 3.072 / 4.163 秒；剖析库完整记录为 4.448 秒。两轮固定页 GPU 每 Token 已记录核函数时间 38.84 ms，193 个量化线性投影累计 29.82 ms（76.8%），实际 kernel 入口均为 `gemv_conv_c8_buf`。其中 MLP 10.84 ms、Attention 投影 10.70 ms、lm_head 8.28 ms；LinearAttention 另占 4.94 ms。三轮共 356,004 条有效事件全部关联到模型命令，零无效时间戳。此次未改变算法，下一步复现并优化 QKV 和 MLP 的实际矩阵形状。[源码、程序框图、完整实测和复现](gpu-decode-profile/README.md) · [统计数据](results/board-gpu-decode-profile-2026-11-28-dgiPX9VZ/summary.json)
+
+## 2026-11-30 Q4 量化块和 Q3 兼容性
+
+同一检查点导出 Q4/128，193 个投影的量化参数减半，语言权重文件 423.36→399.87 MB（−5.55%）。固定通知单 CPU 三轮 Decode 中位数 29.35→26.20 ms/Token（−10.7%），进程峰值 RSS 862.3→760.0 MiB；GPU 两轮 43.39→48.21 ms/Token（+11.1%），RSS 671.8→621.0 MiB。16 次语言主测均正常结束，通知单与票据两份模型输出一致，混排页近似 CER 6.11%→9.23%，因此保留 Q4/64 为默认。另在真实 1024→3584 上投影验证 Q3/64，两轮虽正常执行 Mali kernel，却与独立 Q3 参考相对 L2 约 128%，未通过数值校验；不进行全模型 Q3 部署。[源码、量化原理和实测](quantization/README.md) · [汇总](results/board-quantization-2026-11-30-FgIWZjFH/summary.json)
+
+## 2026-11-30 原图端侧常驻异构流水线
+
+新建单进程 ARM64 C++ 程序：A55 前端线程读取板端 PNG/JPEG 原图、Mali OpenCL 双线性缩放与转 RGB、RKNN NPU 视觉；A76 后端线程常驻 MNN CPU Q4/64，进程内两个预分配特征 slot 实现有界流水线。不再写中间 PNG 或 `img_vec.bin`。三页每页独立进程合计 28.990 s、串行常驻两轮中位数 25.391 s、流水线两轮中位数 21.300 s（相对常驻 −16.1%，初始化后吞吐 +20.3%），每组两轮存在波动；后一页视觉阶段与上一页语言阶段实测重叠 0.85–0.91 s。模式间三页 Token 与正文一致，A→B→坏图→A 通过。混排原图双线性近似 CER 17.50%，旧固定缩放图在同一 CPU 后端为 6.38%，需继续改进板端缩放策略，不能称质量已全面验收。原模型和运行库不变，暂不接摄像头。[架构、代码与复现](hetero-pipeline/README.md) · [统计](results/board-hetero-pipeline-2026-11-30-lnGD9Lc6/summary.json)
+
+## 2026-11-30 板端 GPU 抗混叠预处理优化
+
+混排原图在同一模型下比较 6 种缩放方案，选出抗混叠双三次。Mali OpenCL 两次可分离定点缩放，在 6 张图、两种抗混叠算法上与 CPU 参考和 PC Pillow 10.4.0 RGB 逐字节一致。抗混叠双三次在开发集四张全文文档的归一化近似 CER 合计由 777/2576（30.16%）降至 178/2576（6.91%），票据 3/3 金额仍命中；混排由 17.50%→6.38%。同算法单线程 A55 CPU 参考实现与 GPU 的重复计时对照，含 GPU 上传/读回的同尺寸处理约快 5.08–8.93 倍。GPU 高质量模式的三页常驻串行、流水线 ABBA 两轮中位数分别 24.237 s、21.532 s（−11.16%，初始化后吞吐 +12.94%），内容一致。无摄像头、无跨框架零拷贝、没有改变模型权重；保留集还未验收。[实验讲解与源码](hetero-pipeline/resampling.md) · [真机归档和统计](results/board-resample-quality-2026-11-30-9XVNP3w6/summary.json)。
+
+## 2026-12-01 ARM CPU Decode 内核与访存优化
+
+同一 MNN 3.6.1 原库重链接逐字节一致，在隔离库实测分派确认 Q4/FP16 路径的 ARMv8.2 SDOT 单行内核。分别验证有界权重软件预取和量化组间 NEON 寄存器累加；真实单层 logits 与原库逐字节一致，但预取未稳定提高 head 性能，小投影退化；寄存器版三页 Decode 中位数 12.267→12.330 s（+0.51%），保留负结果。另对 `Sampler::sample()` pure greedy 路径避免全词表复制，NEON 直接 argmax（严格同分取先、NaN/尾部检查），独立真实 logits 扫描 271.25→91.44 µs，完整三页的原生 `sample_ms` 145.25→43.17 ms（−70.28%），Token 与正文与11月30日验证结果完全一致。两轮整页墙钟 22.357→21.154 s 为观察值，因采样与 Decode 口径分离、存在运行波动，不能将全部5.38%差异归因于采样。未改原部署库、模型或系统；候选待更大范围回归。 [完整源码讲解、负结果与复现](cpu-decode-prefetch/README.md) · [真机统计](results/board-cpu-q4-prefetch-2026-12-01-XsO9wIU4/summary.json)
 
 ## PC 归档与离板复盘
 
-同图对照目录保留了固定图片、原提示词、参考输出、四次运行的原始日志及温度采样。另存了 S1 和瑞芯微示例的关键入口源码快照。完整依赖源码仍在 `output/xiaomi_ocr_setup`，llama.cpp 固定到 `8642541b255bfb5dc39cd351a178be09013a55d6`，rknn-llm 固定到 `f7390530443bf84f0394255a449d7cbe81e69d1c`。[固定图片](results/board-comparison-2026-11-23-ow5SEL/input/vision-input.png) · [C++ CPU 入口](results/board-comparison-2026-11-23-ow5SEL/code/edgedoc/edgedoc_cli.cpp) · [瑞芯微 NPU 示例](https://github.com/airockchip/rknn-llm/tree/f7390530443bf84f0394255a449d7cbe81e69d1c/examples/multimodal_model_demo) · [同图对照脚本](results/board-comparison-2026-11-23-ow5SEL/compare.py)
+同图对照目录保留了固定图片、原提示词、参考输出、四次运行的原始日志及温度采样。另存了 S1 和瑞芯微示例的关键入口源码快照。完整依赖源码仍在 `output/xiaomi_ocr_setup`，llama.cpp 固定到 `8642541b255bfb5dc39cd351a178be09013a55d6`，rknn-llm 固定到 `f7390530443bf84f0394255a449d7cbe81e69d1c`。[固定图片](results/board-comparison-2026-11-23-ow5SEL/input/vision-input.png) · [C++ CPU 入口](results/board-comparison-2026-11-23-ow5SEL/code/edgedoc/edgedoc_cli.cpp) · C++ NPU 入口（本地档案 `results/board-comparison-2026-11-23-ow5SEL/code/rockchip/main.cpp`） · [同图对照脚本](results/board-comparison-2026-11-23-ow5SEL/compare.py) · 归档校验清单（本地档案 `results/board-comparison-2026-11-23-ow5SEL/SHA256SUMS`）
 
 在 WSL x86_64 用归档中的同图和提示词重新执行 S1，输入像素为 `448×448×3`，得到 `196×1024` 图像特征。生成 98 个内容 Token 后自然结束，正文与 PC 参考逐字节一致。用扩展名为 PNG 的文本文件测试读图分支，进程退出码为 1，日志报 `cannot decode a still image`，没有写出该页 Markdown。[离板复跑摘要](results/board-comparison-2026-11-23-ow5SEL/pc-replay/summary.json) · [正常页 JSON](results/board-comparison-2026-11-23-ow5SEL/pc-replay/ok/page-1.json) · [坏图日志](results/board-comparison-2026-11-23-ow5SEL/pc-replay/bad-image.stderr.log)
 
-eMMC 对照使用的模型、工具链和运行库版本见各节记录。复跑时从上游准备对应依赖。
+eMMC 实测所用的 RKNN、RKLLM 模型、ARM64 程序和运行库已复制到 Windows 工作区 `output/xiaomi_ocr_setup/deploy-artifacts/emmc-debian11-448`，整套文件在 PC 上通过原始 SHA-256 清单校验。CPU 两份 GGUF 位于 `output/xiaomi_ocr_setup/models`。eMMC 部署包校验清单（本地档案 `../../output/xiaomi_ocr_setup/deploy-artifacts/emmc-debian11-448/SHA256SUMS`）
 
 ## ARM64 单图 CPU 基线
 
 板端 CPU 首次验证使用 S1 的 `zh-notice.png`、原提示词及同一对 Q4_K_M/BF16 权重。电脑已交叉构建 `edgedoc_cli`，确认它是 AArch64 静态 ELF，使用 `armv8-a` CPU 目标。构建产物在 WSL 的 `~/.cache/edgedoc-xiaomi-vlm/s5-arm64-static/edgedoc_cli`，SHA-256 为 `b7297a65e45fb23caa6fda34afd591fb9ab6f401204fa763256a3dd43dfcdfff`。真机运行时对照 [S1 中文页输出](../s1/results/pc-cpu-acceptance/sequence/page-1.md)，并记录模型能否自然结束、请求耗时和温度。
 
-原板端 ARM64 单图测试包包含可执行文件、图片、提示词、预期输出和两份权重的校验清单。另带用于验证 NPU 通路的卷积模型、主机 CPU 参考输出和 `rknn_board_smoke`，该程序会报告实际库版本和驱动版本。实验使用的 `librknnrt.so` 为瑞芯微 `2.3.2`，可由单个测试进程加载。备齐这些文件后，在测试目录运行以下命令。
+ARM64 单图测试包（本地档案 `results/edgedoc-s5-arm64-smoke.tar.gz`） 包含可执行文件、图片、提示词、预期输出和两份权重的校验清单。另带用于验证 NPU 通路的卷积模型、主机 CPU 参考输出和 `rknn_board_smoke`，该程序会报告实际库版本和驱动版本。附带的 `librknnrt.so` 为瑞芯微 `2.3.2`，可由单个测试进程加载。解包后从 `edgedoc-s5` 目录运行 CPU 验证。
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -121,7 +167,7 @@ sh board_cpu_smoke.sh /path/to/models ./cpu-result
 
 `/path/to/models` 指向板上两份 GGUF 所在目录。脚本先校验权重，再识别单页并与随包的 PC 原始输出逐字节比较。本轮使用板上已有的 `~/ai/xiaomi-ocr-0/models`。
 
-在 PC 上用 QEMU 模拟 Cortex-A76，ARM64 程序识别了 `640×256` 的设备铭牌，输出与 x86 版逐字节相同。原始 `1100×790` 中文页在 QEMU 进入视觉编码后达到 720 秒运行时限，整页结果和耗时待板上实测。[ARM64 短标签输出](results/pc-arm64-short-label/arm/page-1.md)
+在 PC 上用 QEMU 模拟 Cortex-A76，ARM64 程序识别了 `640×256` 的设备铭牌，输出与 x86 版逐字节相同。原始 `1100×790` 中文页在 QEMU 进入视觉编码后达到 720 秒运行时限，整页结果和耗时待板上实测。[ARM64 短标签输出](results/pc-arm64-short-label/arm/page-1.md) · 整页模拟日志（本地档案 `results/pc-arm64-emulated/stderr.log`）
 
 ## RKNN 最小通路
 
@@ -134,6 +180,7 @@ LD_LIBRARY_PATH=./lib ./rknn_board_smoke ./conv_bn_rk3588.rknn > l08-output.json
 在 WSL Ubuntu 的独立 Python 环境中，用 RKNN-Toolkit2 `2.3.2` 把已有的 L08 卷积测试模型编译为目标平台 `rk3588`。构建时关闭量化。使用相同的 `[1, 1, 8, 8]` float32 输入，RKNN PC 模拟器与 ONNX Runtime 的输出形状均为 `[1, 2, 8, 8]`，最大绝对误差约 `0.000179`，低于这次测试选用的 `0.003` 阈值。[结果与文件校验值](results/pc-rknn-smoke/summary.json)
 
 ```bash
+cd /mnt/d/learn_linux/edgedoc-xiaomi-vlm
 rknn_python="$HOME/.cache/edgedoc-xiaomi-vlm/s5-rknn-2.3.2/bin/python"
 "$rknn_python" s5/rknn_smoke.py \
   --onnx ../edgedoc-cam/experiments/l08_onnx_audit/results/recorded/conv_bn_original.onnx \
@@ -180,7 +227,7 @@ PYTHONPATH="$cache/s5-rkllm-site:$cache/s5-rkllm-deps" \
 
 ## 固定单图的 NPU 测试目录
 
-原实验使用的 WSL 目录为 `~/.cache/edgedoc-xiaomi-vlm/board-xiaomi-npu-448`，包含两份模型、示例程序 `demo` 和 `imgenc`、随进程加载的运行库、固定图、文本及视觉参考值。[文件清单与校验值](results/pc-xiaomi-npu-ready.json)
+已备好的 WSL 目录为 `~/.cache/edgedoc-xiaomi-vlm/board-xiaomi-npu-448`，包含两份模型、示例程序 `demo` 和 `imgenc`、随进程加载的运行库、固定图、文本及视觉参考值。[文件清单与校验值](results/pc-xiaomi-npu-ready.json)
 
 两份瑞芯微程序按 Debian 12 ARM64 工具链交叉构建，并在实际板卡上执行。复现时先执行随 CPU 包提供的小卷积测试，确认运行库和驱动可以执行 RKNN，再用固定图分别检查视觉数值和 OCR 文本。
 

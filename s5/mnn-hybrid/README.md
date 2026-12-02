@@ -32,11 +32,11 @@ MNN 语言生成的两轮中位数是 CPU 37.27 token/s、Mali 22.34 token/s。M
 
 ## 复跑
 
-复跑需要 MNN 3.6.1 的 ARM64 运行库、从官方模型导出的语言权重、PC 端记录的请求配置，以及用同版本 MNN 构建的回放程序。准备好这些文件后，进入板端实验目录并指定视觉模型目录。
+部署包在 PC 的 `output/xiaomi_ocr_setup/deploy-artifacts/mnn-emmc-debian11-2026-11-24-eAgvzp`，包括 ARM64 运行库、语言权重、请求记录和启动脚本。板端实验目录已准备好相同的文件。先进入板端目录，设定现有视觉模型目录，再运行对应命令。
 
 ```sh
-cd /path/to/mnn-board-run
-vision=/path/to/rknn-vision
+cd "$HOME/ai/edgedoc-xiaomi-vlm/s5-npu-mnn-2026-11-24.eAgvzp"
+vision="$HOME/ai/edgedoc-xiaomi-vlm/s5-emmc-2026-11-23.ZcXVOr/npu"
 python3 run_board.py --timeout 90 example-cpu sh "$PWD/run_pipeline.sh" "$PWD" "$vision" cpu
 python3 run_board.py --timeout 120 example-opencl sh "$PWD/run_pipeline.sh" "$PWD" "$vision" opencl \
     "$PWD/fixed-opencl/mnn_cachefile.bin"

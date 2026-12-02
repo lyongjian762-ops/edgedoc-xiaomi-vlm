@@ -1,0 +1,21 @@
+{
+  "consumer_cores": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "language_load_ms": 1202.949538,
+  "mode": "pipeline",
+  "opencv_threads": 1,
+  "preprocess": "gpu-aa-cubic",
+  "preprocessor_load_ms": 133.134472,
+  "producer_cores": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "slot_count": 2,
+  "vision_load_ms": 518.55801
+}

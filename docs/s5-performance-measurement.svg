@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1050" viewBox="0 0 1560 1050" role="img" aria-labelledby="title desc">
+  <title id="title">S5 性能测量架构与时间边界</title>
+  <desc id="desc">进程级、每页级、语言级和设备级分层计时图，对比 llama.cpp、RKLLM、MNN 和自定义 Q4 head，注明异步时间不得直接相加。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7 Z" fill="#46566d"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC','SimHei',Arial,sans-serif;fill:#172d45;font-size:17px}
+      .title{font-size:31px;font-weight:700}.subtitle{font-size:16px;fill:#4c657c}.section{font-size:20px;font-weight:700}.small{font-size:14px;fill:#415872}.label{font-size:17px;font-weight:700}.mono{font-family:Consolas,'Courier New',monospace;font-size:15px;fill:#124d8c}.blue{fill:#e9f4ff;stroke:#4284c3;stroke-width:1.8}.orange{fill:#fff1dc;stroke:#d58a2c;stroke-width:1.8}.neutral{fill:#f4f7fa;stroke:#bacbda;stroke-width:1.4}.green{fill:#e8f7f1;stroke:#32946f;stroke-width:1.6}.bar{fill:#e1effe;stroke:#4284c3;stroke-width:2}.line{stroke:#46566d;stroke-width:2;fill:none;marker-end:url(#arrow)}.bracket{stroke:#4284c3;stroke-width:2;fill:none;stroke-dasharray:6 4}.warning{fill:#a84b10;font-size:15px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1560" height="1050" fill="#ffffff"/>
+  <text x="44" y="49" class="title">S5 性能测量架构：同名字段为何不能直接比较？</text>
+  <text x="45" y="76" class="subtitle">主机墙钟、语言内部累计时间、设备事件是不同观察层；图仅表示测量边界，不表示每条路线都有全部字段。</text>
+
+  <!-- Legend -->
+  <rect x="1110" y="28" width="20" height="15" rx="3" class="blue"/><text x="1139" y="41" class="small">主机计时</text>
+  <rect x="1230" y="28" width="20" height="15" rx="3" class="orange"/><text x="1259" y="41" class="small">设备事件</text>
+  <rect x="1355" y="28" width="20" height="15" rx="3" class="green"/><text x="1384" y="41" class="small">业务阶段</text>
+
+  <!-- Process scope -->
+  <rect x="44" y="105" width="1472" height="70" rx="12" class="bar"/>
+  <text x="63" y="132" class="section">L0 · 进程 / 批次墙钟</text>
+  <text x="63" y="155" class="mono">process_wall_ms / wall_seconds</text>
+  <text x="445" y="133">启动命令</text><path d="M550 139 H604" class="line"/>
+  <text x="621" y="133">模型加载 / 初始化</text><path d="M799 139 H853" class="line"/>
+  <text x="873" y="133">一页或多页推理</text><path d="M1031 139 H1085" class="line"/>
+  <text x="1104" y="133">文件写出 / 资源释放 / 进程退出</text>
+  <text x="445" y="156" class="small">Python time.monotonic；记录进程退出、RSS 与温度采样（scope 随命令变化）</text>
+
+  <!-- Shared flow -->
+  <text x="44" y="210" class="section">L1 · 一页业务数据流 / 主机计时</text>
+  <rect x="44" y="225" width="184" height="99" rx="10" class="green"/>
+  <text x="60" y="250" class="label">图像读取 / 解码</text><text x="60" y="274" class="mono">image_decode_ms</text><text x="60" y="300" class="small">JPEG/PNG；CPU</text>
+  <path d="M228 274 H246" class="line"/>
+  <rect x="247" y="225" width="201" height="99" rx="10" class="green"/>
+  <text x="262" y="250" class="label">缩放 / 颜色转换</text><text x="262" y="274" class="mono">preprocess_ms</text><text x="262" y="300" class="small">CPU 或 Mali；旧图已缩放</text>
+  <path d="M448 274 H468" class="line"/>
+  <rect x="469" y="225" width="193" height="99" rx="10" class="green"/>
+  <text x="484" y="250" class="label">视觉编码</text><text x="484" y="274" class="mono">vision_ms</text><text x="484" y="300" class="small">RKNN API / CPU 日志</text>
+  <path d="M662 274 H682" class="line"/>
+  <rect x="683" y="225" width="204" height="99" rx="10" class="green"/>
+  <text x="698" y="250" class="label">特征 / 文本融合</text><text x="698" y="274" class="small">语言输入；双槽队列等待</text><text x="698" y="300" class="small">ready → language start</text>
+  <path d="M887 274 H907" class="line"/>
+  <rect x="908" y="225" width="195" height="99" rx="10" class="green"/>
+  <text x="923" y="250" class="label">语言 Prefill</text><text x="923" y="274" class="mono">prefill_ms</text><text x="923" y="300" class="small">首 logits / 状态建立</text>
+  <path d="M1103 274 H1123" class="line"/>
+  <rect x="1124" y="225" width="208" height="99" rx="10" class="green"/>
+  <text x="1139" y="250" class="label">采样 / Decode 循环</text><text x="1139" y="274" class="mono">decode_ms / sample_ms</text><text x="1139" y="300" class="small">Token、EOG、文本</text>
+  <path d="M1332 274 H1352" class="line"/>
+  <rect x="1353" y="225" width="163" height="99" rx="10" class="green"/>
+  <text x="1368" y="250" class="label">结果写出</text><text x="1368" y="274" class="small">Markdown / JSON</text><text x="1368" y="300" class="small">Token trace</text>
+
+  <!-- Route-specific spans -->
+  <path d="M47 350 V339 H1332 V350" class="bracket"/>
+  <text x="50" y="372" class="mono">llama.cpp request_ms</text><text x="293" y="372" class="small">读取 → 生成返回；内部各阶段未计时（CPU 日志窗口另列）</text>
+  <path d="M47 400 V389 H1332 V400" class="bracket"/>
+  <text x="50" y="423" class="mono">RKLLM resident request_ms</text><text x="333" y="423" class="small">读固定448图 → rkllm_run 返回；first_text 从读图起</text>
+  <path d="M683 450 V439 H1332 V450" class="bracket"/>
+  <text x="685" y="473" class="mono">MNN replay request_ms / resident language_ms</text><text x="685" y="494" class="small">语言-only；首非空 stream 文本从此处起；非整页 TTFT</text>
+  <path d="M47 523 V512 H1514 V523" class="bracket"/>
+  <text x="50" y="546" class="mono">hetero page_latency_ms</text><text x="294" y="546" class="small">slot 获取后 prepare_start → finish（含输出正文与 Token；page JSON 之前）</text>
+
+  <!-- Profiling lanes -->
+  <rect x="44" y="575" width="1472" height="401" rx="14" fill="#f9fbfd" stroke="#c3d3e2" stroke-width="1.4"/>
+  <text x="64" y="607" class="section">L2 · 语言阶段内部 &amp; L3 · 算子 / 设备事件</text>
+  <text x="64" y="632" class="small">普通 MNN AR：不可把下方的子段时长再加到父阶段。RKLLM 仅能引用 SDK 自报阶段。</text>
+
+  <rect x="64" y="655" width="255" height="76" rx="9" class="blue"/>
+  <text x="79" y="680" class="label">MNN Prefill Timer</text><text x="79" y="704" class="small">forwardVec + updateContext</text>
+  <path d="M319 691 H342" class="line"/>
+  <rect x="343" y="655" width="248" height="76" rx="9" class="blue"/>
+  <text x="358" y="680" class="label">MNN sample_us</text><text x="358" y="704" class="small">readMap + 选词，含 EOG</text>
+  <path d="M591 691 H614" class="line"/>
+  <rect x="615" y="655" width="377" height="76" rx="9" class="blue"/>
+  <text x="630" y="680" class="label">MNN decode_us（累计）</text><text x="630" y="704" class="small">文本转换 + 输出 + forwardVec + 状态更新</text>
+
+  <rect x="1016" y="655" width="480" height="76" rx="9" class="neutral"/>
+  <text x="1031" y="680" class="label">替代路径：Q4 lm_head 移入 sample</text><text x="1031" y="704" class="small">step0 → 修正 Prefill，step&gt;0 → 修正 Decode</text>
+
+  <rect x="64" y="753" width="439" height="106" rx="9" class="blue"/>
+  <text x="79" y="779" class="label">CPU Decode 剖析</text><text x="79" y="803" class="mono">forwardRaw host / before→after</text><text x="79" y="830" class="small">同步回调 elapsed_us；只含记录的 op</text><text x="79" y="850" class="small">剖析模式 ≠ 原始普通模式</text>
+  <rect x="519" y="753" width="470" height="106" rx="9" class="orange"/>
+  <text x="534" y="779" class="label">GPU Event：设备计时域</text><text x="534" y="803" class="mono">QUEUED → SUBMIT → START → END</text><text x="534" y="830" class="small">kernel = END − START；执行区间并集 / 首尾跨度</text><text x="534" y="850" class="small">host onExecute 可能仅提交，不能和 event sum 相加</text>
+  <rect x="1005" y="753" width="491" height="106" rx="9" class="orange"/>
+  <text x="1020" y="779" class="label">独立 GPU 算子 / GPU 预处理</text><text x="1020" y="803" class="mono">upload → kernel → blocking read</text><text x="1020" y="830" class="small">外层 wall 包含搬运/等待；内层 Event 记录设备</text><text x="1020" y="850" class="small">warm microbench 不含模型初始化；非整个 OCR</text>
+
+  <rect x="64" y="882" width="1432" height="74" rx="9" fill="#fff7e6" stroke="#e3b46d" stroke-width="1.4"/>
+  <text x="80" y="907" class="warning">比较闸门：scope + boundary_id + 模型/样本/配置 + 冷热态 + 输出正确性 + 统计方法</text>
+  <text x="80" y="934" class="small">严格 TTFT 未测；SDK 内部阶段未知；设备事件和主机提交重叠；RSS、温度有范围；未知字段用 null，不能填 0。</text>
+  <text x="44" y="1010" class="small">边界来源：src/edgedoc_cli.cpp · s5/mnn-hybrid/replay.cpp · s5/npu-resident/main.cpp · s5/hetero-pipeline/main.cpp · s5/gpu-decode-profile · 原始归档 R01–R17</text>
+</svg>

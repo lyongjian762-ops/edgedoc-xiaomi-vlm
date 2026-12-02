@@ -64,23 +64,23 @@ def capture(args):
         array.tofile(args.output / name)
 
 
-def extract_mnn(args):
+def extract_mnn(args, layer_name=LAYER, output_width=OUTPUT_WIDTH, stem="up_proj"):
     graph = json.loads(args.graph.read_text(encoding="utf-8"))
-    projection, = (op for op in graph["oplists"] if op["name"] == LAYER)
+    projection, = (op for op in graph["oplists"] if op["name"] == layer_name)
     projection = copy.deepcopy(projection)
     common = projection["main"]["common"]
     quant = projection["main"]["quanParameter"]
     if (projection["type"] != "Convolution" or common["kernelX"] != 1 or common["kernelY"] != 1
-            or (common["inputCount"], common["outputCount"]) != (INPUT_WIDTH, OUTPUT_WIDTH)
+            or (common["inputCount"], common["outputCount"]) != (INPUT_WIDTH, output_width)
             or quant["aMaxOrBits"] != 4):
-        raise ValueError("unexpected MNN up-projection")
+        raise ValueError("unexpected MNN projection geometry")
     offset, *sizes = projection["main"]["external"]
     with args.weights.open("rb") as weight_file:
         weight_file.seek(offset)
         packed = weight_file.read(sum(sizes))
     if len(packed) != sum(sizes):
         raise ValueError("incomplete MNN packed weight range")
-    (args.output / "up_proj.mnn.weight").write_bytes(packed)
+    (args.output / f"{stem}.mnn.weight").write_bytes(packed)
     projection["main"]["external"][0] = 0
     projection["inputIndexes"] = [0]
     projection["outputIndexes"] = [1]
@@ -99,8 +99,8 @@ def extract_mnn(args):
             projection,
         ],
     }
-    json_path = args.output / "up_proj.json"
-    graph_path = args.output / "up_proj.mnn"
+    json_path = args.output / f"{stem}.json"
+    graph_path = args.output / f"{stem}.mnn"
     json_path.write_text(json.dumps(network, indent=2) + "\n", encoding="utf-8")
     site.addsitedir(str(args.mnn_site))
     from MNN.tools import mnnconvert

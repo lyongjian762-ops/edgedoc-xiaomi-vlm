@@ -1,0 +1,137 @@
+{
+  "scope": "geometry diagnostic only; GT never fed to planner",
+  "results": {
+    "v3": {
+      "notice": {
+        "tiles": 1,
+        "annotation_metrics": null
+      },
+      "cord-024-holdout": {
+        "tiles": 2,
+        "unit": "word",
+        "units": 25,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 25,
+        "single_tile_full_units": 25,
+        "split_units": 0,
+        "median_projected_height_px": 18.896309314586993,
+        "p10_projected_height_px": 17.321616871704745,
+        "under_12px_or_not_fully_in_one_tile": 0
+      },
+      "omni-en-single-holdout": {
+        "tiles": 2,
+        "unit": "text/inline_formula_span",
+        "units": 21,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 21,
+        "single_tile_full_units": 21,
+        "split_units": 0,
+        "median_projected_height_px": 10.87112465694171,
+        "p10_projected_height_px": 10.29913348501882,
+        "under_12px_or_not_fully_in_one_tile": 19
+      },
+      "omni-zh-single-holdout": {
+        "tiles": 3,
+        "unit": "text/inline_formula_span",
+        "units": 44,
+        "polygon_area_coverage": 0.9984471487842532,
+        "union_full_units": 41,
+        "single_tile_full_units": 41,
+        "split_units": 0,
+        "median_projected_height_px": 10.742025262256478,
+        "p10_projected_height_px": 9.427068388330918,
+        "under_12px_or_not_fully_in_one_tile": 40
+      },
+      "cord-070-holdout": {
+        "tiles": 4,
+        "unit": "word",
+        "units": 66,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 66,
+        "single_tile_full_units": 65,
+        "split_units": 1,
+        "median_projected_height_px": 23.28740022980282,
+        "p10_projected_height_px": 20.472017357755337,
+        "under_12px_or_not_fully_in_one_tile": 1
+      },
+      "omni-zh-double-holdout": {
+        "tiles": 6,
+        "unit": "text/inline_formula_span",
+        "units": 37,
+        "polygon_area_coverage": 0.9988492542969439,
+        "union_full_units": 36,
+        "single_tile_full_units": 36,
+        "split_units": 0,
+        "median_projected_height_px": 19.568148443648916,
+        "p10_projected_height_px": 18.23888765074748,
+        "under_12px_or_not_fully_in_one_tile": 1
+      }
+    },
+    "v4": {
+      "notice": {
+        "tiles": 1,
+        "annotation_metrics": null
+      },
+      "cord-024-holdout": {
+        "tiles": 2,
+        "unit": "word",
+        "units": 25,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 25,
+        "single_tile_full_units": 25,
+        "split_units": 0,
+        "median_projected_height_px": 17.626229508196722,
+        "p10_projected_height_px": 16.15737704918033,
+        "under_12px_or_not_fully_in_one_tile": 0
+      },
+      "omni-en-single-holdout": {
+        "tiles": 2,
+        "unit": "text/inline_formula_span",
+        "units": 21,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 21,
+        "single_tile_full_units": 21,
+        "split_units": 0,
+        "median_projected_height_px": 10.87112465694171,
+        "p10_projected_height_px": 10.29913348501882,
+        "under_12px_or_not_fully_in_one_tile": 19
+      },
+      "omni-zh-single-holdout": {
+        "tiles": 3,
+        "unit": "text/inline_formula_span",
+        "units": 44,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 44,
+        "single_tile_full_units": 44,
+        "split_units": 0,
+        "median_projected_height_px": 10.95340004501113,
+        "p10_projected_height_px": 9.65855678306878,
+        "under_12px_or_not_fully_in_one_tile": 40
+      },
+      "cord-070-holdout": {
+        "tiles": 3,
+        "unit": "word",
+        "units": 66,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 66,
+        "single_tile_full_units": 66,
+        "split_units": 0,
+        "median_projected_height_px": 23.28999346252671,
+        "p10_projected_height_px": 20.472017357755337,
+        "under_12px_or_not_fully_in_one_tile": 0
+      },
+      "omni-zh-double-holdout": {
+        "tiles": 4,
+        "unit": "text/inline_formula_span",
+        "units": 37,
+        "polygon_area_coverage": 1.0,
+        "union_full_units": 37,
+        "single_tile_full_units": 37,
+        "split_units": 0,
+        "median_projected_height_px": 12.748574117442447,
+        "p10_projected_height_px": 10.723087655617816,
+        "under_12px_or_not_fully_in_one_tile": 11
+      }
+    }
+  }
+}
